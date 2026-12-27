@@ -1,13 +1,13 @@
 built=18108
-updated=2026-12-27 15:57 UTC
+updated=2026-12-27 15:58 UTC
 primary_built=18108
 total=18108
 build_done=0
 private_check=0
 axioms_done=0
-replay_ok=667
+replay_ok=793
 replay_bad=0
-replay_diff=17441
+replay_diff=17315
 replay_shards_done=0
 cmp_done=0
 cmp_ok=0
@@ -91,3 +91,5 @@ kernels_status=lean4lean34:running
 2026-12-27T15:56:01Z server comparator EllipticCurveRiemannHypothesis begin (lake env comparator ComparatorChallenges/EllipticCurveRiemannHypothesis.json; sandbox: landrun)
 2026-12-27T15:56:32Z server comparator ConjugateEigenformRanks begin (lake env comparator ComparatorChallenges/ConjugateEigenformRanks.json; sandbox: landrun)
 2026-12-27T15:57:16Z server comparator EquivariantBSDRank begin (lake env comparator ComparatorChallenges/EquivariantBSDRank.json; sandbox: landrun)
+2026-12-27T15:58:13Z server replay shard s4 begin modules=2586 jobs=40
+2026-12-27T15:58:43Z server comparator MonodromyIndependence begin (lake env comparator ComparatorChallenges/MonodromyIndependence.json; sandbox: landrun)
