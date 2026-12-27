@@ -1,5 +1,5 @@
 built=18108
-updated=2026-12-27 22:52 UTC
+updated=2026-12-27 22:53 UTC
 primary_built=18108
 total=18108
 build_done=0
@@ -130,3 +130,5 @@ kernels_status=nanoda:ok_1374 conron:ok_211 conleche:ok_1489 lean:FAIL_143_9009 
 2026-12-27T22:19:53Z server replay BSD.P6.Epoch.Inflate intentionally stopped by us (96G avail, freeing 250G to protect BSD.P6.Safety; to be rerun solo)
 2026-12-27T22:37:55Z server comparator EquivariantBSDRank intentionally stopped by us (178G avail, freeing 264G to protect AbelianVarietyLFunctionNonvanishing and ConjugateEigenformRanks; archived to comparator_deferred/EquivariantBSDRank_run1.*; to be rerun)
 2026-12-27T22:37:56Z server comparator EquivariantBSDRank FAILED rc=143 24040s: 
+2026-12-27T22:53:02Z server comparator StrongBSD FAILED rc=143 25240s: Command exited with non-zero status 143
+2026-12-27T22:53:06Z server comparator StrongBSD intentionally stopped by us (209G avail, raising stop threshold to 250G to protect SatoTate; archived to comparator_deferred/StrongBSD_run1.*; to be rerun)
