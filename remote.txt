@@ -1,8 +1,8 @@
-built=9475
-updated=2026-12-27 14:14 UTC
-primary_built=4042
+built=9613
+updated=2026-12-27 14:15 UTC
+primary_built=4284
 total=18108
-lean_procs=43
+lean_procs=36
 mem_avail_gb=1219
 build_done=running
 replay_ok=0
