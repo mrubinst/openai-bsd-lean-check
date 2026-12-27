@@ -1,13 +1,13 @@
 built=18108
-updated=2026-12-27 15:50 UTC
-primary_built=14834
+updated=2026-12-27 15:51 UTC
+primary_built=0
 total=18108
 build_done=0
 private_check=0
 axioms_done=0
-replay_ok=0
+replay_ok=8
 replay_bad=0
-replay_diff=18108
+replay_diff=18100
 replay_shards_done=0
 cmp_done=0
 cmp_ok=0
@@ -18,7 +18,7 @@ export_size=
 export_bytes=
 export_lines=
 export_sha=
-kernels_status=
+kernels_status=lean4lean34:running 
 --- stages
 2026-12-27T13:27:37Z server lean4lean 0048ed71 (targets Lean v4.34.0) clone+build begin with v4.34.1
 2026-12-27T13:27:37Z server fetch begin (git clone --depth 1 https://github.com/openai/math, main)
@@ -78,3 +78,5 @@ kernels_status=
 2026-12-27T15:49:15Z server replay shard s0 done ok=0 bad=0 0s
 2026-12-27T15:49:25Z server export begin (lean4export, all 11 theorems)
 2026-12-27T15:50:22Z server replay shard s0 begin modules=5174 jobs=80
+2026-12-27T15:51:20Z server comparator NumberFieldBSD begin (lake env comparator ComparatorChallenges/NumberFieldBSD.json; sandbox: landrun)
+2026-12-27T15:51:44Z server kernel lean4lean34 begin (lean4lean --fresh OAI.NumberTheory.BSD.AllBSD387Check)
