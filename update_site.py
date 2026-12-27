@@ -1,16 +1,32 @@
 #!/usr/bin/env python3
 """Pull live build/verification status from UW, regenerate GitHub Pages + UWaterloo page, and publish both."""
-import json, os, re, subprocess, sys
+import concurrent.futures, json, os, re, subprocess, sys
 
 REPO = os.path.dirname(os.path.abspath(__file__))
 UW_HTML = os.path.join(os.path.dirname(REPO), "uw_index.html")
 
-def ssh_server(cmd):
+HOSTS = ["server", "server", "server", "server", "server"]
+
+def ssh_host(host, cmd):
     return subprocess.check_output(
-        ["ssh", "-o", "BatchMode=yes", "-J", "mrubinst@login.math.uwaterloo.ca",
-         "mrubinst@server", cmd],
-        text=True, timeout=30
+        ["ssh", "-o", "BatchMode=yes", "-o", "ConnectTimeout=5",
+         "-J", "mrubinst@login.math.uwaterloo.ca", f"mrubinst@{host}", cmd],
+        text=True, timeout=25
     )
+
+def combined_built_count():
+    def list_oleans(h):
+        try:
+            out = ssh_host(h, "cd /tmp/mrubinst_oaibsd/w/.lake/build/lib/lean 2>/dev/null && find . -name '*.olean' || true")
+            return set(l.strip() for l in out.splitlines() if l.strip())
+        except Exception:
+            return set()
+    with concurrent.futures.ThreadPoolExecutor(max_workers=len(HOSTS)) as ex:
+        sets = list(ex.map(list_oleans, HOSTS))
+    union = set()
+    for s in sets:
+        union |= s
+    return len(union), [len(s) for s in sets]
 
 def render_uw_html(status_bold, status_detail):
     return f'''<!doctype html>
@@ -75,9 +91,9 @@ human task.</p>
 
 def main():
     push = "--no-push" not in sys.argv
-    info = ssh_server(r'''
+    info = ssh_host("server", r'''
 echo "updated=$(date -u '+%Y-%m-%d %H:%M UTC')"
-echo "built=$(find /tmp/mrubinst_oaibsd/w/.lake/build/lib/lean -name '*.olean' 2>/dev/null | wc -l)"
+echo "primary_built=$(find /tmp/mrubinst_oaibsd/w/.lake/build/lib/lean -name '*.olean' 2>/dev/null | wc -l)"
 echo "total=$(wc -l < ~/oaibsd/bsd.modules)"
 echo "lean_procs=$(pgrep -c -x lean 2>/dev/null || echo 0)"
 echo "mem_avail_gb=$(awk '/MemAvailable:/{printf "%d", $2/1024/1024}' /proc/meminfo)"
@@ -90,7 +106,8 @@ echo "kernels_status=$(for k in nanoda conron conleche lean paranoid lean4lean34
 echo "--- stages"
 cat ~/oaibsd/STAGES
 ''')
-    info = re.sub(r'\bcpu\d+\b', 'server', info)
+    built_union, per_node = combined_built_count()
+    info = f"built={built_union}\n" + re.sub(r'\bcpu\d+\b', 'server', info)
     with open(os.path.join(REPO, "remote.txt"), "w") as f:
         f.write(info)
 
@@ -115,7 +132,7 @@ cat ~/oaibsd/STAGES
 
     if kv.get("build_done") == "running":
         S["pct"] = "build"
-        S["progress_label"] = f"Stage 1 (Compilation): {built:,} / {total:,} modules built"
+        S["progress_label"] = f"Stage 1 (Compilation): {built:,} / {total:,} unique modules built across 5 servers"
         S["checklist"][3]["status"] = "done"
         S["checklist"][3]["how"] = (
             'Lean <code>v4.34.1</code> from the official release server. Mathlib at pinned commit '
@@ -124,20 +141,18 @@ cat ~/oaibsd/STAGES
         )
         S["checklist"][5]["status"] = "run"
         S["checklist"][5]["how"] = (
-            f'Compiling across university compute servers: '
-            f'<strong>{built:,} / {total:,}</strong> modules built on the primary build server ({pct_val:.1f}%), '
-            f'plus parallel subtree builds on additional servers.'
+            f'Compiling in parallel across five university compute servers: '
+            f'<strong>{built:,} / {total:,}</strong> unique modules built ({pct_val:.1f}%).'
         )
         S["where"] = (
-            f'Compiling all {total:,} modules across university compute servers: '
-            f'<strong>{built:,} / {total:,} ({pct_val:.1f}%)</strong> built on the primary server so far '
-            '(with additional servers compiling disjoint subtrees in parallel). '
+            f'Compiling all {total:,} modules in parallel across five university compute servers: '
+            f'<strong>{built:,} / {total:,} ({pct_val:.1f}%)</strong> unique modules built so far. '
             'Once compilation finishes, we will run <code>#print axioms</code>, distribute <code>leanchecker</code> replay '
             'and all 11 <code>comparator</code> runs in parallel, and verify the exported proofs with all independent kernels '
             '(<code>nanoda</code>, <code>con-ron</code>, <code>con-leche</code>, Lean kernel, paranoid Lean kernel, and <code>lean4lean</code> for v4.34).'
         )
         S["note"] = (
-            f'Compilation running: {built:,}/{total:,} modules ({pct_val:.1f}%) on primary server. Last update {{{{updated}}}}.'
+            f'Compilation running across 5 servers: {built:,}/{total:,} unique modules ({pct_val:.1f}%). Last update {{{{updated}}}}.'
         )
         json.dump(S, open(st_path, "w"), indent=2)
         uw_bold = f"Status ({updated}): compiling ({built:,} / {total:,} modules, {pct_val:.1f}%)."
