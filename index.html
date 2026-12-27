@@ -61,18 +61,18 @@ table.k{border-collapse:collapse;margin:.6em 0;font-size:.95em}table.k td{border
 <body>
 <main>
 
-<div class="top-progress"><div class="top-progress-head"><span>Stage 1 (Compilation): 10,497 / 18,108 unique modules built across 5 servers</span><span class="top-progress-pct">58.0%</span></div><div class="bar" aria-label="progress"><span style="width:58.0%"></span></div></div>
+<div class="top-progress"><div class="top-progress-head"><span>Stage 1 (Compilation): 10,598 / 18,108 unique modules built across 5 servers</span><span class="top-progress-pct">58.5%</span></div><div class="bar" aria-label="progress"><span style="width:58.5%"></span></div></div>
 
 <h1>An independent check of the Lean proof of the strong Birch and Swinnerton-Dyer conjecture in openai/math</h1>
-<p class="sub">Checking the Lean 4 formalization released by OpenAI on 27 December 2026 at 07:10 UTC (repository <a href="https://github.com/openai/math">openai/math</a>, family 387, <a href="https://github.com/openai/math/blob/main/lean/docs/387.md">387.md</a>). Live status page; this page reports only our own runs. Last updated 2026-12-27 14:26 UTC.</p>
+<p class="sub">Checking the Lean 4 formalization released by OpenAI on 27 December 2026 at 07:10 UTC (repository <a href="https://github.com/openai/math">openai/math</a>, family 387, <a href="https://github.com/openai/math/blob/main/lean/docs/387.md">387.md</a>). Live status page; this page reports only our own runs. Last updated 2026-12-27 14:28 UTC.</p>
 <p class="sub"><a href="https://www.math.uwaterloo.ca/~mrubinst/">Michael Rubinstein</a> &middot; <a href="https://www.math.uwaterloo.ca/~mrubinst/openai_bsd/">UWaterloo summary page</a> &middot; <a href="https://github.com/mrubinst/openai-bsd-lean-check">GitHub repository</a> &middot; earlier checks: <a href="https://mrubinst.github.io/openai-erh-lean-check/">openai-erh-lean-check</a>, <a href="https://mrubinst.github.io/grh-lean-verification/">grh-lean-verification</a></p>
 
 <div class="box status">
   <span class="badge wait">In progress</span>
   <div>
-    <strong>Where things stand.</strong> Compiling all 18,108 modules in parallel across five university compute servers: <strong>10,497 / 18,108 (58.0%)</strong> unique modules built so far. Once compilation finishes, we will run <code>#print axioms</code>, distribute <code>leanchecker</code> replay and all 11 <code>comparator</code> runs in parallel, and verify the exported proofs with all independent kernels (<code>nanoda</code>, <code>con-ron</code>, <code>con-leche</code>, Lean kernel, paranoid Lean kernel, and <code>lean4lean</code> for v4.34).
-    <div class="bar" aria-label="progress"><span style="width:58.0%"></span></div>
-    <div style="font-size:.9rem;color:var(--muted)">Compilation running across 5 servers: 10,497/18,108 unique modules (58.0%). Last update 2026-12-27 14:26 UTC.</div>
+    <strong>Where things stand.</strong> Compiling all 18,108 modules in parallel across five university compute servers: <strong>10,598 / 18,108 (58.5%)</strong> unique modules built so far. Once compilation finishes, we will run <code>#print axioms</code>, distribute <code>leanchecker</code> replay and all 11 <code>comparator</code> runs in parallel, and verify the exported proofs with all independent kernels (<code>nanoda</code>, <code>con-ron</code>, <code>con-leche</code>, Lean kernel, paranoid Lean kernel, and <code>lean4lean</code> for v4.34).
+    <div class="bar" aria-label="progress"><span style="width:58.5%"></span></div>
+    <div style="font-size:.9rem;color:var(--muted)">Compilation running across 5 servers: 10,598/18,108 unique modules (58.5%). Last update 2026-12-27 14:28 UTC.</div>
   </div>
 </div>
 
@@ -89,7 +89,7 @@ table.k{border-collapse:collapse;margin:.6em 0;font-size:.95em}table.k td{border
 <tr><td><span class="badge ok">Done</span></td><td><div class="what">Static scan for unproved assumptions and kernel bypasses</div>
 <div class="how">Across all 18,108 files: 0 <code>axiom</code> declarations, 0 <code>native_decide</code>, 0 <code>implemented_by</code>, 0 <code>@[extern]</code>, 0 <code>unsafe</code>, 0 <code>ofReduceBool</code>, 0 <code>run_cmd</code>, 0 <code>addDecl</code>, 0 <code>csimp</code>, 0 <code>#eval</code>, 0 <code>debug.skipKernelTC</code>. <code>sorry</code> occurs only in the 11 challenge files (11 hits total; 0 elsewhere). All 133 regex matches for <code>admit</code> were verified to be identifier/field names (e.g. <code>h.admit</code>, <code>admit k l := by</code>), with 0 uses of the <code>admit</code> tactic. There are 186 <code>opaque</code> definitions, 13 <code>initialize</code> hooks (all trace classes or scoped tactic attributes), and 38/6/20 <code>macro</code>/<code>elab</code>/<code>syntax</code> declarations. A text scan is a first filter; authoritative checks follow below.</div></td></tr>
 <tr><td><span class="badge wait">Running</span></td><td><div class="what">Compile all 18,108 modules</div>
-<div class="how">Compiling in parallel across five university compute servers: <strong>10,497 / 18,108</strong> unique modules built (58.0%).</div></td></tr>
+<div class="how">Compiling in parallel across five university compute servers: <strong>10,598 / 18,108</strong> unique modules built (58.5%).</div></td></tr>
 <tr><td><span class="badge wait">To do</span></td><td><div class="what"><code>#print axioms</code> for all 11 theorems</div>
 <div class="how">Will verify every theorem depends only on <code>propext</code>, <code>Classical.choice</code>, and <code>Quot.sound</code>.</div></td></tr>
 <tr><td><span class="badge wait">To do</span></td><td><div class="what">Kernel replay of every module (<code>leanchecker</code>)</div>
