@@ -1,9 +1,9 @@
-built=11008
-updated=2026-12-27 14:33 UTC
-primary_built=7400
+built=11081
+updated=2026-12-27 14:34 UTC
+primary_built=7576
 total=18108
-lean_procs=50
-mem_avail_gb=1220
+lean_procs=31
+mem_avail_gb=1223
 build_done=running
 replay_ok=0
 replay_bad=0
@@ -45,3 +45,4 @@ kernels_status=
 2026-12-27T14:22:38Z server helper_build modsha ok 1182s tar=7.7G
 2026-12-27T14:24:00Z server helper_build satotate begin
 2026-12-27T14:32:30Z server helper_build erh_mono ok 1295s tar=9.1G
+2026-12-27T14:34:04Z server comparator EllipticCurveRiemannHypothesis begin (lake env comparator ComparatorChallenges/EllipticCurveRiemannHypothesis.json; sandbox: landrun)
