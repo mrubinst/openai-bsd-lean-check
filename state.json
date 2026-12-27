@@ -1,0 +1,82 @@
+{
+  "title": "OpenAI Strong BSD Lean Check",
+  "description": "An independent check, on University of Waterloo compute servers, of the Lean 4 formalization of the strong Birch and Swinnerton-Dyer conjecture and accompanying results released in openai/math (family 387) on 27 December 2026.",
+  "h1": "An independent check of the Lean proof of the strong Birch and Swinnerton-Dyer conjecture in openai/math",
+  "sub": "Checking the Lean 4 formalization released by OpenAI on 27 December 2026 at 07:10 UTC (repository <a href=\"https://github.com/openai/math\">openai/math</a>, family 387, <a href=\"https://github.com/openai/math/blob/main/lean/docs/387.md\">387.md</a>). Live status page; this page reports only our own runs. Last updated {{updated}}.",
+  "links": "<a href=\"https://www.math.uwaterloo.ca/~mrubinst/\">Michael Rubinstein</a> &middot; <a href=\"https://www.math.uwaterloo.ca/~mrubinst/openai_bsd/\">UWaterloo summary page</a> &middot; <a href=\"https://github.com/mrubinst/openai-bsd-lean-check\">GitHub repository</a> &middot; earlier checks: <a href=\"https://mrubinst.github.io/openai-erh-lean-check/\">openai-erh-lean-check</a>, <a href=\"https://mrubinst.github.io/grh-lean-verification/\">grh-lean-verification</a>",
+  "badge": ["wait", "In progress"],
+  "where": "Repository cloned, import closure computed (<strong>18,108 modules</strong>, 3,580,522 lines, importing only Mathlib and Lean), static scan clean, and workspace verified on <code>server</code>. Fetching Mathlib prebuilt cache now; compilation of all 18,108 modules starts next, followed by <code>#print axioms</code>, full <code>leanchecker</code> replay, Comparator on all 11 challenge files, and all independent kernels (nanoda, con-ron, con-leche, Lean kernel, paranoid kernel, and lean4lean for Lean 4.34).",
+  "pct": 0,
+  "note": "Mathlib cache download in progress on server (512-core AMD EPYC 9754). Last update {{updated}}.",
+  "checklist": [
+    {
+      "status": "done",
+      "what": "Source fetched from the public repository",
+      "how": "<code>git clone --depth 1 https://github.com/openai/math</code> on 27 December 2026, 13:29 UTC: commit <span class=\"mono\">0364b3e06d1c3b91010358658966a9ae79491f15</span> (PR #11, merged 2026-12-27 07:10:01 UTC). The Lean directory has 256,818 <code>.lean</code> files (2.9 GB)."
+    },
+    {
+      "status": "done",
+      "what": "Theorem statements inspected",
+      "how": "All 11 challenge files in <code>lean/ComparatorChallenges/</code> listed in <code>387.md</code> inspected; key BSD statements reproduced <a href=\"#statements\">below</a>. Deep semantic audit of the auxiliary definitions is a separate human task."
+    },
+    {
+      "status": "done",
+      "what": "Which modules the proof uses",
+      "how": "<strong>18,108 modules</strong>, 3,580,522 lines (138 MB), importing only Mathlib (1,787 modules) and Lean (10 modules) (<a href=\"#scope\">details</a>). Longest import chain: 390 modules."
+    },
+    {
+      "status": "run",
+      "what": "Dependencies are genuine upstream releases",
+      "how": "Lean <code>v4.34.1</code> from the official release server. Mathlib at pinned commit <span class=\"mono\">d13f23b7</span> from <code>leanprover-community/mathlib4</code>; downloading prebuilt cache and verifying the eight inherited dependency revisions against Mathlib's own manifest."
+    },
+    {
+      "status": "done",
+      "what": "Static scan for unproved assumptions and kernel bypasses",
+      "how": "Across all 18,108 files: 0 <code>axiom</code> declarations, 0 <code>native_decide</code>, 0 <code>implemented_by</code>, 0 <code>@[extern]</code>, 0 <code>unsafe</code>, 0 <code>ofReduceBool</code>, 0 <code>run_cmd</code>, 0 <code>addDecl</code>, 0 <code>csimp</code>, 0 <code>#eval</code>, 0 <code>debug.skipKernelTC</code>. <code>sorry</code> occurs only in the 11 challenge files (11 hits total; 0 elsewhere). All 133 regex matches for <code>admit</code> were verified to be identifier/field names (e.g. <code>h.admit</code>, <code>admit k l := by</code>), with 0 uses of the <code>admit</code> tactic. There are 186 <code>opaque</code> definitions, 13 <code>initialize</code> hooks (all trace classes or scoped tactic attributes), and 38/6/20 <code>macro</code>/<code>elab</code>/<code>syntax</code> declarations. A text scan is a first filter; authoritative checks follow below."
+    },
+    {
+      "status": "todo",
+      "what": "Compile all 18,108 modules",
+      "how": "Pending completion of Mathlib cache setup on <code>server</code> (512-core AMD EPYC 9754)."
+    },
+    {
+      "status": "todo",
+      "what": "<code>#print axioms</code> for all 11 theorems",
+      "how": "Will verify every theorem depends only on <code>propext</code>, <code>Classical.choice</code>, and <code>Quot.sound</code>."
+    },
+    {
+      "status": "todo",
+      "what": "Kernel replay of every module (<code>leanchecker</code>)",
+      "how": "Will replay all 18,108 modules through <code>leanchecker</code> distributed across idle <code>cpuN</code> machines."
+    },
+    {
+      "status": "todo",
+      "what": "Comparator on all 11 challenge configs",
+      "how": "Will run <code>comparator</code> v4.34.0 (inside <code>landrun</code>) in parallel across all 11 JSON configs in <code>lean/ComparatorChallenges/</code>."
+    },
+    {
+      "status": "todo",
+      "what": "Independent kernels on the export + lean4lean (v4.34)",
+      "how": "Will export all 11 theorems via <code>lean4export</code> (commit <code>076e8e57</code>) and verify with <code>nanoda</code> (Rust), <code>con-ron</code>, <code>con-leche</code>, <code>leanchecker --from-export</code>, <code>leanchecker-paranoid --from-export</code>, plus <code>lean4lean</code> (commit <code>0048ed71</code>, built for Lean v4.34.1)."
+    }
+  ],
+  "log": [
+    {
+      "t": "2026-12-27 13:35 UTC",
+      "text": "Live verification page published; Mathlib prebuilt cache downloading on <code>server</code> (<code>cache:exe</code> built)."
+    },
+    {
+      "t": "2026-12-27 13:32 UTC",
+      "text": "Verified all 133 <code>admit</code> regex matches are structure fields/identifiers (0 <code>admit</code> tactics); unpacked 18,108 source files on <code>server</code> with SHA-256 verification."
+    },
+    {
+      "t": "2026-12-27 13:31 UTC",
+      "text": "Import closure computed: 18,108 modules (3,580,522 lines, longest chain 390), importing only Mathlib and Lean. Static scan completed."
+    },
+    {
+      "t": "2026-12-27 13:29 UTC",
+      "text": "Repository cloned (commit <span class=\"mono\">0364b3e0</span>, 256,818 Lean files) and <code>lean4lean</code> (commit <code>0048ed71</code> for v4.34.1) built on <code>server</code>."
+    }
+  ],
+  "footer": "The checks are run with an AI agent on Michael Rubinstein's University of Waterloo compute allocation; every result here comes from our own runs. Source of this page: <a href=\"https://github.com/mrubinst/openai-bsd-lean-check\">github.com/mrubinst/openai-bsd-lean-check</a>."
+}

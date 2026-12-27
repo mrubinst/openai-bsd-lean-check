@@ -1,0 +1,87 @@
+<h2 id="statements">What exactly is claimed</h2>
+<p>The repository <a href="https://github.com/openai/math">openai/math</a> (family 387, <a href="https://github.com/openai/math/blob/main/lean/docs/387.md">lean/docs/387.md</a>, merged 27 December 2026 at 07:10 UTC, commit <span class="mono">0364b3e06d1c3b91010358658966a9ae79491f15</span>) contains eight accompanying manuscripts (dated 25 December 2026) and a Lean 4 formalization covering eleven Comparator challenge files in <code>lean/ComparatorChallenges/</code>:</p>
+
+<table class="k">
+<tr><td><strong>1. Strong BSD (abelian varieties over number fields)</strong></td><td><code>NumberFieldBSD.lean</code> &rarr; <code>OAI.AlgebraicGeometry.AbelianVariety.birchSwinnertonDyer</code> (12,859 modules, depth 378)</td></tr>
+<tr><td><strong>2. Hasse&ndash;Weil L-function nonvanishing for Re(s) &gt; 1</strong></td><td><code>AbelianVarietyLFunctionNonvanishing.lean</code> &rarr; <code>OAI.AlgebraicGeometry.AbelianVariety.exists_hasseWeilLFunction_and_nonvanishing</code> (12,858 modules, depth 377)</td></tr>
+<tr><td><strong>3. Strong BSD (elliptic curves over &Qopf;, minimal equation)</strong></td><td><code>StrongBSD.lean</code> &rarr; <code>OAI.NumberTheory.EllipticCurve.BSD.strong_bsd</code> (15,524 modules, depth 378)</td></tr>
+<tr><td><strong>4. Strong BSD (elliptic curves over &Qopf;, Formal Conjectures)</strong></td><td><code>FCStrongBSD.lean</code> &rarr; <code>WeierstrassCurve.Affine.Rat.strongBSD</code> (15,696 modules, depth 379)</td></tr>
+<tr><td><strong>5. Riemann hypothesis for elliptic curves over &Qopf;</strong></td><td><code>EllipticCurveRiemannHypothesis.lean</code> &rarr; <code>OAI.NumberTheory.EllipticCurve.LSeries.riemann_hypothesis</code> (3,450 modules, depth 140)</td></tr>
+<tr><td><strong>6. Conjugate weight-two cuspidal eigenform ranks</strong></td><td><code>ConjugateEigenformRanks.lean</code> &rarr; <code>OAI.NumberTheory.BirchSwinnertonDyer.BSDSpec.P8.Flute.conjugate_eigenform_ranks</code> (13,105 modules, depth 375)</td></tr>
+<tr><td><strong>7. Order of vanishing of Artin twists at s = 1</strong></td><td><code>EquivariantBSDRank.lean</code> &rarr; <code>OAI.NumberTheory.BirchSwinnertonDyer.BSDSpec.P7.equivariant_bsd_rank</code> (12,711 modules, depth 374)</td></tr>
+<tr><td><strong>8. Sato&ndash;Tate equidistribution for abelian varieties</strong></td><td><code>SatoTate.lean</code> &rarr; <code>OAI.NumberTheory.BirchSwinnertonDyer.BSDSpec.Trace.Sato.Equidistribution.sato_tate</code> (8,499 modules, depth 256)</td></tr>
+<tr><td><strong>9. &ell;-independence of connected monodromy groups</strong></td><td><code>MonodromyIndependence.lean</code> &rarr; <code>OAI.NumberTheory.BirchSwinnertonDyer.BSDSpec.Trace.Monodromy.monodromy_independence</code> (2,734 modules, depth 148)</td></tr>
+<tr><td><strong>10. Realization of prescribed p-primary Sha</strong></td><td><code>PrescribedSha.lean</code> &rarr; <code>OAI.NumberTheory.BirchSwinnertonDyer.BSDSpec.Abelian.prescribed_sha</code> (16,412 modules, depth 390)</td></tr>
+<tr><td><strong>11. Cyclotomic length formula (Kato main conjecture)</strong></td><td><code>KatoMainConjecture.lean</code> &rarr; <code>OAI.NumberTheory.BirchSwinnertonDyer.BSDSpec.Kato.kato_main_conjecture</code> (16,083 modules, depth 384)</td></tr>
+</table>
+
+<h3>Core BSD theorem statements</h3>
+<p><strong>Strong BSD for abelian varieties over number fields</strong> (<code>ComparatorChallenges/NumberFieldBSD.lean</code>):</p>
+<pre><code>theorem birchSwinnertonDyer (A : Points K) (hA : A.IsAV) :
+    Module.Finite ℤ A.rational ∧ (∀ C, Finite (Sha A C)) ∧
+    Nonempty (Arithmetic A) ∧ (∃ L, IsHasseWeilLFunction A L) ∧
+    ∃ c : ℝ, 0 &lt; c ∧ (∀ X : Arithmetic A, X.B = c) ∧
+      ∀ L, IsHasseWeilLFunction A L →
+        analyticOrderAt L 1 = A.rank ∧ iteratedDeriv A.rank L 1 / A.rank.factorial = (c : ℂ)</code></pre>
+
+<p><strong>Strong BSD for elliptic curves over &Qopf; using a global minimal Weierstrass equation</strong> (<code>ComparatorChallenges/StrongBSD.lean</code>):</p>
+<pre><code>theorem strong_bsd (E : WeierstrassCurve ℚ) [E.IsElliptic] :
+    let r := Module.finrank ℤ E.toAffine.Point
+    let Continues (L : ℂ → ℂ) := Differentiable ℂ L ∧ ∀ s : ℂ, 3 / 2 &lt; s.re → L s = E.LSeries s
+    Module.Finite ℤ E.toAffine.Point ∧
+    Finite (mordellWeilTorsion E) ∧
+    Finite (LocallyTrivialClasses E) ∧
+    Nonempty (Module.Basis (Fin r) ℤ (MordellWeilLattice E)) ∧
+    (∃! b, IsNeronTatePairing E b) ∧
+    (∃ C : WeierstrassCurve.VariableChange ℚ, IsGloballyMinimal (C • E)) ∧
+    (∃! c, HasTamagawaNumbers E c) ∧
+    (∀ c, HasTamagawaNumbers E c → {p | c p ≠ 1}.Finite ∧ ∀ p, 0 &lt; c p) ∧
+    (∃! L, Continues L) ∧
+    ∀ L, Continues L → analyticOrderAt L 1 = r ∧
+      ∀ C : WeierstrassCurve.VariableChange ℚ, IsGloballyMinimal (C • E) →
+      ∀ c, HasTamagawaNumbers E c →
+      ∀ b, IsNeronTatePairing E b →
+      ∀ e : Module.Basis (Fin r) ℤ (MordellWeilLattice E),
+        let Ω := ((C • E).baseChange ℝ).omegaIntegral
+        let R := (Matrix.of fun i j =&gt; b (e i) (e j)).det
+        iteratedDeriv r L 1 / r.factorial =
+          ((Ω * R * Nat.card (LocallyTrivialClasses E) * (∏ᶠ p, c p : ℕ) /
+            (Nat.card (mordellWeilTorsion E) : ℝ) ^ 2 : ℝ) : ℂ)</code></pre>
+
+<p><strong>Strong BSD for elliptic curves over &Qopf;, Formal Conjectures formulation</strong> (<code>ComparatorChallenges/FCStrongBSD.lean</code>):</p>
+<pre><code>def bsdQuotient [E.IsElliptic] [Module.Finite ℤ E.Point] : ℝ :=
+  E.period * Point.regulator E * Nat.card E.tateShafarevich * E.toProjective.tamagawaProduct /
+      (|(discr K : ℝ)|.sqrt * (Nat.card &lt;| AddCommGroup.torsion E.Point) ^ 2 : ℝ)
+
+def StrongBSD [E.IsElliptic] [Module.Finite ℤ E.Point] : Prop := ∃ L : ℂ → ℂ,
+  HasMeromorphicContinuation E L ∧ meromorphicOrderAt L 1 = Module.finrank ℤ E.Point ∧
+    Finite E.tateShafarevich ∧ meromorphicTrailingCoeffAt L 1 = bsdQuotient E
+
+theorem strongBSD [Module.Finite ℤ E.Point] : NumberField.StrongBSD E</code></pre>
+
+<p><strong>Riemann hypothesis for elliptic curves over &Qopf;</strong> (<code>ComparatorChallenges/EllipticCurveRiemannHypothesis.lean</code>):</p>
+<pre><code>theorem riemann_hypothesis (E : WeierstrassCurve ℚ) [E.IsElliptic] :
+    ∃ (N : ℕ) (L Λ : ℂ → ℂ), 0 &lt; N ∧
+      Differentiable ℂ L ∧ (∀ s : ℂ, 3 / 2 &lt; s.re → L s = E.LSeries s) ∧
+      Differentiable ℂ Λ ∧
+      (∀ s : ℂ, 0 &lt; s.re →
+        Λ s = ((√N / (2 * π) : ℝ) : ℂ) ^ s * Complex.Gamma s * L s) ∧
+      (∃ w : ℂ, (w = 1 ∨ w = -1) ∧ ∀ s : ℂ, Λ (2 - s) = w * Λ s) ∧
+      ∀ s : ℂ, Λ s = 0 → s.re = 1</code></pre>
+
+<h2 id="scope">What we build, and why only part of the repository</h2>
+<p>The Lean directory of the repository holds 256,818 files across several hundred developments. The eleven family-387 challenges above depend on <strong>18,108 of its modules</strong> (3,580,522 lines, 138 MB of source), and these import nothing outside Mathlib and Lean (1,787 Mathlib modules and 10 Lean core modules; longest import chain: 390 modules). We found this set by following <code>import</code> lines from all eleven challenge and solution modules.</p>
+<p>The repository's own <code>lakefile.lean</code> declares 59 dependencies needed by other results. None beyond Mathlib and its eight inherited dependencies is imported by the 18,108 modules checked here. So the check runs in a clean workspace containing exactly those 18,108 source files copied unchanged (SHA-256 verified against the clone), with the same package name (<code>OAI</code>), the same compiler option (<code>autoImplicit false</code>), the same Lean version (<code>v4.34.1</code>), and Mathlib and its eight dependencies at the exact commits pinned in the repository's <code>lake-manifest.json</code>. Kernel results do not depend on this choice: the kernel sees only the declarations.</p>
+
+<div class="kv">
+<div>Repository commit</div><div class="mono">0364b3e06d1c3b91010358658966a9ae79491f15</div>
+<div>Release timestamp</div><div>2026-12-27 07:10:01 UTC (PR #11 merged)</div>
+<div>Lean</div><div><code>leanprover/lean4:v4.34.1</code> (as pinned)</div>
+<div>Mathlib</div><div class="mono">d13f23b723b8a846827a245b89c10fc7d3f11612 (as pinned), prebuilt files from Mathlib's cache</div>
+<div>Hardware</div><div>University of Waterloo Math Faculty compute servers (<code>server</code>/<code>server</code> 512-core AMD EPYC 9754, plus <code>server</code>/<code>server</code>/<code>server</code>/<code>server</code> 160-core Xeon nodes for parallel post-build verification)</div>
+<div>Tools</div><div>comparator v4.34.0, lean4export <span class="mono">076e8e57</span>, landrun <span class="mono">573aa72</span>, lean4lean <span class="mono">0048ed71</span> (all built with Lean v4.34.1), plus the v4.35.0 kernel suite (<code>nanoda_bin</code>, <code>con-ron</code>, <code>con-leche</code>, <code>leanchecker</code>, <code>leanchecker-paranoid</code>)</div>
+</div>
+
+<h2>What a successful check will and won't mean</h2>
+<p>If the build succeeds, the axioms are the standard three, and the kernels and comparator accept, then the eleven Lean statements above are proved in Lean, assuming the soundness of the type-theory kernels and that the definitions in Mathlib and the challenge files match the mathematical objects intended. Reading and auditing the definitions in the challenge files (especially for the abelian-variety and Kato statements) is a separate human task; what the machine checks is that the proofs establish <em>these</em> formal statements from Lean's three standard axioms.</p>
+<p>If a step fails, we report the failure and its cause as found.</p>

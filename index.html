@@ -1,0 +1,211 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>OpenAI Strong BSD Lean Check</title>
+<meta name="description" content="An independent check, on University of Waterloo compute servers, of the Lean 4 formalization of the strong Birch and Swinnerton-Dyer conjecture and accompanying results released in openai/math (family 387) on 27 December 2026.">
+<style>
+:root{
+  --bg:#fbfaf7; --fg:#1d1d1f; --muted:#5f6368; --line:#e3e0d8; --card:#ffffff;
+  --accent:#2f5d8a; --ok:#1e7a46; --okbg:#e6f4ec; --wait:#8a5a00; --waitbg:#fdf3dc;
+  --bad:#a12a2a; --badbg:#fbe7e7; --code:#f3f1ec;
+}
+@media (prefers-color-scheme: dark){ :root:not([data-theme="light"]){
+  --bg:#141517; --fg:#e8e6e3; --muted:#a0a4a8; --line:#2c2e33; --card:#1b1c1f;
+  --accent:#8db4dc; --ok:#6fcf97; --okbg:#173326; --wait:#f2c46d; --waitbg:#3a2e14;
+  --bad:#ff9a9a; --badbg:#3b1a1a; --code:#22242a; } }
+:root[data-theme="dark"]{
+  --bg:#141517; --fg:#e8e6e3; --muted:#a0a4a8; --line:#2c2e33; --card:#1b1c1f;
+  --accent:#8db4dc; --ok:#6fcf97; --okbg:#173326; --wait:#f2c46d; --waitbg:#3a2e14;
+  --bad:#ff9a9a; --badbg:#3b1a1a; --code:#22242a; }
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.6 Georgia,"Iowan Old Style","Palatino Linotype",serif}
+main{max-width:860px;margin:0 auto;padding:40px 16px 80px}
+h1{font-size:1.9rem;line-height:1.25;margin:0 0 .4rem}
+h2{font-size:1.25rem;margin:2.6rem 0 .8rem;padding-bottom:.3rem;border-bottom:1px solid var(--line)}
+h3{font-size:1.02rem;margin:1.6rem 0 .4rem}
+p,li{max-width:72ch}
+a{color:var(--accent)}
+.sub{color:var(--muted);margin:0 0 1.4rem}
+code,pre{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.86em}
+code{background:var(--code);padding:.1em .3em;border-radius:4px}
+pre{background:var(--code);padding:12px 14px;border-radius:8px;overflow-x:auto;line-height:1.45}
+pre code{background:none;padding:0}
+.box{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px 18px;margin:1rem 0}
+.status{display:flex;gap:14px;align-items:flex-start}
+.badge{display:inline-block;font:600 .74rem/1 ui-sans-serif,system-ui,sans-serif;letter-spacing:.03em;text-transform:uppercase;padding:.38em .6em;border-radius:999px;white-space:nowrap}
+.ok{background:var(--okbg);color:var(--ok)} .wait{background:var(--waitbg);color:var(--wait)} .bad{background:var(--badbg);color:var(--bad)}
+.steps{width:100%;border-collapse:collapse;font-size:.95rem}
+.steps td{border-top:1px solid var(--line);padding:10px 8px;vertical-align:top}
+.steps td:first-child{width:7.5rem}
+.steps .what{font-weight:600}
+.steps .how{color:var(--muted);font-size:.9rem}
+.bar{height:10px;background:var(--code);border-radius:6px;overflow:hidden;margin:.5rem 0}
+.bar>span{display:block;height:100%;background:var(--accent)}
+.kv{display:grid;grid-template-columns:max-content 1fr;gap:4px 16px;font-size:.93rem}
+.kv div:nth-child(odd){color:var(--muted)}
+.mono{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.85em;word-break:break-all}
+.log li{margin:.25rem 0}
+.log time{font-family:ui-monospace,Menlo,monospace;font-size:.82em;color:var(--muted);margin-right:.5em}
+footer{margin-top:3rem;color:var(--muted);font-size:.88rem}
+@media (max-width:560px){ .steps td:first-child{width:auto} .kv{grid-template-columns:1fr} }
+
+table.k{border-collapse:collapse;margin:.6em 0;font-size:.95em}table.k td{border-top:1px solid #ddd;padding:.3em .7em .3em 0;vertical-align:top}table.k td:first-child{white-space:nowrap}
+</style>
+</head>
+<body>
+<main>
+
+<h1>An independent check of the Lean proof of the strong Birch and Swinnerton-Dyer conjecture in openai/math</h1>
+<p class="sub">Checking the Lean 4 formalization released by OpenAI on 27 December 2026 at 07:10 UTC (repository <a href="https://github.com/openai/math">openai/math</a>, family 387, <a href="https://github.com/openai/math/blob/main/lean/docs/387.md">387.md</a>). Live status page; this page reports only our own runs. Last updated 2026-12-27 13:36 UTC.</p>
+<p class="sub"><a href="https://www.math.uwaterloo.ca/~mrubinst/">Michael Rubinstein</a> &middot; <a href="https://www.math.uwaterloo.ca/~mrubinst/openai_bsd/">UWaterloo summary page</a> &middot; <a href="https://github.com/mrubinst/openai-bsd-lean-check">GitHub repository</a> &middot; earlier checks: <a href="https://mrubinst.github.io/openai-erh-lean-check/">openai-erh-lean-check</a>, <a href="https://mrubinst.github.io/grh-lean-verification/">grh-lean-verification</a></p>
+
+<div class="box status">
+  <span class="badge wait">In progress</span>
+  <div>
+    <strong>Where things stand.</strong> Repository cloned, import closure computed (<strong>18,108 modules</strong>, 3,580,522 lines, importing only Mathlib and Lean), static scan clean, and workspace verified on <code>server</code>. Fetching Mathlib prebuilt cache now; compilation of all 18,108 modules starts next, followed by <code>#print axioms</code>, full <code>leanchecker</code> replay, Comparator on all 11 challenge files, and all independent kernels (nanoda, con-ron, con-leche, Lean kernel, paranoid kernel, and lean4lean for Lean 4.34).
+    <div class="bar" aria-label="progress"><span style="width:0%"></span></div>
+    <div style="font-size:.9rem;color:var(--muted)">Mathlib cache download in progress on server (512-core AMD EPYC 9754). Last update 2026-12-27 13:36 UTC.</div>
+  </div>
+</div>
+
+<h2>Checklist</h2>
+<table class="steps">
+<tr><td><span class="badge ok">Done</span></td><td><div class="what">Source fetched from the public repository</div>
+<div class="how"><code>git clone --depth 1 https://github.com/openai/math</code> on 27 December 2026, 13:29 UTC: commit <span class="mono">0364b3e06d1c3b91010358658966a9ae79491f15</span> (PR #11, merged 2026-12-27 07:10:01 UTC). The Lean directory has 256,818 <code>.lean</code> files (2.9 GB).</div></td></tr>
+<tr><td><span class="badge ok">Done</span></td><td><div class="what">Theorem statements inspected</div>
+<div class="how">All 11 challenge files in <code>lean/ComparatorChallenges/</code> listed in <code>387.md</code> inspected; key BSD statements reproduced <a href="#statements">below</a>. Deep semantic audit of the auxiliary definitions is a separate human task.</div></td></tr>
+<tr><td><span class="badge ok">Done</span></td><td><div class="what">Which modules the proof uses</div>
+<div class="how"><strong>18,108 modules</strong>, 3,580,522 lines (138 MB), importing only Mathlib (1,787 modules) and Lean (10 modules) (<a href="#scope">details</a>). Longest import chain: 390 modules.</div></td></tr>
+<tr><td><span class="badge wait">Running</span></td><td><div class="what">Dependencies are genuine upstream releases</div>
+<div class="how">Lean <code>v4.34.1</code> from the official release server. Mathlib at pinned commit <span class="mono">d13f23b7</span> from <code>leanprover-community/mathlib4</code>; downloading prebuilt cache and verifying the eight inherited dependency revisions against Mathlib's own manifest.</div></td></tr>
+<tr><td><span class="badge ok">Done</span></td><td><div class="what">Static scan for unproved assumptions and kernel bypasses</div>
+<div class="how">Across all 18,108 files: 0 <code>axiom</code> declarations, 0 <code>native_decide</code>, 0 <code>implemented_by</code>, 0 <code>@[extern]</code>, 0 <code>unsafe</code>, 0 <code>ofReduceBool</code>, 0 <code>run_cmd</code>, 0 <code>addDecl</code>, 0 <code>csimp</code>, 0 <code>#eval</code>, 0 <code>debug.skipKernelTC</code>. <code>sorry</code> occurs only in the 11 challenge files (11 hits total; 0 elsewhere). All 133 regex matches for <code>admit</code> were verified to be identifier/field names (e.g. <code>h.admit</code>, <code>admit k l := by</code>), with 0 uses of the <code>admit</code> tactic. There are 186 <code>opaque</code> definitions, 13 <code>initialize</code> hooks (all trace classes or scoped tactic attributes), and 38/6/20 <code>macro</code>/<code>elab</code>/<code>syntax</code> declarations. A text scan is a first filter; authoritative checks follow below.</div></td></tr>
+<tr><td><span class="badge wait">To do</span></td><td><div class="what">Compile all 18,108 modules</div>
+<div class="how">Pending completion of Mathlib cache setup on <code>server</code> (512-core AMD EPYC 9754).</div></td></tr>
+<tr><td><span class="badge wait">To do</span></td><td><div class="what"><code>#print axioms</code> for all 11 theorems</div>
+<div class="how">Will verify every theorem depends only on <code>propext</code>, <code>Classical.choice</code>, and <code>Quot.sound</code>.</div></td></tr>
+<tr><td><span class="badge wait">To do</span></td><td><div class="what">Kernel replay of every module (<code>leanchecker</code>)</div>
+<div class="how">Will replay all 18,108 modules through <code>leanchecker</code> distributed across idle <code>cpuN</code> machines.</div></td></tr>
+<tr><td><span class="badge wait">To do</span></td><td><div class="what">Comparator on all 11 challenge configs</div>
+<div class="how">Will run <code>comparator</code> v4.34.0 (inside <code>landrun</code>) in parallel across all 11 JSON configs in <code>lean/ComparatorChallenges/</code>.</div></td></tr>
+<tr><td><span class="badge wait">To do</span></td><td><div class="what">Independent kernels on the export + lean4lean (v4.34)</div>
+<div class="how">Will export all 11 theorems via <code>lean4export</code> (commit <code>076e8e57</code>) and verify with <code>nanoda</code> (Rust), <code>con-ron</code>, <code>con-leche</code>, <code>leanchecker --from-export</code>, <code>leanchecker-paranoid --from-export</code>, plus <code>lean4lean</code> (commit <code>0048ed71</code>, built for Lean v4.34.1).</div></td></tr>
+</table>
+
+<h2 id="statements">What exactly is claimed</h2>
+<p>The repository <a href="https://github.com/openai/math">openai/math</a> (family 387, <a href="https://github.com/openai/math/blob/main/lean/docs/387.md">lean/docs/387.md</a>, merged 27 December 2026 at 07:10 UTC, commit <span class="mono">0364b3e06d1c3b91010358658966a9ae79491f15</span>) contains eight accompanying manuscripts (dated 25 December 2026) and a Lean 4 formalization covering eleven Comparator challenge files in <code>lean/ComparatorChallenges/</code>:</p>
+
+<table class="k">
+<tr><td><strong>1. Strong BSD (abelian varieties over number fields)</strong></td><td><code>NumberFieldBSD.lean</code> &rarr; <code>OAI.AlgebraicGeometry.AbelianVariety.birchSwinnertonDyer</code> (12,859 modules, depth 378)</td></tr>
+<tr><td><strong>2. Hasse&ndash;Weil L-function nonvanishing for Re(s) &gt; 1</strong></td><td><code>AbelianVarietyLFunctionNonvanishing.lean</code> &rarr; <code>OAI.AlgebraicGeometry.AbelianVariety.exists_hasseWeilLFunction_and_nonvanishing</code> (12,858 modules, depth 377)</td></tr>
+<tr><td><strong>3. Strong BSD (elliptic curves over &Qopf;, minimal equation)</strong></td><td><code>StrongBSD.lean</code> &rarr; <code>OAI.NumberTheory.EllipticCurve.BSD.strong_bsd</code> (15,524 modules, depth 378)</td></tr>
+<tr><td><strong>4. Strong BSD (elliptic curves over &Qopf;, Formal Conjectures)</strong></td><td><code>FCStrongBSD.lean</code> &rarr; <code>WeierstrassCurve.Affine.Rat.strongBSD</code> (15,696 modules, depth 379)</td></tr>
+<tr><td><strong>5. Riemann hypothesis for elliptic curves over &Qopf;</strong></td><td><code>EllipticCurveRiemannHypothesis.lean</code> &rarr; <code>OAI.NumberTheory.EllipticCurve.LSeries.riemann_hypothesis</code> (3,450 modules, depth 140)</td></tr>
+<tr><td><strong>6. Conjugate weight-two cuspidal eigenform ranks</strong></td><td><code>ConjugateEigenformRanks.lean</code> &rarr; <code>OAI.NumberTheory.BirchSwinnertonDyer.BSDSpec.P8.Flute.conjugate_eigenform_ranks</code> (13,105 modules, depth 375)</td></tr>
+<tr><td><strong>7. Order of vanishing of Artin twists at s = 1</strong></td><td><code>EquivariantBSDRank.lean</code> &rarr; <code>OAI.NumberTheory.BirchSwinnertonDyer.BSDSpec.P7.equivariant_bsd_rank</code> (12,711 modules, depth 374)</td></tr>
+<tr><td><strong>8. Sato&ndash;Tate equidistribution for abelian varieties</strong></td><td><code>SatoTate.lean</code> &rarr; <code>OAI.NumberTheory.BirchSwinnertonDyer.BSDSpec.Trace.Sato.Equidistribution.sato_tate</code> (8,499 modules, depth 256)</td></tr>
+<tr><td><strong>9. &ell;-independence of connected monodromy groups</strong></td><td><code>MonodromyIndependence.lean</code> &rarr; <code>OAI.NumberTheory.BirchSwinnertonDyer.BSDSpec.Trace.Monodromy.monodromy_independence</code> (2,734 modules, depth 148)</td></tr>
+<tr><td><strong>10. Realization of prescribed p-primary Sha</strong></td><td><code>PrescribedSha.lean</code> &rarr; <code>OAI.NumberTheory.BirchSwinnertonDyer.BSDSpec.Abelian.prescribed_sha</code> (16,412 modules, depth 390)</td></tr>
+<tr><td><strong>11. Cyclotomic length formula (Kato main conjecture)</strong></td><td><code>KatoMainConjecture.lean</code> &rarr; <code>OAI.NumberTheory.BirchSwinnertonDyer.BSDSpec.Kato.kato_main_conjecture</code> (16,083 modules, depth 384)</td></tr>
+</table>
+
+<h3>Core BSD theorem statements</h3>
+<p><strong>Strong BSD for abelian varieties over number fields</strong> (<code>ComparatorChallenges/NumberFieldBSD.lean</code>):</p>
+<pre><code>theorem birchSwinnertonDyer (A : Points K) (hA : A.IsAV) :
+    Module.Finite ℤ A.rational ∧ (∀ C, Finite (Sha A C)) ∧
+    Nonempty (Arithmetic A) ∧ (∃ L, IsHasseWeilLFunction A L) ∧
+    ∃ c : ℝ, 0 &lt; c ∧ (∀ X : Arithmetic A, X.B = c) ∧
+      ∀ L, IsHasseWeilLFunction A L →
+        analyticOrderAt L 1 = A.rank ∧ iteratedDeriv A.rank L 1 / A.rank.factorial = (c : ℂ)</code></pre>
+
+<p><strong>Strong BSD for elliptic curves over &Qopf; using a global minimal Weierstrass equation</strong> (<code>ComparatorChallenges/StrongBSD.lean</code>):</p>
+<pre><code>theorem strong_bsd (E : WeierstrassCurve ℚ) [E.IsElliptic] :
+    let r := Module.finrank ℤ E.toAffine.Point
+    let Continues (L : ℂ → ℂ) := Differentiable ℂ L ∧ ∀ s : ℂ, 3 / 2 &lt; s.re → L s = E.LSeries s
+    Module.Finite ℤ E.toAffine.Point ∧
+    Finite (mordellWeilTorsion E) ∧
+    Finite (LocallyTrivialClasses E) ∧
+    Nonempty (Module.Basis (Fin r) ℤ (MordellWeilLattice E)) ∧
+    (∃! b, IsNeronTatePairing E b) ∧
+    (∃ C : WeierstrassCurve.VariableChange ℚ, IsGloballyMinimal (C • E)) ∧
+    (∃! c, HasTamagawaNumbers E c) ∧
+    (∀ c, HasTamagawaNumbers E c → {p | c p ≠ 1}.Finite ∧ ∀ p, 0 &lt; c p) ∧
+    (∃! L, Continues L) ∧
+    ∀ L, Continues L → analyticOrderAt L 1 = r ∧
+      ∀ C : WeierstrassCurve.VariableChange ℚ, IsGloballyMinimal (C • E) →
+      ∀ c, HasTamagawaNumbers E c →
+      ∀ b, IsNeronTatePairing E b →
+      ∀ e : Module.Basis (Fin r) ℤ (MordellWeilLattice E),
+        let Ω := ((C • E).baseChange ℝ).omegaIntegral
+        let R := (Matrix.of fun i j =&gt; b (e i) (e j)).det
+        iteratedDeriv r L 1 / r.factorial =
+          ((Ω * R * Nat.card (LocallyTrivialClasses E) * (∏ᶠ p, c p : ℕ) /
+            (Nat.card (mordellWeilTorsion E) : ℝ) ^ 2 : ℝ) : ℂ)</code></pre>
+
+<p><strong>Strong BSD for elliptic curves over &Qopf;, Formal Conjectures formulation</strong> (<code>ComparatorChallenges/FCStrongBSD.lean</code>):</p>
+<pre><code>def bsdQuotient [E.IsElliptic] [Module.Finite ℤ E.Point] : ℝ :=
+  E.period * Point.regulator E * Nat.card E.tateShafarevich * E.toProjective.tamagawaProduct /
+      (|(discr K : ℝ)|.sqrt * (Nat.card &lt;| AddCommGroup.torsion E.Point) ^ 2 : ℝ)
+
+def StrongBSD [E.IsElliptic] [Module.Finite ℤ E.Point] : Prop := ∃ L : ℂ → ℂ,
+  HasMeromorphicContinuation E L ∧ meromorphicOrderAt L 1 = Module.finrank ℤ E.Point ∧
+    Finite E.tateShafarevich ∧ meromorphicTrailingCoeffAt L 1 = bsdQuotient E
+
+theorem strongBSD [Module.Finite ℤ E.Point] : NumberField.StrongBSD E</code></pre>
+
+<p><strong>Riemann hypothesis for elliptic curves over &Qopf;</strong> (<code>ComparatorChallenges/EllipticCurveRiemannHypothesis.lean</code>):</p>
+<pre><code>theorem riemann_hypothesis (E : WeierstrassCurve ℚ) [E.IsElliptic] :
+    ∃ (N : ℕ) (L Λ : ℂ → ℂ), 0 &lt; N ∧
+      Differentiable ℂ L ∧ (∀ s : ℂ, 3 / 2 &lt; s.re → L s = E.LSeries s) ∧
+      Differentiable ℂ Λ ∧
+      (∀ s : ℂ, 0 &lt; s.re →
+        Λ s = ((√N / (2 * π) : ℝ) : ℂ) ^ s * Complex.Gamma s * L s) ∧
+      (∃ w : ℂ, (w = 1 ∨ w = -1) ∧ ∀ s : ℂ, Λ (2 - s) = w * Λ s) ∧
+      ∀ s : ℂ, Λ s = 0 → s.re = 1</code></pre>
+
+<h2 id="scope">What we build, and why only part of the repository</h2>
+<p>The Lean directory of the repository holds 256,818 files across several hundred developments. The eleven family-387 challenges above depend on <strong>18,108 of its modules</strong> (3,580,522 lines, 138 MB of source), and these import nothing outside Mathlib and Lean (1,787 Mathlib modules and 10 Lean core modules; longest import chain: 390 modules). We found this set by following <code>import</code> lines from all eleven challenge and solution modules.</p>
+<p>The repository's own <code>lakefile.lean</code> declares 59 dependencies needed by other results. None beyond Mathlib and its eight inherited dependencies is imported by the 18,108 modules checked here. So the check runs in a clean workspace containing exactly those 18,108 source files copied unchanged (SHA-256 verified against the clone), with the same package name (<code>OAI</code>), the same compiler option (<code>autoImplicit false</code>), the same Lean version (<code>v4.34.1</code>), and Mathlib and its eight dependencies at the exact commits pinned in the repository's <code>lake-manifest.json</code>. Kernel results do not depend on this choice: the kernel sees only the declarations.</p>
+
+<div class="kv">
+<div>Repository commit</div><div class="mono">0364b3e06d1c3b91010358658966a9ae79491f15</div>
+<div>Release timestamp</div><div>2026-12-27 07:10:01 UTC (PR #11 merged)</div>
+<div>Lean</div><div><code>leanprover/lean4:v4.34.1</code> (as pinned)</div>
+<div>Mathlib</div><div class="mono">d13f23b723b8a846827a245b89c10fc7d3f11612 (as pinned), prebuilt files from Mathlib's cache</div>
+<div>Hardware</div><div>University of Waterloo Math Faculty compute servers (<code>server</code>/<code>server</code> 512-core AMD EPYC 9754, plus <code>server</code>/<code>server</code>/<code>server</code>/<code>server</code> 160-core Xeon nodes for parallel post-build verification)</div>
+<div>Tools</div><div>comparator v4.34.0, lean4export <span class="mono">076e8e57</span>, landrun <span class="mono">573aa72</span>, lean4lean <span class="mono">0048ed71</span> (all built with Lean v4.34.1), plus the v4.35.0 kernel suite (<code>nanoda_bin</code>, <code>con-ron</code>, <code>con-leche</code>, <code>leanchecker</code>, <code>leanchecker-paranoid</code>)</div>
+</div>
+
+<h2>What a successful check will and won't mean</h2>
+<p>If the build succeeds, the axioms are the standard three, and the kernels and comparator accept, then the eleven Lean statements above are proved in Lean, assuming the soundness of the type-theory kernels and that the definitions in Mathlib and the challenge files match the mathematical objects intended. Reading and auditing the definitions in the challenge files (especially for the abelian-variety and Kato statements) is a separate human task; what the machine checks is that the proofs establish <em>these</em> formal statements from Lean's three standard axioms.</p>
+<p>If a step fails, we report the failure and its cause as found.</p>
+
+
+<h2>Log</h2>
+<ul class="log" id="log">
+<li><time>2026-12-27 13:35 UTC</time>Live verification page published; Mathlib prebuilt cache downloading on <code>server</code> (<code>cache:exe</code> built).</li>
+<li><time>2026-12-27 13:32 UTC</time>Verified all 133 <code>admit</code> regex matches are structure fields/identifiers (0 <code>admit</code> tactics); unpacked 18,108 source files on <code>server</code> with SHA-256 verification.</li>
+<li><time>2026-12-27 13:31 UTC</time>Import closure computed: 18,108 modules (3,580,522 lines, longest chain 390), importing only Mathlib and Lean. Static scan completed.</li>
+<li><time>2026-12-27 13:29 UTC</time>Repository cloned (commit <span class="mono">0364b3e0</span>, 256,818 Lean files) and <code>lean4lean</code> (commit <code>0048ed71</code> for v4.34.1) built on <code>server</code>.</li>
+</ul>
+
+<h2 id="raw">Stage log from the build machine</h2>
+<p>Written by our scripts as each stage starts and ends (times in UTC).</p>
+<pre><code>2026-12-27T13:27:37Z server lean4lean 0048ed71 (targets Lean v4.34.0) clone+build begin with v4.34.1
+2026-12-27T13:27:37Z server fetch begin (git clone --depth 1 https://github.com/openai/math, main)
+2026-12-27T13:29:22Z server fetch ok commit=0364b3e06d1c3b91010358658966a9ae79491f15 date=2026-12-26T23:10:00-08:00 lean_files=256818 size=2.9G
+2026-12-27T13:29:28Z server lean4lean 0048ed71 build ok
+2026-12-27T13:29:51Z server closure: modules=18108 lines=3580522 bytes=138435401 longest_chain=390 external_roots: Lean(10), Mathlib(1787)
+2026-12-27T13:32:37Z server workspace: 18108 source files unpacked on server, sha256 verified
+2026-12-27T13:32:37Z server manifest: Mathlib and its 8 dependencies pinned from project manifest
+2026-12-27T13:32:37Z server cache_get begin
+</code></pre>
+
+<footer>
+The checks are run with an AI agent on Michael Rubinstein's University of Waterloo compute allocation; every result here comes from our own runs. Source of this page: <a href="https://github.com/mrubinst/openai-bsd-lean-check">github.com/mrubinst/openai-bsd-lean-check</a>.
+</footer>
+</main>
+</body>
+</html>
