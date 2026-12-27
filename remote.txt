@@ -1,12 +1,18 @@
-updated=2026-12-27 13:36 UTC
-built=0
+updated=2026-12-27 13:37 UTC
+built=10
 total=18108
+lean_procs=45
+mem_avail_gb=1236
+build_done=running
 --- stages
 2026-12-27T13:27:37Z server lean4lean 0048ed71 (targets Lean v4.34.0) clone+build begin with v4.34.1
 2026-12-27T13:27:37Z server fetch begin (git clone --depth 1 https://github.com/openai/math, main)
 2026-12-27T13:29:22Z server fetch ok commit=0364b3e06d1c3b91010358658966a9ae79491f15 date=2026-12-26T23:10:00-08:00 lean_files=256818 size=2.9G
 2026-12-27T13:29:28Z server lean4lean 0048ed71 build ok
-2026-12-27T13:29:51Z server closure: modules=18108 lines=3580522 bytes=138435401 longest_chain=390 external_roots: Lean(10), Mathlib(1787)
+2026-12-27T13:29:51Z server closure: modules=18108 lines=3580522 bytes=138435401 longest_chain=390 external_roots: Lean(10), Mathlib(1787) 
 2026-12-27T13:32:37Z server workspace: 18108 source files unpacked on server, sha256 verified
 2026-12-27T13:32:37Z server manifest: Mathlib and its 8 dependencies pinned from project manifest
 2026-12-27T13:32:37Z server cache_get begin
+2026-12-27T13:36:13Z server cache_get ok
+2026-12-27T13:36:13Z server manifest check: revisions of Mathlib dependencies EQUAL to Mathlib own manifest
+2026-12-27T13:36:41Z server build begin modules=18108 cores=300 lean=Lean (version 4.34.1 mathlib=d13f23b723

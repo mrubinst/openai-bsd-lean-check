@@ -58,15 +58,15 @@ table.k{border-collapse:collapse;margin:.6em 0;font-size:.95em}table.k td{border
 <main>
 
 <h1>An independent check of the Lean proof of the strong Birch and Swinnerton-Dyer conjecture in openai/math</h1>
-<p class="sub">Checking the Lean 4 formalization released by OpenAI on 27 December 2026 at 07:10 UTC (repository <a href="https://github.com/openai/math">openai/math</a>, family 387, <a href="https://github.com/openai/math/blob/main/lean/docs/387.md">387.md</a>). Live status page; this page reports only our own runs. Last updated 2026-12-27 13:36 UTC.</p>
+<p class="sub">Checking the Lean 4 formalization released by OpenAI on 27 December 2026 at 07:10 UTC (repository <a href="https://github.com/openai/math">openai/math</a>, family 387, <a href="https://github.com/openai/math/blob/main/lean/docs/387.md">387.md</a>). Live status page; this page reports only our own runs. Last updated 2026-12-27 13:37 UTC.</p>
 <p class="sub"><a href="https://www.math.uwaterloo.ca/~mrubinst/">Michael Rubinstein</a> &middot; <a href="https://www.math.uwaterloo.ca/~mrubinst/openai_bsd/">UWaterloo summary page</a> &middot; <a href="https://github.com/mrubinst/openai-bsd-lean-check">GitHub repository</a> &middot; earlier checks: <a href="https://mrubinst.github.io/openai-erh-lean-check/">openai-erh-lean-check</a>, <a href="https://mrubinst.github.io/grh-lean-verification/">grh-lean-verification</a></p>
 
 <div class="box status">
   <span class="badge wait">In progress</span>
   <div>
-    <strong>Where things stand.</strong> Repository cloned, import closure computed (<strong>18,108 modules</strong>, 3,580,522 lines, importing only Mathlib and Lean), static scan clean, and workspace verified on <code>server</code>. Fetching Mathlib prebuilt cache now; compilation of all 18,108 modules starts next, followed by <code>#print axioms</code>, full <code>leanchecker</code> replay, Comparator on all 11 challenge files, and all independent kernels (nanoda, con-ron, con-leche, Lean kernel, paranoid kernel, and lean4lean for Lean 4.34).
-    <div class="bar" aria-label="progress"><span style="width:0%"></span></div>
-    <div style="font-size:.9rem;color:var(--muted)">Mathlib cache download in progress on server (512-core AMD EPYC 9754). Last update 2026-12-27 13:36 UTC.</div>
+    <strong>Where things stand.</strong> Compiling all 18,108 modules on <code>server</code> (300 AMD EPYC 9754 cores): <strong>10 / 18,108 (0.1%)</strong> built so far. Once compilation finishes, we will run <code>#print axioms</code>, distribute <code>leanchecker</code> replay and all 11 <code>comparator</code> runs across <code>server</code>, <code>server</code>, <code>server</code>, <code>server</code>, and <code>server</code>, and verify the exported proofs with all independent kernels (<code>nanoda</code>, <code>con-ron</code>, <code>con-leche</code>, Lean kernel, paranoid Lean kernel, and <code>lean4lean</code> for v4.34).
+    <div class="bar" aria-label="progress"><span style="width:0.1%"></span></div>
+    <div style="font-size:.9rem;color:var(--muted)">Build running on server: 10/18,108 modules (0.1%), 45 lean workers, 1236 GB free RAM. Last update 2026-12-27 13:37 UTC.</div>
   </div>
 </div>
 
@@ -78,12 +78,12 @@ table.k{border-collapse:collapse;margin:.6em 0;font-size:.95em}table.k td{border
 <div class="how">All 11 challenge files in <code>lean/ComparatorChallenges/</code> listed in <code>387.md</code> inspected; key BSD statements reproduced <a href="#statements">below</a>. Deep semantic audit of the auxiliary definitions is a separate human task.</div></td></tr>
 <tr><td><span class="badge ok">Done</span></td><td><div class="what">Which modules the proof uses</div>
 <div class="how"><strong>18,108 modules</strong>, 3,580,522 lines (138 MB), importing only Mathlib (1,787 modules) and Lean (10 modules) (<a href="#scope">details</a>). Longest import chain: 390 modules.</div></td></tr>
-<tr><td><span class="badge wait">Running</span></td><td><div class="what">Dependencies are genuine upstream releases</div>
-<div class="how">Lean <code>v4.34.1</code> from the official release server. Mathlib at pinned commit <span class="mono">d13f23b7</span> from <code>leanprover-community/mathlib4</code>; downloading prebuilt cache and verifying the eight inherited dependency revisions against Mathlib's own manifest.</div></td></tr>
+<tr><td><span class="badge ok">Done</span></td><td><div class="what">Dependencies are genuine upstream releases</div>
+<div class="how">Lean <code>v4.34.1</code> from the official release server. Mathlib at pinned commit <span class="mono">d13f23b7</span> from <code>leanprover-community/mathlib4</code>; prebuilt cache downloaded and all eight inherited dependency revisions verified EQUAL to Mathlib's own manifest.</div></td></tr>
 <tr><td><span class="badge ok">Done</span></td><td><div class="what">Static scan for unproved assumptions and kernel bypasses</div>
 <div class="how">Across all 18,108 files: 0 <code>axiom</code> declarations, 0 <code>native_decide</code>, 0 <code>implemented_by</code>, 0 <code>@[extern]</code>, 0 <code>unsafe</code>, 0 <code>ofReduceBool</code>, 0 <code>run_cmd</code>, 0 <code>addDecl</code>, 0 <code>csimp</code>, 0 <code>#eval</code>, 0 <code>debug.skipKernelTC</code>. <code>sorry</code> occurs only in the 11 challenge files (11 hits total; 0 elsewhere). All 133 regex matches for <code>admit</code> were verified to be identifier/field names (e.g. <code>h.admit</code>, <code>admit k l := by</code>), with 0 uses of the <code>admit</code> tactic. There are 186 <code>opaque</code> definitions, 13 <code>initialize</code> hooks (all trace classes or scoped tactic attributes), and 38/6/20 <code>macro</code>/<code>elab</code>/<code>syntax</code> declarations. A text scan is a first filter; authoritative checks follow below.</div></td></tr>
-<tr><td><span class="badge wait">To do</span></td><td><div class="what">Compile all 18,108 modules</div>
-<div class="how">Pending completion of Mathlib cache setup on <code>server</code> (512-core AMD EPYC 9754).</div></td></tr>
+<tr><td><span class="badge wait">Running</span></td><td><div class="what">Compile all 18,108 modules</div>
+<div class="how">Compiling on <code>server</code> (300 AMD EPYC 9754 cores, <code>taskset -c 0-299 lake build OAI ComparatorChallenges</code>): <strong>10 / 18,108</strong> modules built (0.1%), 45 active <code>lean</code> workers, 1236 GB RAM available.</div></td></tr>
 <tr><td><span class="badge wait">To do</span></td><td><div class="what"><code>#print axioms</code> for all 11 theorems</div>
 <div class="how">Will verify every theorem depends only on <code>propext</code>, <code>Classical.choice</code>, and <code>Quot.sound</code>.</div></td></tr>
 <tr><td><span class="badge wait">To do</span></td><td><div class="what">Kernel replay of every module (<code>leanchecker</code>)</div>
@@ -197,10 +197,13 @@ theorem strongBSD [Module.Finite ℤ E.Point] : NumberField.StrongBSD E</code></
 2026-12-27T13:27:37Z server fetch begin (git clone --depth 1 https://github.com/openai/math, main)
 2026-12-27T13:29:22Z server fetch ok commit=0364b3e06d1c3b91010358658966a9ae79491f15 date=2026-12-26T23:10:00-08:00 lean_files=256818 size=2.9G
 2026-12-27T13:29:28Z server lean4lean 0048ed71 build ok
-2026-12-27T13:29:51Z server closure: modules=18108 lines=3580522 bytes=138435401 longest_chain=390 external_roots: Lean(10), Mathlib(1787)
+2026-12-27T13:29:51Z server closure: modules=18108 lines=3580522 bytes=138435401 longest_chain=390 external_roots: Lean(10), Mathlib(1787) 
 2026-12-27T13:32:37Z server workspace: 18108 source files unpacked on server, sha256 verified
 2026-12-27T13:32:37Z server manifest: Mathlib and its 8 dependencies pinned from project manifest
 2026-12-27T13:32:37Z server cache_get begin
+2026-12-27T13:36:13Z server cache_get ok
+2026-12-27T13:36:13Z server manifest check: revisions of Mathlib dependencies EQUAL to Mathlib own manifest
+2026-12-27T13:36:41Z server build begin modules=18108 cores=300 lean=Lean (version 4.34.1 mathlib=d13f23b723
 </code></pre>
 
 <footer>
