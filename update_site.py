@@ -107,15 +107,19 @@ echo "updated=$(date -u '+%Y-%m-%d %H:%M UTC')"
 echo "primary_built=$(find /tmp/mrubinst_oaibsd/w/.lake/build/lib/lean -name '*.olean' 2>/dev/null | wc -l)"
 echo "total=$(wc -l < ~/oaibsd/bsd.modules)"
 echo "build_done=$( [ -f ~/oaibsd/build.done ] && cat ~/oaibsd/build.rc || echo running )"
+echo "private_check=$( [ -f ~/oaibsd/private_check.rc ] && cat ~/oaibsd/private_check.rc || echo pending )"
 echo "axioms_done=$( [ -f ~/oaibsd/axioms.done ] && cat ~/oaibsd/axioms.rc || echo pending )"
 echo "replay_ok=$(cat ~/oaibsd/replay/ok.* 2>/dev/null | sort -u | wc -l)"
 echo "replay_bad=$(cat ~/oaibsd/replay/bad.* 2>/dev/null | wc -l)"
+echo "replay_diff=$(comm -3 <(cat ~/oaibsd/replay/ok.* 2>/dev/null | sort -u) <(sort -u ~/oaibsd/bsd.modules) 2>/dev/null | wc -l)"
 echo "replay_shards_done=$(ls ~/oaibsd/replay/done.* 2>/dev/null | wc -l)"
 echo "cmp_done=$(ls ~/oaibsd/comparator/*.done 2>/dev/null | wc -l)"
 echo "cmp_ok=$(grep -lx 0 ~/oaibsd/comparator/*.rc 2>/dev/null | wc -l)"
 echo "cmp_list=$(for f in ~/oaibsd/comparator/*.rc; do [ -f "$f" ] && printf '%s:%s ' "$(basename "$f" .rc)" "$(cat "$f")"; done)"
 echo "cmp_running=$(pgrep -f 'comparator ComparatorChallenges' >/dev/null 2>&1 && echo 1 || echo 0)"
+echo "export_failed=$( [ -f ~/oaibsd/kernels/export.failed ] && echo 1 || echo 0 )"
 echo "export_size=$(cat ~/oaibsd/kernels/export.size 2>/dev/null || echo '')"
+echo "export_bytes=$(cat ~/oaibsd/kernels/export.bytes 2>/dev/null || echo '')"
 echo "export_lines=$(cat ~/oaibsd/kernels/export.lines 2>/dev/null || echo '')"
 echo "export_sha=$(cut -c1-16 ~/oaibsd/kernels/export.sha256 2>/dev/null || echo '')"
 echo "kernels_status=$(for k in nanoda conron conleche lean paranoid lean4lean34; do [ -f ~/oaibsd/kernels/$k.status ] && printf '%s:%s ' "$k" "$(tr ' ' '_' < ~/oaibsd/kernels/$k.status)"; done)"
@@ -143,11 +147,14 @@ cat ~/oaibsd/STAGES
     updated = kv.get("updated", "?")
     pct_val = min(100.0, 100.0 * built / max(1, total))
     build_done = kv.get("build_done", "running")
+    private_check = kv.get("private_check", "pending")
     axioms_done = kv.get("axioms_done", "pending")
     replay_ok = int(kv.get("replay_ok", 0))
     replay_bad = int(kv.get("replay_bad", 0))
+    replay_diff = int(kv.get("replay_diff", 1))
     cmp_done = int(kv.get("cmp_done", 0))
     cmp_ok = int(kv.get("cmp_ok", 0))
+    export_failed = kv.get("export_failed", "0") == "1"
     ks = parse_kernels(kv.get("kernels_status", ""))
 
     S["checklist"][3]["status"] = "done"
@@ -201,7 +208,12 @@ cat ~/oaibsd/STAGES
     else:
         # Build succeeded! Track post-build verification progress cleanly.
         S["checklist"][5]["status"] = "done"
-        S["checklist"][5]["how"] = f'<strong>{total:,} of {total:,} modules compiled, 0 errors</strong> (Lean v4.34.1, Mathlib cache, verified <code>.olean</code> + <code>.olean.private</code> present for every module).'
+        priv_note = (
+            "verified <code>.olean</code> + <code>.olean.private</code> present for every module"
+            if private_check == "0"
+            else ("<strong>.olean.private check failed</strong>" if private_check != "pending" else "<code>.olean.private</code> check pending")
+        )
+        S["checklist"][5]["how"] = f'<strong>{total:,} of {total:,} modules compiled, 0 errors</strong> (Lean v4.34.1, Mathlib cache; {priv_note}).'
 
         # Axioms
         if axioms_done == "0":
@@ -213,13 +225,14 @@ cat ~/oaibsd/STAGES
         else:
             S["checklist"][6]["status"] = "run"
 
-        # Replay
+        # Replay (strict set equality against bsd.modules + private_check == 0)
+        replay_complete = (replay_diff == 0 and replay_bad == 0 and private_check == "0")
         if replay_bad > 0:
             S["checklist"][7]["status"] = "fail"
             S["checklist"][7]["how"] = f'<code>leanchecker</code> replay: {replay_ok:,} accepted, <strong>{replay_bad:,} rejected</strong>.'
-        elif replay_ok >= total:
+        elif replay_complete:
             S["checklist"][7]["status"] = "done"
-            S["checklist"][7]["how"] = f'<strong>{replay_ok:,} of {total:,} modules accepted, 0 rejected</strong> (all <code>.olean</code> and <code>.olean.private</code> proof bodies replayed).'
+            S["checklist"][7]["how"] = f'<strong>{replay_ok:,} of {total:,} modules accepted, 0 rejected</strong> (exact set match against <code>bsd.modules</code>; all <code>.olean</code> and <code>.olean.private</code> proof bodies replayed).'
         elif replay_ok > 0:
             S["checklist"][7]["status"] = "run"
             S["checklist"][7]["how"] = f'Replaying all {total:,} modules across 5 servers: <strong>{replay_ok:,} / {total:,}</strong> accepted ({100.0*replay_ok/total:.1f}%), 0 rejected.'
@@ -241,14 +254,19 @@ cat ~/oaibsd/STAGES
         k_ok = sum(1 for k in k_names if ks.get(k, "").startswith("ok_"))
         k_fail = sum(1 for k in k_names if ks.get(k, "").startswith("FAIL"))
         k_rows = "".join(f"<tr><td>{k}</td><td>{ks.get(k, 'pending').replace('_', ' ')}</td></tr>" for k in k_names)
-        if k_fail > 0:
+        if export_failed or k_fail > 0:
             S["checklist"][9]["status"] = "fail"
         elif k_ok == 6:
             S["checklist"][9]["status"] = "done"
         elif ks or kv.get("export_size"):
             S["checklist"][9]["status"] = "run"
-        exp_info = (f"Export: {kv['export_size']}, {kv['export_lines']} lines, sha256 <span class=\"mono\">{kv['export_sha']}</span>."
-                    if kv.get("export_size") else "Exporting all 11 theorems via <code>lean4export</code>.")
+        if export_failed:
+            exp_info = "<strong>lean4export failed</strong>; see <code>export.err</code>."
+        elif kv.get("export_size"):
+            bstr = f" ({int(kv['export_bytes']):,} bytes)" if kv.get("export_bytes", "").isdigit() else ""
+            exp_info = f"Export: {kv['export_size']}{bstr}, {kv['export_lines']} lines, sha256 <span class=\"mono\">{kv['export_sha']}</span>."
+        else:
+            exp_info = "Exporting all 11 theorems via <code>lean4export</code>."
         S["checklist"][9]["how"] = f'{exp_info}<table class="k">{k_rows}</table>'
 
         # Compute overall post-build progress (50% build + 50% post-build checks)
@@ -259,7 +277,15 @@ cat ~/oaibsd/STAGES
             + 0.15 * (k_ok / 6.0)
         )
         overall_pct = round(50.0 + 100.0 * post_frac, 1)
-        all_passed = (axioms_done == "0" and replay_ok >= total and replay_bad == 0 and cmp_ok >= 11 and cmp_fail == 0 and k_ok == 6 and k_fail == 0)
+        all_passed = (axioms_done == "0" and replay_complete and cmp_ok >= 11 and cmp_fail == 0 and not export_failed and k_ok == 6 and k_fail == 0)
+        any_failed = (
+            (axioms_done not in ("0", "pending"))
+            or (private_check not in ("0", "pending"))
+            or (replay_bad > 0)
+            or (cmp_fail > 0)
+            or export_failed
+            or (k_fail > 0)
+        )
         if all_passed:
             S["badge"] = ["ok", "Complete: all checks passed"]
             S["pct"] = 100
@@ -279,6 +305,18 @@ cat ~/oaibsd/STAGES
                 "and all five export checkers (<code>nanoda</code>, <code>con-ron</code>, <code>con-leche</code>, Lean kernel, "
                 "paranoid Lean kernel) plus <code>lean4lean</code> (v4.34) passed with status 0."
             )
+        elif any_failed:
+            S["badge"] = ["bad", "Check failed"]
+            S["pct"] = overall_pct
+            S["progress_label"] = f"Post-build failure detected: replay {replay_ok:,}/{total:,} ({replay_bad} bad), Comparator {cmp_ok}/11 ({cmp_fail} bad), kernels {k_ok}/6 ({k_fail} bad)"
+            S["where"] = (
+                f'<strong>One or more post-build checks failed.</strong> '
+                f'axioms={axioms_done}, private_check={private_check}, replay={replay_ok:,}/{total:,} ({replay_bad} rejected), '
+                f'Comparator={cmp_ok}/11 ({cmp_fail} failed), export_failed={export_failed}, kernels={k_ok}/6 ({k_fail} failed).'
+            )
+            S["note"] = f'Post-build failure detected. Last update {{{{updated}}}}.'
+            uw_bold = f"Status ({updated}): one or more post-build checks failed (investigating)."
+            uw_detail = "See the live status page above for detailed stage logs."
         else:
             S["badge"] = ["wait", "Verifying (post-build)"]
             S["pct"] = overall_pct
