@@ -1,9 +1,9 @@
-built=10259
-updated=2026-12-27 14:23 UTC
-primary_built=5695
+built=10331
+updated=2026-12-27 14:24 UTC
+primary_built=5887
 total=18108
-lean_procs=45
-mem_avail_gb=1217
+lean_procs=42
+mem_avail_gb=1220
 build_done=running
 replay_ok=0
 replay_bad=0
@@ -43,3 +43,4 @@ kernels_status=
 2026-12-27T14:10:27Z server helper_build p2 begin targets=1849
 2026-12-27T14:10:27Z server helper_build erh_mono begin
 2026-12-27T14:22:38Z server helper_build modsha ok 1182s tar=7.7G
+2026-12-27T14:24:00Z server helper_build satotate begin
