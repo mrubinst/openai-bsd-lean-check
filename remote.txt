@@ -1,14 +1,14 @@
-built=18107
-updated=2026-12-27 15:46 UTC
+built=18108
+updated=2026-12-27 15:49 UTC
 primary_built=14834
 total=18108
-build_done=running
-private_check=pending
-axioms_done=pending
+build_done=0
+private_check=0
+axioms_done=0
 replay_ok=0
 replay_bad=0
 replay_diff=18108
-replay_shards_done=0
+replay_shards_done=1
 cmp_done=0
 cmp_ok=0
 cmp_list=
@@ -63,3 +63,17 @@ kernels_status=
 2026-12-27T15:04:32Z server helper_build p6 begin (seeded=11738 oleans)
 2026-12-27T15:05:50Z server helper_build satotate resume-with-p3 (seeded=12085 oleans)
 2026-12-27T15:22:29Z server helper_build satotate ok 728s tar=26G
+2026-12-27T15:47:06Z server helper_build all22 ok 2889s oleans=18108
+2026-12-27T15:47:25Z server comparator EllipticCurveRiemannHypothesis FAILED rc=143 4401s: Command terminated by signal 15
+2026-12-27T15:47:25Z server comparator MonodromyIndependence begin (lake env comparator ComparatorChallenges/MonodromyIndependence.json; sandbox: landrun)
+2026-12-27T15:47:26Z server helper_build p4 FAILED rc=143 4344s
+2026-12-27T15:47:26Z server helper_build p6 FAILED rc=143 2574s
+2026-12-27T15:47:27Z server build FAILED rc=143 6353s
+2026-12-27T15:47:47Z server clean top-level lake build begin (targets.all22)
+2026-12-27T15:48:06Z server frozen build verified ok (19s): 18108/18108 .olean and .olean.private present
+2026-12-27T15:48:46Z server axioms begin (11 theorems)
+2026-12-27T15:48:47Z server per-challenge lean4export hashes begin (Comparator v4.34.0 target order)
+2026-12-27T15:49:08Z server axioms ok count=11 nonstandard=0 sorryAx=0
+2026-12-27T15:49:15Z server replay shard s0 begin modules= jobs=80
+2026-12-27T15:49:15Z server replay shard s0 done ok=0 bad=0 0s
+2026-12-27T15:49:25Z server export begin (lean4export, all 11 theorems)

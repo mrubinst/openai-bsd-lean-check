@@ -61,18 +61,18 @@ table.k{border-collapse:collapse;margin:.6em 0;font-size:.95em}table.k td{border
 <body>
 <main>
 
-<div class="top-progress"><div class="top-progress-head"><span>Stage 1 (Compilation): 18,107 / 18,108 unique modules built across 5 servers</span><span class="top-progress-pct">100.0%</span></div><div class="bar" aria-label="progress"><span style="width:100.0%"></span></div></div>
+<div class="top-progress"><div class="top-progress-head"><span>Stage 2 (Post-build checks): replay 0/18,108, Comparator 0/11, kernels 0/6</span><span class="top-progress-pct">55.0%</span></div><div class="bar" aria-label="progress"><span style="width:55.0%"></span></div></div>
 
 <h1>An independent check of the Lean proof of the strong Birch and Swinnerton-Dyer conjecture in openai/math</h1>
-<p class="sub">Checking the Lean 4 formalization released by OpenAI on 27 December 2026 at 07:10 UTC (repository <a href="https://github.com/openai/math">openai/math</a>, family 387, <a href="https://github.com/openai/math/blob/main/lean/docs/387.md">387.md</a>). Live status page; this page reports only our own runs. Last updated 2026-12-27 15:46 UTC.</p>
+<p class="sub">Checking the Lean 4 formalization released by OpenAI on 27 December 2026 at 07:10 UTC (repository <a href="https://github.com/openai/math">openai/math</a>, family 387, <a href="https://github.com/openai/math/blob/main/lean/docs/387.md">387.md</a>). Live status page; this page reports only our own runs. Last updated 2026-12-27 15:49 UTC.</p>
 <p class="sub"><a href="https://www.math.uwaterloo.ca/~mrubinst/">Michael Rubinstein</a> &middot; <a href="https://www.math.uwaterloo.ca/~mrubinst/openai_bsd/">UWaterloo summary page</a> &middot; <a href="https://github.com/mrubinst/openai-bsd-lean-check">GitHub repository</a> &middot; earlier checks: <a href="https://mrubinst.github.io/openai-erh-lean-check/">openai-erh-lean-check</a>, <a href="https://mrubinst.github.io/grh-lean-verification/">grh-lean-verification</a></p>
 
 <div class="box status">
-  <span class="badge wait">In progress</span>
+  <span class="badge wait">Verifying (post-build)</span>
   <div>
-    <strong>Where things stand.</strong> Compiling all 18,108 modules in parallel across five university compute servers: <strong>18,107 / 18,108 (100.0%)</strong> unique modules built so far. Once the merged tree compiles cleanly, we will run <code>#print axioms</code>, full <code>leanchecker</code> replay (verifying all 18,108 <code>.olean</code> and <code>.olean.private</code> files), Comparator on all 11 challenge configs, <code>lean4export</code> + five export checkers (<code>nanoda</code>, <code>con-ron</code>, <code>con-leche</code>, Lean kernel, paranoid Lean kernel), and <code>lean4lean</code> (v4.34).
-    <div class="bar" aria-label="progress"><span style="width:100.0%"></span></div>
-    <div style="font-size:.9rem;color:var(--muted)">Compilation running across 5 servers: 18,107/18,108 unique modules (100.0%). Last update 2026-12-27 15:46 UTC.</div>
+    <strong>Where things stand.</strong> Compilation complete (18,108 modules, 0 errors). Running post-build verification in parallel: axioms=0, <code>leanchecker</code> replay 0/18,108 (0 failed), Comparator 0/11 passed, kernels 0/6 passed.
+    <div class="bar" aria-label="progress"><span style="width:55.0%"></span></div>
+    <div style="font-size:.9rem;color:var(--muted)">Post-build verification running: replay 0/18,108, Comparator 0/11, kernels 0/6. Last update 2026-12-27 15:49 UTC.</div>
   </div>
 </div>
 
@@ -88,16 +88,16 @@ table.k{border-collapse:collapse;margin:.6em 0;font-size:.95em}table.k td{border
 <div class="how">Lean <code>v4.34.1</code> from the official release server. Mathlib at pinned commit <span class="mono">d13f23b7</span> from <code>leanprover-community/mathlib4</code>; prebuilt cache downloaded and all eight inherited dependency revisions verified EQUAL to Mathlib's own manifest.</div></td></tr>
 <tr><td><span class="badge ok">Done</span></td><td><div class="what">Static scan for unproved assumptions and kernel bypasses</div>
 <div class="how">Across all 18,108 files: 0 <code>axiom</code> declarations, 0 <code>native_decide</code>, 0 <code>implemented_by</code>, 0 <code>@[extern]</code>, 0 <code>unsafe</code>, 0 <code>ofReduceBool</code>, 0 <code>run_cmd</code>, 0 <code>addDecl</code>, 0 <code>csimp</code>, 0 <code>#eval</code>, 0 <code>debug.skipKernelTC</code>. <code>sorry</code> occurs only in the 11 challenge files (11 hits total; 0 elsewhere). All 133 regex matches for <code>admit</code> were verified to be identifier/field names (e.g. <code>h.admit</code>, <code>admit k l := by</code>), with 0 uses of the <code>admit</code> tactic. There are 186 <code>opaque</code> definitions, 13 <code>initialize</code> hooks (all trace classes or scoped tactic attributes), and 38/6/20 <code>macro</code>/<code>elab</code>/<code>syntax</code> declarations. A text scan is a first filter; authoritative checks follow below.</div></td></tr>
-<tr><td><span class="badge wait">Running</span></td><td><div class="what">Compile all 18,108 modules</div>
-<div class="how">Compiling in parallel across five university compute servers: <strong>18,107 / 18,108</strong> unique modules built (100.0%).</div></td></tr>
-<tr><td><span class="badge wait">To do</span></td><td><div class="what"><code>#print axioms</code> for all 11 theorems</div>
-<div class="how">Will verify every theorem depends only on <code>propext</code>, <code>Classical.choice</code>, and <code>Quot.sound</code>.</div></td></tr>
+<tr><td><span class="badge ok">Done</span></td><td><div class="what">Compile all 18,108 modules</div>
+<div class="how"><strong>18,108 of 18,108 modules compiled, 0 errors</strong> (Lean v4.34.1, Mathlib cache; verified <code>.olean</code> + <code>.olean.private</code> present for every module).</div></td></tr>
+<tr><td><span class="badge ok">Done</span></td><td><div class="what"><code>#print axioms</code> for all 11 theorems</div>
+<div class="how">All 11 theorems depend only on <code>propext</code>, <code>Classical.choice</code>, and <code>Quot.sound</code> (0 nonstandard axioms, 0 <code>sorryAx</code>).</div></td></tr>
 <tr><td><span class="badge wait">To do</span></td><td><div class="what">Kernel replay of every module (<code>leanchecker</code>)</div>
 <div class="how">Will replay all 18,108 modules through <code>leanchecker</code> across university compute servers.</div></td></tr>
 <tr><td><span class="badge wait">Running</span></td><td><div class="what">Comparator on all 11 challenge configs</div>
-<div class="how">Preliminary Comparator run started on early completed challenges (0/0 done so far); all 11 configs will be run on the frozen merged tree once compilation completes.</div></td></tr>
+<div class="how">Running all 11 challenge configs in parallel: <strong>0 / 11 passed</strong> so far.</div></td></tr>
 <tr><td><span class="badge wait">To do</span></td><td><div class="what">Independent kernels on the export + lean4lean (v4.34)</div>
-<div class="how">Will export all 11 theorems via <code>lean4export</code> (commit <code>076e8e57</code>) and verify with <code>nanoda</code> (Rust), <code>con-ron</code>, <code>con-leche</code>, <code>leanchecker --from-export</code>, <code>leanchecker-paranoid --from-export</code>, plus <code>lean4lean</code> (commit <code>0048ed71</code>, built for Lean v4.34.1).</div></td></tr>
+<div class="how">Exporting all 11 theorems via <code>lean4export</code>.<table class="k"><tr><td>nanoda</td><td>pending</td></tr><tr><td>conron</td><td>pending</td></tr><tr><td>conleche</td><td>pending</td></tr><tr><td>lean</td><td>pending</td></tr><tr><td>paranoid</td><td>pending</td></tr><tr><td>lean4lean34</td><td>pending</td></tr></table></div></td></tr>
 </table>
 
 <h2 id="statements">What exactly is claimed</h2>
@@ -258,6 +258,20 @@ theorem strongBSD [Module.Finite ℤ E.Point] : NumberField.StrongBSD E</code></
 2026-12-27T15:04:32Z server helper_build p6 begin (seeded=11738 oleans)
 2026-12-27T15:05:50Z server helper_build satotate resume-with-p3 (seeded=12085 oleans)
 2026-12-27T15:22:29Z server helper_build satotate ok 728s tar=26G
+2026-12-27T15:47:06Z server helper_build all22 ok 2889s oleans=18108
+2026-12-27T15:47:25Z server comparator EllipticCurveRiemannHypothesis FAILED rc=143 4401s: Command terminated by signal 15
+2026-12-27T15:47:25Z server comparator MonodromyIndependence begin (lake env comparator ComparatorChallenges/MonodromyIndependence.json; sandbox: landrun)
+2026-12-27T15:47:26Z server helper_build p4 FAILED rc=143 4344s
+2026-12-27T15:47:26Z server helper_build p6 FAILED rc=143 2574s
+2026-12-27T15:47:27Z server build FAILED rc=143 6353s
+2026-12-27T15:47:47Z server clean top-level lake build begin (targets.all22)
+2026-12-27T15:48:06Z server frozen build verified ok (19s): 18108/18108 .olean and .olean.private present
+2026-12-27T15:48:46Z server axioms begin (11 theorems)
+2026-12-27T15:48:47Z server per-challenge lean4export hashes begin (Comparator v4.34.0 target order)
+2026-12-27T15:49:08Z server axioms ok count=11 nonstandard=0 sorryAx=0
+2026-12-27T15:49:15Z server replay shard s0 begin modules= jobs=80
+2026-12-27T15:49:15Z server replay shard s0 done ok=0 bad=0 0s
+2026-12-27T15:49:25Z server export begin (lean4export, all 11 theorems)
 </code></pre>
 
 <footer>

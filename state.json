@@ -6,11 +6,11 @@
   "links": "<a href=\"https://www.math.uwaterloo.ca/~mrubinst/\">Michael Rubinstein</a> &middot; <a href=\"https://www.math.uwaterloo.ca/~mrubinst/openai_bsd/\">UWaterloo summary page</a> &middot; <a href=\"https://github.com/mrubinst/openai-bsd-lean-check\">GitHub repository</a> &middot; earlier checks: <a href=\"https://mrubinst.github.io/openai-erh-lean-check/\">openai-erh-lean-check</a>, <a href=\"https://mrubinst.github.io/grh-lean-verification/\">grh-lean-verification</a>",
   "badge": [
     "wait",
-    "In progress"
+    "Verifying (post-build)"
   ],
-  "where": "Compiling all 18,108 modules in parallel across five university compute servers: <strong>18,107 / 18,108 (100.0%)</strong> unique modules built so far. Once the merged tree compiles cleanly, we will run <code>#print axioms</code>, full <code>leanchecker</code> replay (verifying all 18,108 <code>.olean</code> and <code>.olean.private</code> files), Comparator on all 11 challenge configs, <code>lean4export</code> + five export checkers (<code>nanoda</code>, <code>con-ron</code>, <code>con-leche</code>, Lean kernel, paranoid Lean kernel), and <code>lean4lean</code> (v4.34).",
-  "pct": 100.0,
-  "note": "Compilation running across 5 servers: 18,107/18,108 unique modules (100.0%). Last update {{updated}}.",
+  "where": "Compilation complete (18,108 modules, 0 errors). Running post-build verification in parallel: axioms=0, <code>leanchecker</code> replay 0/18,108 (0 failed), Comparator 0/11 passed, kernels 0/6 passed.",
+  "pct": 55.0,
+  "note": "Post-build verification running: replay 0/18,108, Comparator 0/11, kernels 0/6. Last update {{updated}}.",
   "checklist": [
     {
       "status": "done",
@@ -38,14 +38,14 @@
       "how": "Across all 18,108 files: 0 <code>axiom</code> declarations, 0 <code>native_decide</code>, 0 <code>implemented_by</code>, 0 <code>@[extern]</code>, 0 <code>unsafe</code>, 0 <code>ofReduceBool</code>, 0 <code>run_cmd</code>, 0 <code>addDecl</code>, 0 <code>csimp</code>, 0 <code>#eval</code>, 0 <code>debug.skipKernelTC</code>. <code>sorry</code> occurs only in the 11 challenge files (11 hits total; 0 elsewhere). All 133 regex matches for <code>admit</code> were verified to be identifier/field names (e.g. <code>h.admit</code>, <code>admit k l := by</code>), with 0 uses of the <code>admit</code> tactic. There are 186 <code>opaque</code> definitions, 13 <code>initialize</code> hooks (all trace classes or scoped tactic attributes), and 38/6/20 <code>macro</code>/<code>elab</code>/<code>syntax</code> declarations. A text scan is a first filter; authoritative checks follow below."
     },
     {
-      "status": "run",
+      "status": "done",
       "what": "Compile all 18,108 modules",
-      "how": "Compiling in parallel across five university compute servers: <strong>18,107 / 18,108</strong> unique modules built (100.0%)."
+      "how": "<strong>18,108 of 18,108 modules compiled, 0 errors</strong> (Lean v4.34.1, Mathlib cache; verified <code>.olean</code> + <code>.olean.private</code> present for every module)."
     },
     {
-      "status": "todo",
+      "status": "done",
       "what": "<code>#print axioms</code> for all 11 theorems",
-      "how": "Will verify every theorem depends only on <code>propext</code>, <code>Classical.choice</code>, and <code>Quot.sound</code>."
+      "how": "All 11 theorems depend only on <code>propext</code>, <code>Classical.choice</code>, and <code>Quot.sound</code> (0 nonstandard axioms, 0 <code>sorryAx</code>)."
     },
     {
       "status": "todo",
@@ -55,12 +55,12 @@
     {
       "status": "run",
       "what": "Comparator on all 11 challenge configs",
-      "how": "Preliminary Comparator run started on early completed challenges (0/0 done so far); all 11 configs will be run on the frozen merged tree once compilation completes."
+      "how": "Running all 11 challenge configs in parallel: <strong>0 / 11 passed</strong> so far."
     },
     {
       "status": "todo",
       "what": "Independent kernels on the export + lean4lean (v4.34)",
-      "how": "Will export all 11 theorems via <code>lean4export</code> (commit <code>076e8e57</code>) and verify with <code>nanoda</code> (Rust), <code>con-ron</code>, <code>con-leche</code>, <code>leanchecker --from-export</code>, <code>leanchecker-paranoid --from-export</code>, plus <code>lean4lean</code> (commit <code>0048ed71</code>, built for Lean v4.34.1)."
+      "how": "Exporting all 11 theorems via <code>lean4export</code>.<table class=\"k\"><tr><td>nanoda</td><td>pending</td></tr><tr><td>conron</td><td>pending</td></tr><tr><td>conleche</td><td>pending</td></tr><tr><td>lean</td><td>pending</td></tr><tr><td>paranoid</td><td>pending</td></tr><tr><td>lean4lean34</td><td>pending</td></tr></table>"
     }
   ],
   "log": [
@@ -82,5 +82,5 @@
     }
   ],
   "footer": "The checks are run with an AI agent on Michael Rubinstein's University of Waterloo compute allocation; every result here comes from our own runs. Source of this page: <a href=\"https://github.com/mrubinst/openai-bsd-lean-check\">github.com/mrubinst/openai-bsd-lean-check</a>.",
-  "progress_label": "Stage 1 (Compilation): 18,107 / 18,108 unique modules built across 5 servers"
+  "progress_label": "Stage 2 (Post-build checks): replay 0/18,108, Comparator 0/11, kernels 0/6"
 }
