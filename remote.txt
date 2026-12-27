@@ -1,13 +1,13 @@
 built=18108
-updated=2026-12-27 15:51 UTC
+updated=2026-12-27 15:52 UTC
 primary_built=0
 total=18108
 build_done=0
 private_check=0
 axioms_done=0
-replay_ok=8
+replay_ok=26
 replay_bad=0
-replay_diff=18100
+replay_diff=18082
 replay_shards_done=0
 cmp_done=0
 cmp_ok=0
@@ -80,3 +80,5 @@ kernels_status=lean4lean34:running
 2026-12-27T15:50:22Z server replay shard s0 begin modules=5174 jobs=80
 2026-12-27T15:51:20Z server comparator NumberFieldBSD begin (lake env comparator ComparatorChallenges/NumberFieldBSD.json; sandbox: landrun)
 2026-12-27T15:51:44Z server kernel lean4lean34 begin (lean4lean --fresh OAI.NumberTheory.BSD.AllBSD387Check)
+2026-12-27T15:52:22Z server comparator StrongBSD begin (lake env comparator ComparatorChallenges/StrongBSD.json; sandbox: landrun)
+2026-12-27T15:52:41Z server comparator FCStrongBSD begin (lake env comparator ComparatorChallenges/FCStrongBSD.json; sandbox: landrun)
