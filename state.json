@@ -8,7 +8,7 @@
     "wait",
     "Verifying (post-build)"
   ],
-  "where": "Compilation complete (18,108 modules, 0 errors). Running post-build verification in parallel: axioms=0, <code>leanchecker</code> replay 18,083/18,108 (20 queued/running solo), Comparator 2/11 passed, kernels 3/6 passed.<br><br><strong>Why the final stretch takes several hours:</strong> Multi-threaded external checkers (<code>con-ron</code>, <code>nanoda</code>, <code>con-leche</code>) already accepted the full 11&nbsp;GB proof export in 3.5&ndash;25&nbsp;min. The remaining checks&mdash;<code>Comparator</code> (which runs Lean&rsquo;s single-threaded C++ kernel on 6&ndash;11&nbsp;GB exports), <code>lean4lean</code>, <code>leanchecker --from-export</code> (default &amp; paranoid), and the last 25 of 18,108 modules in module-by-module <code>leanchecker</code> replay&mdash;are single-threaded and unusually memory-heavy (each heavy module or large <code>Comparator</code> uses 100&ndash;500&nbsp;GiB of RAM; e.g., <code>BSD.P2.Tape</code> passed solo in 20&nbsp;min at 500&nbsp;GiB peak RSS). To stay safely below the servers&rsquo; low-memory guard (<code>earlyoom</code>, which terminates the largest process at 10% free RAM), some heavy replay modules and export reruns have been intentionally deferred or paused and are being run in smaller batches with full RAM headroom; <strong>0</strong> kernel rejections have occurred.",
+  "where": "Compilation complete (18,108 modules, 0 errors). Running post-build verification in parallel: axioms=0, <code>leanchecker</code> replay 18,083/18,108 (21 queued/running solo), Comparator 2/11 passed, kernels 3/6 passed.<br><br><strong>Why the final stretch takes several hours:</strong> Multi-threaded external checkers (<code>con-ron</code>, <code>nanoda</code>, <code>con-leche</code>) already accepted the full 11&nbsp;GB proof export in 3.5&ndash;25&nbsp;min. The remaining checks&mdash;<code>Comparator</code> (which runs Lean&rsquo;s single-threaded C++ kernel on 6&ndash;11&nbsp;GB exports), <code>lean4lean</code>, <code>leanchecker --from-export</code> (default &amp; paranoid), and the last 25 of 18,108 modules in module-by-module <code>leanchecker</code> replay&mdash;are single-threaded and unusually memory-heavy (each heavy module or large <code>Comparator</code> uses 100&ndash;500&nbsp;GiB of RAM; e.g., <code>BSD.P2.Tape</code> passed solo in 20&nbsp;min at 500&nbsp;GiB peak RSS). To stay safely below the servers&rsquo; low-memory guard (<code>earlyoom</code>, which terminates the largest process at 10% free RAM), some heavy replay modules and export reruns have been intentionally deferred or paused and are being run in smaller batches with full RAM headroom; <strong>0</strong> kernel rejections have occurred.",
   "pct": 80.2,
   "note": "Post-build verification running: replay 18,083/18,108, Comparator 2/11, kernels 3/6. Last update {{updated}}.",
   "checklist": [
@@ -50,7 +50,7 @@
     {
       "status": "run",
       "what": "Kernel replay of every module (<code>leanchecker</code>)",
-      "how": "Replaying all 18,108 modules across 5 servers: <strong>18,083 / 18,108</strong> accepted (99.9%) (20 queued for solo retest)."
+      "how": "Replaying all 18,108 modules across 5 servers: <strong>18,083 / 18,108</strong> accepted (99.9%) (21 queued for solo retest)."
     },
     {
       "status": "run",
