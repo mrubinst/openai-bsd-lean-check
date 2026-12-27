@@ -8,9 +8,9 @@
     "wait",
     "In progress"
   ],
-  "where": "Compiling all 18,108 modules across university compute servers: <strong>3,304 / 18,108 (18.2%)</strong> built on the primary server so far (with additional servers compiling disjoint subtrees in parallel). Once compilation finishes, we will run <code>#print axioms</code>, distribute <code>leanchecker</code> replay and all 11 <code>comparator</code> runs in parallel, and verify the exported proofs with all independent kernels (<code>nanoda</code>, <code>con-ron</code>, <code>con-leche</code>, Lean kernel, paranoid Lean kernel, and <code>lean4lean</code> for v4.34).",
+  "where": "Compiling all 18,108 modules across university compute servers: <strong>3,614 / 18,108 (20.0%)</strong> built on the primary server so far (with additional servers compiling disjoint subtrees in parallel). Once compilation finishes, we will run <code>#print axioms</code>, distribute <code>leanchecker</code> replay and all 11 <code>comparator</code> runs in parallel, and verify the exported proofs with all independent kernels (<code>nanoda</code>, <code>con-ron</code>, <code>con-leche</code>, Lean kernel, paranoid Lean kernel, and <code>lean4lean</code> for v4.34).",
   "pct": "build",
-  "note": "Compilation running: 3,304/18,108 modules (18.2%) on primary server. Last update {{updated}}.",
+  "note": "Compilation running: 3,614/18,108 modules (20.0%) on primary server. Last update {{updated}}.",
   "checklist": [
     {
       "status": "done",
@@ -40,7 +40,7 @@
     {
       "status": "run",
       "what": "Compile all 18,108 modules",
-      "how": "Compiling across university compute servers: <strong>3,304 / 18,108</strong> modules built on the primary build server (18.2%), plus parallel subtree builds on additional servers."
+      "how": "Compiling across university compute servers: <strong>3,614 / 18,108</strong> modules built on the primary build server (20.0%), plus parallel subtree builds on additional servers."
     },
     {
       "status": "todo",
@@ -82,5 +82,5 @@
     }
   ],
   "footer": "The checks are run with an AI agent on Michael Rubinstein's University of Waterloo compute allocation; every result here comes from our own runs. Source of this page: <a href=\"https://github.com/mrubinst/openai-bsd-lean-check\">github.com/mrubinst/openai-bsd-lean-check</a>.",
-  "progress_label": "Stage 1 (Compilation): 3,304 / 18,108 modules built"
+  "progress_label": "Stage 1 (Compilation): 3,614 / 18,108 modules built"
 }
