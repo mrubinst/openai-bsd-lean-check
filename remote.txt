@@ -1,24 +1,24 @@
 built=18108
-updated=2026-12-27 16:07 UTC
+updated=2026-12-27 16:08 UTC
 primary_built=18108
 total=18108
 build_done=0
 private_check=0
 axioms_done=0
-replay_ok=2861
+replay_ok=3173
 replay_bad=0
-replay_diff=15247
+replay_diff=14933
 replay_shards_done=0
 cmp_done=0
 cmp_ok=0
 cmp_list=
 cmp_running=1
 export_failed=0
-export_size=
-export_bytes=
-export_lines=
-export_sha=
-kernels_status=lean4lean34:running 
+export_size=11G
+export_bytes=11777100776
+export_lines=208711648
+export_sha=fe549afc364219c5
+kernels_status=nanoda:running conron:running conleche:running lean:running paranoid:running lean4lean34:running 
 --- stages
 2026-12-27T13:27:37Z server lean4lean 0048ed71 (targets Lean v4.34.0) clone+build begin with v4.34.1
 2026-12-27T13:27:37Z server fetch begin (git clone --depth 1 https://github.com/openai/math, main)
@@ -97,3 +97,9 @@ kernels_status=lean4lean34:running
 2026-12-27T15:59:46Z server comparator PrescribedSha begin (lake env comparator ComparatorChallenges/PrescribedSha.json; sandbox: landrun)
 2026-12-27T16:03:25Z server clean-tree challenge exports done (11/11)
 2026-12-27T16:07:30Z server per-challenge lean4export hashes ok (22/22)
+2026-12-27T16:08:50Z server export ok 1164s 11G 208711648 lines sha256=fe549afc364219c5
+2026-12-27T16:08:50Z server kernel conron begin
+2026-12-27T16:08:50Z server kernel conleche begin
+2026-12-27T16:08:50Z server kernel paranoid begin
+2026-12-27T16:08:50Z server kernel lean begin
+2026-12-27T16:08:50Z server kernel nanoda begin
