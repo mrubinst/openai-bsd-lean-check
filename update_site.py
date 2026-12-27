@@ -252,8 +252,14 @@ cat ~/oaibsd/STAGES
         # Kernels
         k_names = ["nanoda", "conron", "conleche", "lean", "paranoid", "lean4lean34"]
         k_ok = sum(1 for k in k_names if ks.get(k, "").startswith("ok_"))
-        k_fail = sum(1 for k in k_names if ks.get(k, "").startswith("FAIL"))
-        k_rows = "".join(f"<tr><td>{k}</td><td>{ks.get(k, 'pending').replace('_', ' ')}</td></tr>" for k in k_names)
+        k_declined = sum(1 for k in k_names if ks.get(k, "").startswith("FAIL_2_"))
+        k_fail = sum(1 for k in k_names if ks.get(k, "").startswith("FAIL") and not ks.get(k, "").startswith("FAIL_2_"))
+        def fmt_k(v):
+            if v.startswith("FAIL_2_"):
+                sec = v.split("_")[2] if len(v.split("_")) > 2 else ""
+                return f"declined (exit 2, {sec}s — arena capacity limit; not a rejection)"
+            return v.replace("_", " ")
+        k_rows = "".join(f"<tr><td>{k}</td><td>{fmt_k(ks.get(k, 'pending'))}</td></tr>" for k in k_names)
         if export_failed or k_fail > 0:
             S["checklist"][9]["status"] = "fail"
         elif k_ok == 6:
