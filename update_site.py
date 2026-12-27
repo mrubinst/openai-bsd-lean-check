@@ -152,6 +152,7 @@ cat ~/oaibsd/STAGES
     replay_ok = int(kv.get("replay_ok", 0))
     replay_bad = int(kv.get("replay_bad", 0))
     replay_diff = int(kv.get("replay_diff", 1))
+    replay_shards_done = int(kv.get("replay_shards_done", 0))
     cmp_done = int(kv.get("cmp_done", 0))
     cmp_ok = int(kv.get("cmp_ok", 0))
     export_failed = kv.get("export_failed", "0") == "1"
@@ -227,15 +228,17 @@ cat ~/oaibsd/STAGES
 
         # Replay (strict set equality against bsd.modules + private_check == 0)
         replay_complete = (replay_diff == 0 and replay_bad == 0 and private_check == "0")
-        if replay_bad > 0:
+        replay_failed_final = (replay_bad > 0 and replay_shards_done >= 5)
+        if replay_failed_final:
             S["checklist"][7]["status"] = "fail"
-            S["checklist"][7]["how"] = f'<code>leanchecker</code> replay: {replay_ok:,} accepted, <strong>{replay_bad:,} rejected</strong>.'
+            S["checklist"][7]["how"] = f'<code>leanchecker</code> replay: {replay_ok:,} accepted, <strong>{replay_bad:,} failed</strong>.'
         elif replay_complete:
             S["checklist"][7]["status"] = "done"
             S["checklist"][7]["how"] = f'<strong>{replay_ok:,} of {total:,} modules accepted, 0 rejected</strong> (exact set match against <code>bsd.modules</code>; all <code>.olean</code> and <code>.olean.private</code> proof bodies replayed).'
         elif replay_ok > 0:
             S["checklist"][7]["status"] = "run"
-            S["checklist"][7]["how"] = f'Replaying all {total:,} modules across 5 servers: <strong>{replay_ok:,} / {total:,}</strong> accepted ({100.0*replay_ok/total:.1f}%), 0 rejected.'
+            retest_note = f" ({replay_bad} queued for solo retest)" if replay_bad > 0 else ", 0 rejected"
+            S["checklist"][7]["how"] = f'Replaying all {total:,} modules across 5 servers: <strong>{replay_ok:,} / {total:,}</strong> accepted ({100.0*replay_ok/total:.1f}%){retest_note}.'
 
         # Comparator
         cmp_fail = cmp_done - cmp_ok
@@ -292,7 +295,7 @@ cat ~/oaibsd/STAGES
         any_failed = (
             (axioms_done not in ("0", "pending"))
             or (private_check not in ("0", "pending"))
-            or (replay_bad > 0)
+            or replay_failed_final
             or (cmp_fail > 0)
             or export_failed
             or (k_fail > 0)
@@ -334,7 +337,8 @@ cat ~/oaibsd/STAGES
             S["progress_label"] = f"Stage 2 (Post-build checks): replay {replay_ok:,}/{total:,}, Comparator {cmp_ok}/11, kernels {k_ok}/6"
             S["where"] = (
                 f'Compilation complete ({total:,} modules, 0 errors). Running post-build verification in parallel: '
-                f'axioms={axioms_done}, <code>leanchecker</code> replay {replay_ok:,}/{total:,} ({replay_bad} failed), '
+                f'axioms={axioms_done}, <code>leanchecker</code> replay {replay_ok:,}/{total:,}'
+                f'{f" ({replay_bad} queued for solo retest)" if replay_bad > 0 else " (0 rejected)"}, '
                 f'Comparator {cmp_ok}/11 passed, kernels {k_ok}/6 passed.'
             )
             S["note"] = f'Post-build verification running: replay {replay_ok:,}/{total:,}, Comparator {cmp_ok}/11, kernels {k_ok}/6. Last update {{{{updated}}}}.'
