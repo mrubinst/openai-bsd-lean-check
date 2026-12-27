@@ -1,13 +1,13 @@
 built=18108
-updated=2026-12-27 16:25 UTC
+updated=2026-12-27 16:26 UTC
 primary_built=18108
 total=18108
 build_done=0
 private_check=0
 axioms_done=0
-replay_ok=7383
+replay_ok=7646
 replay_bad=0
-replay_diff=10725
+replay_diff=10461
 replay_shards_done=0
 cmp_done=0
 cmp_ok=0
@@ -18,7 +18,7 @@ export_size=11G
 export_bytes=11777100776
 export_lines=208711648
 export_sha=fe549afc364219c5
-kernels_status=nanoda:running conron:running conleche:running lean:running paranoid:running lean4lean34:running 
+kernels_status=nanoda:running conron:ok_211 conleche:running lean:running paranoid:running lean4lean34:running 
 --- stages
 2026-12-27T13:27:37Z server lean4lean 0048ed71 (targets Lean v4.34.0) clone+build begin with v4.34.1
 2026-12-27T13:27:37Z server fetch begin (git clone --depth 1 https://github.com/openai/math, main)
@@ -105,3 +105,4 @@ kernels_status=nanoda:running conron:running conleche:running lean:running paran
 2026-12-27T16:08:50Z server kernel nanoda begin
 2026-12-27T16:10:13Z server kernel conron FAILED rc=2 83s: Command exited with non-zero status 2
 2026-12-27T16:23:03Z server kernel conron (v4.37.0-rc2) begin
+2026-12-27T16:26:34Z server kernel conron (v4.37.0-rc2) ok 211s
