@@ -1,12 +1,12 @@
 built=18108
-updated=2026-12-27 22:19 UTC
+updated=2026-12-27 22:20 UTC
 primary_built=18108
 total=18108
 build_done=0
 private_check=0
 axioms_done=0
 replay_ok=18083
-replay_bad=21
+replay_bad=22
 replay_diff=25
 replay_shards_done=2
 cmp_done=2
@@ -127,3 +127,4 @@ kernels_status=nanoda:ok_1374 conron:ok_211 conleche:ok_1489 lean:FAIL_143_9009 
 2026-12-27T21:45:56Z server comparator KatoMainConjecture intentionally stopped by us (177G avail, freeing 142G to protect SatoTate; archived to comparator_deferred/KatoMainConjecture_run1.*; to be rerun)
 2026-12-27T21:45:56Z server comparator KatoMainConjecture FAILED rc=143 21157s: 
 2026-12-27T21:48:52Z server replay solo BSD.BetaPage intentionally stopped by us (107G avail with fluctuating external load, freeing 202G to protect BSD.P5.Windfall.Square; archived to solo_BetaPage_run1.*; to be rerun)
+2026-12-27T22:19:53Z server replay BSD.P6.Epoch.Inflate intentionally stopped by us (96G avail, freeing 250G to protect BSD.P6.Safety; to be rerun solo)
