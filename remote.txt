@@ -1,13 +1,13 @@
 built=18108
-updated=2026-12-27 15:54 UTC
-primary_built=14039
+updated=2026-12-27 15:55 UTC
+primary_built=18108
 total=18108
 build_done=0
 private_check=0
 axioms_done=0
-replay_ok=101
+replay_ok=162
 replay_bad=0
-replay_diff=18007
+replay_diff=17946
 replay_shards_done=0
 cmp_done=0
 cmp_ok=0
@@ -84,3 +84,7 @@ kernels_status=lean4lean34:running
 2026-12-27T15:52:41Z server comparator FCStrongBSD begin (lake env comparator ComparatorChallenges/FCStrongBSD.json; sandbox: landrun)
 2026-12-27T15:53:19Z server comparator KatoMainConjecture begin (lake env comparator ComparatorChallenges/KatoMainConjecture.json; sandbox: landrun)
 2026-12-27T15:53:48Z server comparator SatoTate begin (lake env comparator ComparatorChallenges/SatoTate.json; sandbox: landrun)
+2026-12-27T15:54:56Z server replay shard s2 begin modules=2587 jobs=40
+2026-12-27T15:55:12Z server replay shard s1 begin modules=5174 jobs=80
+2026-12-27T15:55:28Z server comparator AbelianVarietyLFunctionNonvanishing begin (lake env comparator ComparatorChallenges/AbelianVarietyLFunctionNonvanishing.json; sandbox: landrun)
+2026-12-27T15:55:33Z server replay shard s3 begin modules=2587 jobs=40
