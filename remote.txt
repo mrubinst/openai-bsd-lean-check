@@ -1,14 +1,14 @@
 built=18108
-updated=2026-12-27 18:11 UTC
+updated=2026-12-27 18:12 UTC
 primary_built=18108
 total=18108
 build_done=0
 private_check=0
 axioms_done=0
 replay_ok=18083
-replay_bad=6
+replay_bad=14
 replay_diff=25
-replay_shards_done=0
+replay_shards_done=1
 cmp_done=1
 cmp_done_list=MonodromyIndependence 
 cmp_ok=1
@@ -112,3 +112,4 @@ kernels_status=nanoda:ok_1374 conron:ok_211 conleche:ok_1489 lean:running parano
 2026-12-27T16:42:12Z server comparator MonodromyIndependence ok 3287s: Build completed successfully (11656 jobs).
 2026-12-27T16:48:50Z server comparator MonodromyIndependence ok 3007s: Your solution is okay!
 2026-12-27T16:53:56Z replay solo retest OAI.NumberTheory.BirchSwinnertonDyer.BSD.P2.Tape ok (1209.41s, 500 GiB peak RSS)
+2026-12-27T18:12:29Z server replay shard s0 done ok=5168 bad=6 8527s
