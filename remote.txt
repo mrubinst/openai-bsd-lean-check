@@ -1,8 +1,8 @@
-updated=2026-12-27 13:48 UTC
-built=1586
+updated=2026-12-27 13:50 UTC
+built=1781
 total=18108
-lean_procs=421
-mem_avail_gb=1216
+lean_procs=49
+mem_avail_gb=1228
 build_done=running
 replay_ok=0
 replay_bad=0
@@ -21,3 +21,5 @@ kernels_status=
 2026-12-27T13:36:13Z server cache_get ok
 2026-12-27T13:36:13Z server manifest check: revisions of Mathlib dependencies EQUAL to Mathlib own manifest
 2026-12-27T13:36:41Z server build begin modules=18108 cores=300 lean=Lean (version 4.34.1 mathlib=d13f23b723
+2026-12-27T13:49:16Z server build FAILED rc=143 755s
+2026-12-27T13:50:07Z server build restart (local NVMe toolchain /tmp/mrubinst_oaibsd/elan, all 512 cores unpinned) modules=18108 lean=Lean (version 4.34.1
