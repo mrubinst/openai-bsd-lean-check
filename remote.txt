@@ -1,13 +1,13 @@
 built=18108
-updated=2026-12-27 15:53 UTC
-primary_built=0
+updated=2026-12-27 15:54 UTC
+primary_built=14039
 total=18108
 build_done=0
 private_check=0
 axioms_done=0
-replay_ok=65
+replay_ok=101
 replay_bad=0
-replay_diff=18043
+replay_diff=18007
 replay_shards_done=0
 cmp_done=0
 cmp_ok=0
