@@ -8,8 +8,8 @@
     "bad",
     "Check failed"
   ],
-  "where": "<strong>One or more post-build checks failed.</strong> axioms=0, private_check=0, replay=3,959/18,108 (0 rejected), Comparator=0/11 (0 failed), export_failed=False, kernels=0/6 (1 failed).",
-  "pct": 58.3,
+  "where": "<strong>One or more post-build checks failed.</strong> axioms=0, private_check=0, replay=4,115/18,108 (0 rejected), Comparator=0/11 (0 failed), export_failed=False, kernels=0/6 (1 failed).",
+  "pct": 58.4,
   "note": "Post-build failure detected. Last update {{updated}}.",
   "checklist": [
     {
@@ -50,7 +50,7 @@
     {
       "status": "run",
       "what": "Kernel replay of every module (<code>leanchecker</code>)",
-      "how": "Replaying all 18,108 modules across 5 servers: <strong>3,959 / 18,108</strong> accepted (21.9%), 0 rejected."
+      "how": "Replaying all 18,108 modules across 5 servers: <strong>4,115 / 18,108</strong> accepted (22.7%), 0 rejected."
     },
     {
       "status": "run",
@@ -82,5 +82,5 @@
     }
   ],
   "footer": "The checks are run with an AI agent on Michael Rubinstein's University of Waterloo compute allocation; every result here comes from our own runs. Source of this page: <a href=\"https://github.com/mrubinst/openai-bsd-lean-check\">github.com/mrubinst/openai-bsd-lean-check</a>.",
-  "progress_label": "Post-build failure detected: replay 3,959/18,108 (0 bad), Comparator 0/11 (0 bad), kernels 0/6 (1 bad)"
+  "progress_label": "Post-build failure detected: replay 4,115/18,108 (0 bad), Comparator 0/11 (0 bad), kernels 0/6 (1 bad)"
 }
