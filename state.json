@@ -8,7 +8,7 @@
     "wait",
     "Verifying (post-build)"
   ],
-  "where": "Compilation complete (18,108 modules, 0 errors). Running post-build verification in parallel: axioms=0, <code>leanchecker</code> replay 18,083/18,108 (14 queued for solo retest), Comparator 1/11 passed, kernels 3/6 passed.",
+  "where": "Compilation complete (18,108 modules, 0 errors). Running post-build verification in parallel: axioms=0, <code>leanchecker</code> replay 18,083/18,108 (15 queued for solo retest), Comparator 1/11 passed, kernels 3/6 passed.",
   "pct": 78.8,
   "note": "Post-build verification running: replay 18,083/18,108, Comparator 1/11, kernels 3/6. Last update {{updated}}.",
   "checklist": [
@@ -50,7 +50,7 @@
     {
       "status": "run",
       "what": "Kernel replay of every module (<code>leanchecker</code>)",
-      "how": "Replaying all 18,108 modules across 5 servers: <strong>18,083 / 18,108</strong> accepted (99.9%) (14 queued for solo retest)."
+      "how": "Replaying all 18,108 modules across 5 servers: <strong>18,083 / 18,108</strong> accepted (99.9%) (15 queued for solo retest)."
     },
     {
       "status": "run",
