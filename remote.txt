@@ -1,13 +1,13 @@
 built=18108
-updated=2026-12-27 16:06 UTC
+updated=2026-12-27 16:07 UTC
 primary_built=18108
 total=18108
 build_done=0
 private_check=0
 axioms_done=0
-replay_ok=2636
+replay_ok=2861
 replay_bad=0
-replay_diff=15472
+replay_diff=15247
 replay_shards_done=0
 cmp_done=0
 cmp_ok=0
@@ -96,3 +96,4 @@ kernels_status=lean4lean34:running
 2026-12-27T15:59:12Z server clean-tree challenge build begin (Mathlib only, 0 OAI files)
 2026-12-27T15:59:46Z server comparator PrescribedSha begin (lake env comparator ComparatorChallenges/PrescribedSha.json; sandbox: landrun)
 2026-12-27T16:03:25Z server clean-tree challenge exports done (11/11)
+2026-12-27T16:07:30Z server per-challenge lean4export hashes ok (22/22)
