@@ -5,12 +5,12 @@
   "sub": "Checking the Lean 4 formalization released by OpenAI on 27 December 2026 at 07:10 UTC (repository <a href=\"https://github.com/openai/math\">openai/math</a>, family 387, <a href=\"https://github.com/openai/math/blob/main/lean/docs/387.md\">387.md</a>). Live status page; this page reports only our own runs. Last updated {{updated}}.",
   "links": "<a href=\"https://www.math.uwaterloo.ca/~mrubinst/\">Michael Rubinstein</a> &middot; <a href=\"https://www.math.uwaterloo.ca/~mrubinst/openai_bsd/\">UWaterloo summary page</a> &middot; <a href=\"https://github.com/mrubinst/openai-bsd-lean-check\">GitHub repository</a> &middot; earlier checks: <a href=\"https://mrubinst.github.io/openai-erh-lean-check/\">openai-erh-lean-check</a>, <a href=\"https://mrubinst.github.io/grh-lean-verification/\">grh-lean-verification</a>",
   "badge": [
-    "wait",
-    "Verifying (post-build)"
+    "bad",
+    "Check failed"
   ],
-  "where": "Compilation complete (18,108 modules, 0 errors). Running post-build verification in parallel: axioms=0, <code>leanchecker</code> replay 3,472/18,108 (0 failed), Comparator 0/11 passed, kernels 0/6 passed.",
-  "pct": 57.9,
-  "note": "Post-build verification running: replay 3,472/18,108, Comparator 0/11, kernels 0/6. Last update {{updated}}.",
+  "where": "<strong>One or more post-build checks failed.</strong> axioms=0, private_check=0, replay=3,673/18,108 (0 rejected), Comparator=0/11 (0 failed), export_failed=False, kernels=0/6 (1 failed).",
+  "pct": 58.0,
+  "note": "Post-build failure detected. Last update {{updated}}.",
   "checklist": [
     {
       "status": "done",
@@ -50,7 +50,7 @@
     {
       "status": "run",
       "what": "Kernel replay of every module (<code>leanchecker</code>)",
-      "how": "Replaying all 18,108 modules across 5 servers: <strong>3,472 / 18,108</strong> accepted (19.2%), 0 rejected."
+      "how": "Replaying all 18,108 modules across 5 servers: <strong>3,673 / 18,108</strong> accepted (20.3%), 0 rejected."
     },
     {
       "status": "run",
@@ -58,9 +58,9 @@
       "how": "Running all 11 challenge configs in parallel: <strong>0 / 11 passed</strong> so far."
     },
     {
-      "status": "run",
+      "status": "fail",
       "what": "Independent kernels on the export + lean4lean (v4.34)",
-      "how": "Export: 11G (11,777,100,776 bytes), 208711648 lines, sha256 <span class=\"mono\">fe549afc364219c5</span>.<table class=\"k\"><tr><td>nanoda</td><td>running</td></tr><tr><td>conron</td><td>running</td></tr><tr><td>conleche</td><td>running</td></tr><tr><td>lean</td><td>running</td></tr><tr><td>paranoid</td><td>running</td></tr><tr><td>lean4lean34</td><td>running</td></tr></table>"
+      "how": "Export: 11G (11,777,100,776 bytes), 208711648 lines, sha256 <span class=\"mono\">fe549afc364219c5</span>.<table class=\"k\"><tr><td>nanoda</td><td>running</td></tr><tr><td>conron</td><td>FAIL 2 83</td></tr><tr><td>conleche</td><td>running</td></tr><tr><td>lean</td><td>running</td></tr><tr><td>paranoid</td><td>running</td></tr><tr><td>lean4lean34</td><td>running</td></tr></table>"
     }
   ],
   "log": [
@@ -82,5 +82,5 @@
     }
   ],
   "footer": "The checks are run with an AI agent on Michael Rubinstein's University of Waterloo compute allocation; every result here comes from our own runs. Source of this page: <a href=\"https://github.com/mrubinst/openai-bsd-lean-check\">github.com/mrubinst/openai-bsd-lean-check</a>.",
-  "progress_label": "Stage 2 (Post-build checks): replay 3,472/18,108, Comparator 0/11, kernels 0/6"
+  "progress_label": "Post-build failure detected: replay 3,673/18,108 (0 bad), Comparator 0/11 (0 bad), kernels 0/6 (1 bad)"
 }
