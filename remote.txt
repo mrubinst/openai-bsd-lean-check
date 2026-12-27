@@ -1,6 +1,6 @@
-built=8258
-updated=2026-12-27 14:08 UTC
-primary_built=2990
+built=8660
+updated=2026-12-27 14:09 UTC
+primary_built=3162
 total=18108
 lean_procs=35
 mem_avail_gb=1220
@@ -38,3 +38,4 @@ kernels_status=
 2026-12-27T14:01:35Z server helper_build plate begin targets=981
 2026-12-27T14:01:35Z server helper_build ad begin targets=700
 2026-12-27T14:01:35Z server helper_build modsha begin targets=710
+2026-12-27T14:09:40Z server helper_build plate ok 477s tar=3.2G
