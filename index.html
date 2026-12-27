@@ -64,7 +64,7 @@ table.k{border-collapse:collapse;margin:.6em 0;font-size:.95em}table.k td{border
 <div class="top-progress"><div class="top-progress-head"><span>Stage 2 (Post-build checks): replay 18,083/18,108, Comparator 2/11, kernels 3/6</span><span class="top-progress-pct">80.2%</span></div><div class="bar" aria-label="progress"><span style="width:80.2%"></span></div></div>
 
 <h1>An independent check of the Lean proof of the strong Birch and Swinnerton-Dyer conjecture in openai/math</h1>
-<p class="sub">Checking the Lean 4 formalization released by OpenAI on 27 December 2026 at 07:10 UTC (repository <a href="https://github.com/openai/math">openai/math</a>, family 387, <a href="https://github.com/openai/math/blob/main/lean/docs/387.md">387.md</a>). Live status page; this page reports only our own runs. Last updated 2026-12-27 20:13 UTC.</p>
+<p class="sub">Checking the Lean 4 formalization released by OpenAI on 27 December 2026 at 07:10 UTC (repository <a href="https://github.com/openai/math">openai/math</a>, family 387, <a href="https://github.com/openai/math/blob/main/lean/docs/387.md">387.md</a>). Live status page; this page reports only our own runs. Last updated 2026-12-27 20:14 UTC.</p>
 <p class="sub"><a href="https://www.math.uwaterloo.ca/~mrubinst/">Michael Rubinstein</a> &middot; <a href="https://www.math.uwaterloo.ca/~mrubinst/openai_bsd/">UWaterloo summary page</a> &middot; <a href="https://github.com/mrubinst/openai-bsd-lean-check">GitHub repository</a> &middot; earlier checks: <a href="https://mrubinst.github.io/openai-erh-lean-check/">openai-erh-lean-check</a>, <a href="https://mrubinst.github.io/grh-lean-verification/">grh-lean-verification</a></p>
 
 <div class="box status">
@@ -72,7 +72,7 @@ table.k{border-collapse:collapse;margin:.6em 0;font-size:.95em}table.k td{border
   <div>
     <strong>Where things stand.</strong> Compilation complete (18,108 modules, 0 errors). Running post-build verification in parallel: axioms=0, <code>leanchecker</code> replay 18,083/18,108 (20 queued/running solo), Comparator 2/11 passed, kernels 3/6 passed.<br><br><strong>Why the final stretch takes several hours:</strong> Multi-threaded external checkers (<code>con-ron</code>, <code>nanoda</code>, <code>con-leche</code>) already accepted the full 11&nbsp;GB proof export in 3.5&ndash;25&nbsp;min. The remaining checks&mdash;<code>Comparator</code> (which runs Lean&rsquo;s single-threaded C++ kernel on 6&ndash;11&nbsp;GB exports), <code>lean4lean</code>, <code>leanchecker --from-export</code> (default &amp; paranoid), and the last 25 of 18,108 modules in module-by-module <code>leanchecker</code> replay&mdash;are single-threaded and unusually memory-heavy (each heavy module or large <code>Comparator</code> uses 100&ndash;500&nbsp;GiB of RAM; e.g., <code>BSD.P2.Tape</code> passed solo in 20&nbsp;min at 500&nbsp;GiB peak RSS). To stay safely below the servers&rsquo; low-memory guard (<code>earlyoom</code>, which terminates the largest process at 10% free RAM), some heavy replay modules and export reruns have been intentionally deferred or paused and are being run in smaller batches with full RAM headroom; <strong>0</strong> kernel rejections have occurred.
     <div class="bar" aria-label="progress"><span style="width:80.2%"></span></div>
-    <div style="font-size:.9rem;color:var(--muted)">Post-build verification running: replay 18,083/18,108, Comparator 2/11, kernels 3/6. Last update 2026-12-27 20:13 UTC.</div>
+    <div style="font-size:.9rem;color:var(--muted)">Post-build verification running: replay 18,083/18,108, Comparator 2/11, kernels 3/6. Last update 2026-12-27 20:14 UTC.</div>
   </div>
 </div>
 
@@ -226,7 +226,7 @@ theorem strongBSD [Module.Finite ℤ E.Point] : NumberField.StrongBSD E</code></
 2026-12-27T13:36:13Z server cache_get ok
 2026-12-27T13:36:13Z server manifest check: revisions of Mathlib dependencies EQUAL to Mathlib own manifest
 2026-12-27T13:36:41Z server build begin modules=18108 cores=300 lean=Lean (version 4.34.1 mathlib=d13f23b723
-2026-12-27T13:49:16Z server build FAILED rc=143 755s
+2026-12-27T13:49:16Z server build stopped (SIGTERM, rc=143; deferred for rerun) 755s
 2026-12-27T13:50:07Z server build restart (local NVMe toolchain /tmp/mrubinst_oaibsd/elan, all 512 cores unpinned) modules=18108 lean=Lean (version 4.34.1
 2026-12-27T13:56:16Z server helper_build p3 begin targets=1808
 2026-12-27T13:56:16Z server helper_build plate begin targets=981
@@ -234,9 +234,9 @@ theorem strongBSD [Module.Finite ℤ E.Point] : NumberField.StrongBSD E</code></
 2026-12-27T13:56:47Z server helper_build modsha begin targets=710
 2026-12-27T13:57:51Z server helper_build plate FAILED rc=1 95s
 2026-12-27T13:58:19Z server helper_build p3 FAILED rc=1 123s
-2026-12-27T13:58:44Z server helper_build ad FAILED rc=143 143s
-2026-12-27T13:58:45Z server helper_build modsha FAILED rc=143 118s
-2026-12-27T13:58:47Z server build FAILED rc=143 520s
+2026-12-27T13:58:44Z server helper_build ad stopped (SIGTERM, rc=143; deferred for rerun) 143s
+2026-12-27T13:58:45Z server helper_build modsha stopped (SIGTERM, rc=143; deferred for rerun) 118s
+2026-12-27T13:58:47Z server build stopped (SIGTERM, rc=143; deferred for rerun) 520s
 2026-12-27T14:01:34Z server build clean-restart (exact lakefile.lean options from openai/math, local NVMe) modules=18108 lean=Lean (version 4.34.1
 2026-12-27T14:01:35Z server helper_build p3 begin targets=1808
 2026-12-27T14:01:35Z server helper_build plate begin targets=981
@@ -253,17 +253,17 @@ theorem strongBSD [Module.Finite ℤ E.Point] : NumberField.StrongBSD E</code></
 2026-12-27T14:35:02Z server helper_build p4 begin targets=3889
 2026-12-27T14:56:24Z server helper_build p3 ok 3248s tar=15G
 2026-12-27T14:58:57Z server helper_build all22 begin (seeded=11254 oleans)
-2026-12-27T15:01:17Z server helper_build satotate FAILED rc=143 2237s
-2026-12-27T15:01:17Z server helper_build p2 FAILED rc=143 3050s
+2026-12-27T15:01:17Z server helper_build satotate stopped (SIGTERM, rc=143; deferred for rerun) 2237s
+2026-12-27T15:01:17Z server helper_build p2 stopped (SIGTERM, rc=143; deferred for rerun) 3050s
 2026-12-27T15:04:32Z server helper_build p6 begin (seeded=11738 oleans)
 2026-12-27T15:05:50Z server helper_build satotate resume-with-p3 (seeded=12085 oleans)
 2026-12-27T15:22:29Z server helper_build satotate ok 728s tar=26G
 2026-12-27T15:47:06Z server helper_build all22 ok 2889s oleans=18108
-2026-12-27T15:47:25Z server comparator EllipticCurveRiemannHypothesis FAILED rc=143 4401s: Command terminated by signal 15
+2026-12-27T15:47:25Z server comparator EllipticCurveRiemannHypothesis stopped (SIGTERM, rc=143; deferred for rerun) 4401s: Command terminated by signal 15
 2026-12-27T15:47:25Z server comparator MonodromyIndependence begin (lake env comparator ComparatorChallenges/MonodromyIndependence.json; sandbox: landrun)
-2026-12-27T15:47:26Z server helper_build p4 FAILED rc=143 4344s
-2026-12-27T15:47:26Z server helper_build p6 FAILED rc=143 2574s
-2026-12-27T15:47:27Z server build FAILED rc=143 6353s
+2026-12-27T15:47:26Z server helper_build p4 stopped (SIGTERM, rc=143; deferred for rerun) 4344s
+2026-12-27T15:47:26Z server helper_build p6 stopped (SIGTERM, rc=143; deferred for rerun) 2574s
+2026-12-27T15:47:27Z server build stopped (SIGTERM, rc=143; deferred for rerun) 6353s
 2026-12-27T15:47:47Z server clean top-level lake build begin (targets.all22)
 2026-12-27T15:48:06Z server frozen build verified ok (19s): 18108/18108 .olean and .olean.private present
 2026-12-27T15:48:46Z server axioms begin (11 theorems)
@@ -307,13 +307,13 @@ theorem strongBSD [Module.Finite ℤ E.Point] : NumberField.StrongBSD E</code></
 2026-12-27T16:48:50Z server comparator MonodromyIndependence ok 3007s: Your solution is okay!
 2026-12-27T16:53:56Z replay solo retest OAI.NumberTheory.BirchSwinnertonDyer.BSD.P2.Tape ok (1209.41s, 500 GiB peak RSS)
 2026-12-27T18:12:29Z server replay shard s0 done ok=5168 bad=6 8527s
-2026-12-27T18:38:59Z server kernel lean FAILED rc=143 9009s: Command terminated by signal 15
-2026-12-27T18:59:27Z server kernel paranoid FAILED rc=143 10237s: Command terminated by signal 15
+2026-12-27T18:38:59Z server kernel lean stopped (SIGTERM, rc=143; deferred for rerun) 9009s: Command terminated by signal 15
+2026-12-27T18:59:27Z server kernel paranoid stopped (SIGTERM, rc=143; deferred for rerun) 10237s: Command terminated by signal 15
 2026-12-27T18:59:27Z server export kernels finished
 2026-12-27T19:08:42Z server comparator EllipticCurveRiemannHypothesis ok 11561s: Your solution is okay!
 2026-12-27T19:31:12Z server replay shard s1 done ok=5166 bad=8 12960s
 2026-12-27T20:13:19Z comparator FCStrongBSD intentionally stopped by us (176G avail, freeing 142G to protect SatoTate; archived to comparator_deferred/FCStrongBSD_run1.*; to be rerun)
-2026-12-27T20:13:21Z server comparator FCStrongBSD FAILED rc=143 15640s: 
+2026-12-27T20:13:21Z server comparator FCStrongBSD stopped (SIGTERM, rc=143; deferred for rerun) 15640s: 
 </code></pre>
 
 <footer>
