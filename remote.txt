@@ -1,8 +1,8 @@
-updated=2026-12-27 13:58 UTC
-built=3614
+updated=2026-12-27 14:01 UTC
+built=106
 total=18108
-lean_procs=42
-mem_avail_gb=1227
+lean_procs=54
+mem_avail_gb=1251
 build_done=running
 replay_ok=0
 replay_bad=0
@@ -28,3 +28,12 @@ kernels_status=
 2026-12-27T13:56:21Z server helper_build ad begin targets=700
 2026-12-27T13:56:47Z server helper_build modsha begin targets=710
 2026-12-27T13:57:51Z server helper_build plate FAILED rc=1 95s
+2026-12-27T13:58:19Z server helper_build p3 FAILED rc=1 123s
+2026-12-27T13:58:44Z server helper_build ad FAILED rc=143 143s
+2026-12-27T13:58:45Z server helper_build modsha FAILED rc=143 118s
+2026-12-27T13:58:47Z server build FAILED rc=143 520s
+2026-12-27T14:01:34Z server build clean-restart (exact lakefile.lean options from openai/math, local NVMe) modules=18108 lean=Lean (version 4.34.1
+2026-12-27T14:01:35Z server helper_build p3 begin targets=1808
+2026-12-27T14:01:35Z server helper_build plate begin targets=981
+2026-12-27T14:01:35Z server helper_build ad begin targets=700
+2026-12-27T14:01:35Z server helper_build modsha begin targets=710
