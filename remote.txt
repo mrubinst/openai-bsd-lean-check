@@ -1,14 +1,14 @@
 built=18108
-updated=2026-12-27 19:30 UTC
+updated=2026-12-27 19:31 UTC
 primary_built=18108
 total=18108
 build_done=0
 private_check=0
 axioms_done=0
 replay_ok=18083
-replay_bad=18
+replay_bad=19
 replay_diff=25
-replay_shards_done=1
+replay_shards_done=2
 cmp_done=2
 cmp_done_list=EllipticCurveRiemannHypothesis MonodromyIndependence 
 cmp_ok=2
@@ -117,3 +117,4 @@ kernels_status=nanoda:ok_1374 conron:ok_211 conleche:ok_1489 lean:FAIL_143_9009 
 2026-12-27T18:59:27Z server kernel paranoid FAILED rc=143 10237s: Command terminated by signal 15
 2026-12-27T18:59:27Z server export kernels finished
 2026-12-27T19:08:42Z server comparator EllipticCurveRiemannHypothesis ok 11561s: Your solution is okay!
+2026-12-27T19:31:12Z server replay shard s1 done ok=5166 bad=8 12960s
