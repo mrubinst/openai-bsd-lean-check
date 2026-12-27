@@ -1,6 +1,6 @@
-built=17115
-updated=2026-12-27 15:20 UTC
-primary_built=14389
+built=17161
+updated=2026-12-27 15:22 UTC
+primary_built=14493
 total=18108
 build_done=running
 private_check=pending
@@ -62,3 +62,4 @@ kernels_status=
 2026-12-27T15:01:17Z server helper_build p2 FAILED rc=143 3050s
 2026-12-27T15:04:32Z server helper_build p6 begin (seeded=11738 oleans)
 2026-12-27T15:05:50Z server helper_build satotate resume-with-p3 (seeded=12085 oleans)
+2026-12-27T15:22:29Z server helper_build satotate ok 728s tar=26G
