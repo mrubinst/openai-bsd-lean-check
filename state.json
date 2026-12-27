@@ -8,9 +8,9 @@
     "wait",
     "In progress"
   ],
-  "where": "Compiling all 18,108 modules on <code>server</code> (512-core AMD EPYC 9754, local NVMe toolchain): <strong>3,136 / 18,108 (17.3%)</strong> built so far. Once compilation finishes, we will run <code>#print axioms</code>, distribute <code>leanchecker</code> replay and all 11 <code>comparator</code> runs across <code>server</code>, <code>server</code>, <code>server</code>, <code>server</code>, and <code>server</code>, and verify the exported proofs with all independent kernels (<code>nanoda</code>, <code>con-ron</code>, <code>con-leche</code>, Lean kernel, paranoid Lean kernel, and <code>lean4lean</code> for v4.34).",
+  "where": "Compiling all 18,108 modules across university compute servers: <strong>3,304 / 18,108 (18.2%)</strong> built on the primary server so far (with additional servers compiling disjoint subtrees in parallel). Once compilation finishes, we will run <code>#print axioms</code>, distribute <code>leanchecker</code> replay and all 11 <code>comparator</code> runs in parallel, and verify the exported proofs with all independent kernels (<code>nanoda</code>, <code>con-ron</code>, <code>con-leche</code>, Lean kernel, paranoid Lean kernel, and <code>lean4lean</code> for v4.34).",
   "pct": "build",
-  "note": "Build running on server: 3,136/18,108 modules (17.3%), 41 lean workers, 1226 GB free RAM. Last update {{updated}}.",
+  "note": "Compilation running: 3,304/18,108 modules (18.2%) on primary server. Last update {{updated}}.",
   "checklist": [
     {
       "status": "done",
@@ -40,7 +40,7 @@
     {
       "status": "run",
       "what": "Compile all 18,108 modules",
-      "how": "Compiling on <code>server</code> (512-core AMD EPYC 9754, local NVMe toolchain, unpinned): <strong>3,136 / 18,108</strong> modules built (17.3%), 41 active <code>lean</code> workers, 1226 GB RAM available."
+      "how": "Compiling across university compute servers: <strong>3,304 / 18,108</strong> modules built on the primary build server (18.2%), plus parallel subtree builds on additional servers."
     },
     {
       "status": "todo",
@@ -50,7 +50,7 @@
     {
       "status": "todo",
       "what": "Kernel replay of every module (<code>leanchecker</code>)",
-      "how": "Will replay all 18,108 modules through <code>leanchecker</code> distributed across idle <code>cpuN</code> machines."
+      "how": "Will replay all 18,108 modules through <code>leanchecker</code> across university compute servers."
     },
     {
       "status": "todo",
@@ -66,11 +66,11 @@
   "log": [
     {
       "t": "2026-12-27 13:35 UTC",
-      "text": "Live verification page published; Mathlib prebuilt cache downloading on <code>server</code> (<code>cache:exe</code> built)."
+      "text": "Live verification page published; Mathlib prebuilt cache downloading on the build server (<code>cache:exe</code> built)."
     },
     {
       "t": "2026-12-27 13:32 UTC",
-      "text": "Verified all 133 <code>admit</code> regex matches are structure fields/identifiers (0 <code>admit</code> tactics); unpacked 18,108 source files on <code>server</code> with SHA-256 verification."
+      "text": "Verified all 133 <code>admit</code> regex matches are structure fields/identifiers (0 <code>admit</code> tactics); unpacked 18,108 source files with SHA-256 verification."
     },
     {
       "t": "2026-12-27 13:31 UTC",
@@ -78,9 +78,9 @@
     },
     {
       "t": "2026-12-27 13:29 UTC",
-      "text": "Repository cloned (commit <span class=\"mono\">0364b3e0</span>, 256,818 Lean files) and <code>lean4lean</code> (commit <code>0048ed71</code> for v4.34.1) built on <code>server</code>."
+      "text": "Repository cloned (commit <span class=\"mono\">0364b3e0</span>, 256,818 Lean files) and <code>lean4lean</code> (commit <code>0048ed71</code> for v4.34.1) built."
     }
   ],
   "footer": "The checks are run with an AI agent on Michael Rubinstein's University of Waterloo compute allocation; every result here comes from our own runs. Source of this page: <a href=\"https://github.com/mrubinst/openai-bsd-lean-check\">github.com/mrubinst/openai-bsd-lean-check</a>.",
-  "progress_label": "Stage 1 (Compilation): 3,136 / 18,108 modules built on server"
+  "progress_label": "Stage 1 (Compilation): 3,304 / 18,108 modules built"
 }

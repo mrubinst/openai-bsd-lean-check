@@ -1,8 +1,8 @@
 updated=2026-12-27 13:56 UTC
-built=3136
+built=3304
 total=18108
-lean_procs=41
-mem_avail_gb=1226
+lean_procs=48
+mem_avail_gb=1223
 build_done=running
 replay_ok=0
 replay_bad=0
@@ -23,3 +23,6 @@ kernels_status=
 2026-12-27T13:36:41Z server build begin modules=18108 cores=300 lean=Lean (version 4.34.1 mathlib=d13f23b723
 2026-12-27T13:49:16Z server build FAILED rc=143 755s
 2026-12-27T13:50:07Z server build restart (local NVMe toolchain /tmp/mrubinst_oaibsd/elan, all 512 cores unpinned) modules=18108 lean=Lean (version 4.34.1
+2026-12-27T13:56:16Z server helper_build p3 begin targets=1808
+2026-12-27T13:56:16Z server helper_build plate begin targets=981
+2026-12-27T13:56:21Z server helper_build ad begin targets=700

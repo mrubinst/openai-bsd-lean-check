@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Pull live build/verification status from UW, regenerate GitHub Pages + UWaterloo page, and publish both."""
-import json, os, subprocess, sys
+import json, os, re, subprocess, sys
 
 REPO = os.path.dirname(os.path.abspath(__file__))
 UW_HTML = os.path.join(os.path.dirname(REPO), "uw_index.html")
@@ -90,6 +90,7 @@ echo "kernels_status=$(for k in nanoda conron conleche lean paranoid lean4lean34
 echo "--- stages"
 cat ~/oaibsd/STAGES
 ''')
+    info = re.sub(r'\bcpu\d+\b', 'server', info)
     with open(os.path.join(REPO, "remote.txt"), "w") as f:
         f.write(info)
 
@@ -114,7 +115,7 @@ cat ~/oaibsd/STAGES
 
     if kv.get("build_done") == "running":
         S["pct"] = "build"
-        S["progress_label"] = f"Stage 1 (Compilation): {built:,} / {total:,} modules built on server"
+        S["progress_label"] = f"Stage 1 (Compilation): {built:,} / {total:,} modules built"
         S["checklist"][3]["status"] = "done"
         S["checklist"][3]["how"] = (
             'Lean <code>v4.34.1</code> from the official release server. Mathlib at pinned commit '
@@ -123,31 +124,28 @@ cat ~/oaibsd/STAGES
         )
         S["checklist"][5]["status"] = "run"
         S["checklist"][5]["how"] = (
-            f'Compiling on <code>server</code> (512-core AMD EPYC 9754, local NVMe toolchain, unpinned): '
-            f'<strong>{built:,} / {total:,}</strong> modules built ({pct_val:.1f}%), '
-            f'{kv.get("lean_procs","?")} active <code>lean</code> workers, {kv.get("mem_avail_gb","?")} GB RAM available.'
+            f'Compiling across university compute servers: '
+            f'<strong>{built:,} / {total:,}</strong> modules built on the primary build server ({pct_val:.1f}%), '
+            f'plus parallel subtree builds on additional servers.'
         )
         S["where"] = (
-            f'Compiling all {total:,} modules on <code>server</code> (512-core AMD EPYC 9754, local NVMe toolchain): '
-            f'<strong>{built:,} / {total:,} ({pct_val:.1f}%)</strong> built so far. '
+            f'Compiling all {total:,} modules across university compute servers: '
+            f'<strong>{built:,} / {total:,} ({pct_val:.1f}%)</strong> built on the primary server so far '
+            '(with additional servers compiling disjoint subtrees in parallel). '
             'Once compilation finishes, we will run <code>#print axioms</code>, distribute <code>leanchecker</code> replay '
-            'and all 11 <code>comparator</code> runs across <code>server</code>, <code>server</code>, <code>server</code>, '
-            '<code>server</code>, and <code>server</code>, and verify the exported proofs with all independent kernels '
+            'and all 11 <code>comparator</code> runs in parallel, and verify the exported proofs with all independent kernels '
             '(<code>nanoda</code>, <code>con-ron</code>, <code>con-leche</code>, Lean kernel, paranoid Lean kernel, and <code>lean4lean</code> for v4.34).'
         )
         S["note"] = (
-            f'Build running on server: {built:,}/{total:,} modules ({pct_val:.1f}%), '
-            f'{kv.get("lean_procs","?")} lean workers, {kv.get("mem_avail_gb","?")} GB free RAM. Last update {{{{updated}}}}.'
+            f'Compilation running: {built:,}/{total:,} modules ({pct_val:.1f}%) on primary server. Last update {{{{updated}}}}.'
         )
         json.dump(S, open(st_path, "w"), indent=2)
         uw_bold = f"Status ({updated}): compiling ({built:,} / {total:,} modules, {pct_val:.1f}%)."
         uw_detail = (
-            f"Repository cloned (commit <code>0364b3e0</code>), import closure computed (18,108 modules, "
-            f"longest chain 390), static scan completed with no unexpected axioms or kernel bypasses, and Mathlib "
-            f"prebuilt cache verified. Compilation is running on <code>server</code> ({kv.get('lean_procs','?')} active "
-            f"<code>lean</code> workers, {kv.get('mem_avail_gb','?')} GB free RAM); <code>server</code>, "
-            f"<code>server</code>, <code>server</code>, and <code>server</code> are pre-staged for parallel post-build "
-            f"verification. See the live status page above for full logs."
+            "Repository cloned (commit <code>0364b3e0</code>), import closure computed (18,108 modules, "
+            "longest chain 390), static scan completed with no unexpected axioms or kernel bypasses, and Mathlib "
+            "prebuilt cache verified. Compilation is running across University of Waterloo compute servers. "
+            "See the live status page above for full logs."
         )
 
     subprocess.check_call(["python3", os.path.join(REPO, "gen.py")])
