@@ -1,5 +1,5 @@
 built=18108
-updated=2026-12-27 20:12 UTC
+updated=2026-12-27 20:13 UTC
 primary_built=18108
 total=18108
 build_done=0
@@ -118,3 +118,5 @@ kernels_status=nanoda:ok_1374 conron:ok_211 conleche:ok_1489 lean:FAIL_143_9009 
 2026-12-27T18:59:27Z server export kernels finished
 2026-12-27T19:08:42Z server comparator EllipticCurveRiemannHypothesis ok 11561s: Your solution is okay!
 2026-12-27T19:31:12Z server replay shard s1 done ok=5166 bad=8 12960s
+2026-12-27T20:13:19Z comparator FCStrongBSD intentionally stopped by us (176G avail, freeing 142G to protect SatoTate; archived to comparator_deferred/FCStrongBSD_run1.*; to be rerun)
+2026-12-27T20:13:21Z server comparator FCStrongBSD FAILED rc=143 15640s: 
