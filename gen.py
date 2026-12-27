@@ -34,6 +34,14 @@ if pct == 'build':
     except ValueError:
         pct = 0
 bar = (f'<div class="bar" aria-label="progress"><span style="width:{pct}%"></span></div>' if pct is not None else '')
+top_label = subst(S.get('progress_label', 'Verification progress'))
+top_bar = (
+    f'<div class="top-progress">'
+    f'<div class="top-progress-head"><span>{top_label}</span><span class="top-progress-pct">{pct}%</span></div>'
+    f'<div class="bar" aria-label="progress"><span style="width:{pct}%"></span></div>'
+    f'</div>'
+    if pct is not None else ''
+)
 stages = html.escape(kv_block := remote.split('--- stages\n', 1)[1] if '--- stages\n' in remote else '')
 
 out = f'''<!doctype html>
@@ -41,12 +49,15 @@ out = f'''<!doctype html>
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="refresh" content="60">
 <title>{html.escape(S["title"])}</title>
 <meta name="description" content="{html.escape(S["description"])}">
 <style>{css}</style>
 </head>
 <body>
 <main>
+
+{top_bar}
 
 <h1>{S["h1"]}</h1>
 <p class="sub">{subst(S["sub"])}</p>
