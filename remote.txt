@@ -9,10 +9,10 @@ replay_ok=18083
 replay_bad=17
 replay_diff=25
 replay_shards_done=1
-cmp_done=1
-cmp_done_list=MonodromyIndependence 
-cmp_ok=1
-cmp_list=MonodromyIndependence:0 
+cmp_done=2
+cmp_done_list=EllipticCurveRiemannHypothesis MonodromyIndependence 
+cmp_ok=2
+cmp_list=EllipticCurveRiemannHypothesis:0 MonodromyIndependence:0 
 cmp_running=1
 export_failed=0
 export_size=11G
@@ -116,3 +116,4 @@ kernels_status=nanoda:ok_1374 conron:ok_211 conleche:ok_1489 lean:FAIL_143_9009 
 2026-12-27T18:38:59Z server kernel lean FAILED rc=143 9009s: Command terminated by signal 15
 2026-12-27T18:59:27Z server kernel paranoid FAILED rc=143 10237s: Command terminated by signal 15
 2026-12-27T18:59:27Z server export kernels finished
+2026-12-27T19:08:42Z server comparator EllipticCurveRiemannHypothesis ok 11561s: Your solution is okay!
