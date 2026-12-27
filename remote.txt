@@ -1,13 +1,13 @@
 built=18108
-updated=2026-12-27 15:52 UTC
+updated=2026-12-27 15:53 UTC
 primary_built=0
 total=18108
 build_done=0
 private_check=0
 axioms_done=0
-replay_ok=26
+replay_ok=65
 replay_bad=0
-replay_diff=18082
+replay_diff=18043
 replay_shards_done=0
 cmp_done=0
 cmp_ok=0
@@ -82,3 +82,5 @@ kernels_status=lean4lean34:running
 2026-12-27T15:51:44Z server kernel lean4lean34 begin (lean4lean --fresh OAI.NumberTheory.BSD.AllBSD387Check)
 2026-12-27T15:52:22Z server comparator StrongBSD begin (lake env comparator ComparatorChallenges/StrongBSD.json; sandbox: landrun)
 2026-12-27T15:52:41Z server comparator FCStrongBSD begin (lake env comparator ComparatorChallenges/FCStrongBSD.json; sandbox: landrun)
+2026-12-27T15:53:19Z server comparator KatoMainConjecture begin (lake env comparator ComparatorChallenges/KatoMainConjecture.json; sandbox: landrun)
+2026-12-27T15:53:48Z server comparator SatoTate begin (lake env comparator ComparatorChallenges/SatoTate.json; sandbox: landrun)

@@ -8,9 +8,9 @@
     "wait",
     "Verifying (post-build)"
   ],
-  "where": "Compilation complete (18,108 modules, 0 errors). Running post-build verification in parallel: axioms=0, <code>leanchecker</code> replay 26/18,108 (0 failed), Comparator 0/11 passed, kernels 0/6 passed.",
-  "pct": 55.0,
-  "note": "Post-build verification running: replay 26/18,108, Comparator 0/11, kernels 0/6. Last update {{updated}}.",
+  "where": "Compilation complete (18,108 modules, 0 errors). Running post-build verification in parallel: axioms=0, <code>leanchecker</code> replay 65/18,108 (0 failed), Comparator 0/11 passed, kernels 0/6 passed.",
+  "pct": 55.1,
+  "note": "Post-build verification running: replay 65/18,108, Comparator 0/11, kernels 0/6. Last update {{updated}}.",
   "checklist": [
     {
       "status": "done",
@@ -50,7 +50,7 @@
     {
       "status": "run",
       "what": "Kernel replay of every module (<code>leanchecker</code>)",
-      "how": "Replaying all 18,108 modules across 5 servers: <strong>26 / 18,108</strong> accepted (0.1%), 0 rejected."
+      "how": "Replaying all 18,108 modules across 5 servers: <strong>65 / 18,108</strong> accepted (0.4%), 0 rejected."
     },
     {
       "status": "run",
@@ -82,5 +82,5 @@
     }
   ],
   "footer": "The checks are run with an AI agent on Michael Rubinstein's University of Waterloo compute allocation; every result here comes from our own runs. Source of this page: <a href=\"https://github.com/mrubinst/openai-bsd-lean-check\">github.com/mrubinst/openai-bsd-lean-check</a>.",
-  "progress_label": "Stage 2 (Post-build checks): replay 26/18,108, Comparator 0/11, kernels 0/6"
+  "progress_label": "Stage 2 (Post-build checks): replay 65/18,108, Comparator 0/11, kernels 0/6"
 }
