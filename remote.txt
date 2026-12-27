@@ -1,17 +1,17 @@
 built=18108
-updated=2026-12-27 16:41 UTC
+updated=2026-12-27 16:42 UTC
 primary_built=18108
 total=18108
 build_done=0
 private_check=0
 axioms_done=0
-replay_ok=12014
+replay_ok=12296
 replay_bad=1
-replay_diff=6094
+replay_diff=5810
 replay_shards_done=0
-cmp_done=0
-cmp_ok=0
-cmp_list=
+cmp_done=1
+cmp_ok=1
+cmp_list=MonodromyIndependence:0 
 cmp_running=1
 export_failed=0
 export_size=11G
@@ -108,3 +108,4 @@ kernels_status=nanoda:ok_1374 conron:ok_211 conleche:ok_1489 lean:running parano
 2026-12-27T16:26:34Z server kernel conron (v4.37.0-rc2) ok 211s
 2026-12-27T16:31:44Z server kernel nanoda ok 1374s
 2026-12-27T16:33:39Z server kernel conleche ok 1489s
+2026-12-27T16:42:12Z server comparator MonodromyIndependence ok 3287s: Build completed successfully (11656 jobs).

@@ -8,9 +8,9 @@
     "wait",
     "Verifying (post-build)"
   ],
-  "where": "Compilation complete (18,108 modules, 0 errors). Running post-build verification in parallel: axioms=0, <code>leanchecker</code> replay 12,014/18,108 (1 queued for solo retest), Comparator 0/11 passed, kernels 3/6 passed.",
-  "pct": 72.5,
-  "note": "Post-build verification running: replay 12,014/18,108, Comparator 0/11, kernels 3/6. Last update {{updated}}.",
+  "where": "Compilation complete (18,108 modules, 0 errors). Running post-build verification in parallel: axioms=0, <code>leanchecker</code> replay 12,296/18,108 (1 queued for solo retest), Comparator 1/11 passed, kernels 3/6 passed.",
+  "pct": 74.0,
+  "note": "Post-build verification running: replay 12,296/18,108, Comparator 1/11, kernels 3/6. Last update {{updated}}.",
   "checklist": [
     {
       "status": "done",
@@ -50,12 +50,12 @@
     {
       "status": "run",
       "what": "Kernel replay of every module (<code>leanchecker</code>)",
-      "how": "Replaying all 18,108 modules across 5 servers: <strong>12,014 / 18,108</strong> accepted (66.3%) (1 queued for solo retest)."
+      "how": "Replaying all 18,108 modules across 5 servers: <strong>12,296 / 18,108</strong> accepted (67.9%) (1 queued for solo retest)."
     },
     {
       "status": "run",
       "what": "Comparator on all 11 challenge configs",
-      "how": "Running all 11 challenge configs in parallel: <strong>0 / 11 passed</strong> so far."
+      "how": "Running all 11 challenge configs in parallel: <strong>1 / 11 passed</strong> so far."
     },
     {
       "status": "run",
@@ -82,5 +82,5 @@
     }
   ],
   "footer": "The checks are run with an AI agent on Michael Rubinstein's University of Waterloo compute allocation; every result here comes from our own runs. Source of this page: <a href=\"https://github.com/mrubinst/openai-bsd-lean-check\">github.com/mrubinst/openai-bsd-lean-check</a>.",
-  "progress_label": "Stage 2 (Post-build checks): replay 12,014/18,108, Comparator 0/11, kernels 3/6"
+  "progress_label": "Stage 2 (Post-build checks): replay 12,296/18,108, Comparator 1/11, kernels 3/6"
 }
