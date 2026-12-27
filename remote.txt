@@ -1,13 +1,13 @@
 built=18108
-updated=2026-12-27 15:58 UTC
+updated=2026-12-27 15:59 UTC
 primary_built=18108
 total=18108
 build_done=0
 private_check=0
 axioms_done=0
-replay_ok=793
+replay_ok=1047
 replay_bad=0
-replay_diff=17315
+replay_diff=17061
 replay_shards_done=0
 cmp_done=0
 cmp_ok=0
@@ -93,3 +93,5 @@ kernels_status=lean4lean34:running
 2026-12-27T15:57:16Z server comparator EquivariantBSDRank begin (lake env comparator ComparatorChallenges/EquivariantBSDRank.json; sandbox: landrun)
 2026-12-27T15:58:13Z server replay shard s4 begin modules=2586 jobs=40
 2026-12-27T15:58:43Z server comparator MonodromyIndependence begin (lake env comparator ComparatorChallenges/MonodromyIndependence.json; sandbox: landrun)
+2026-12-27T15:59:12Z server clean-tree challenge build begin (Mathlib only, 0 OAI files)
+2026-12-27T15:59:46Z server comparator PrescribedSha begin (lake env comparator ComparatorChallenges/PrescribedSha.json; sandbox: landrun)
