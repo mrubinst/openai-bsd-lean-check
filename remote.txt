@@ -1,8 +1,8 @@
-updated=2026-12-27 13:37 UTC
-built=10
+updated=2026-12-27 13:40 UTC
+built=258
 total=18108
-lean_procs=45
-mem_avail_gb=1236
+lean_procs=511
+mem_avail_gb=1214
 build_done=running
 --- stages
 2026-12-27T13:27:37Z server lean4lean 0048ed71 (targets Lean v4.34.0) clone+build begin with v4.34.1
