@@ -1,6 +1,6 @@
-built=14855
-updated=2026-12-27 14:58 UTC
-primary_built=11174
+built=14932
+updated=2026-12-27 14:59 UTC
+primary_built=11301
 total=18108
 build_done=running
 axioms_done=pending
@@ -53,3 +53,4 @@ kernels_status=
 2026-12-27T14:34:04Z server comparator EllipticCurveRiemannHypothesis begin (lake env comparator ComparatorChallenges/EllipticCurveRiemannHypothesis.json; sandbox: landrun)
 2026-12-27T14:35:02Z server helper_build p4 begin targets=3889
 2026-12-27T14:56:24Z server helper_build p3 ok 3248s tar=15G
+2026-12-27T14:58:57Z server helper_build all22 begin (seeded=11254 oleans)
