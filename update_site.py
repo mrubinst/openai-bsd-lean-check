@@ -255,6 +255,11 @@ cat ~/oaibsd/STAGES
         k_declined = sum(1 for k in k_names if ks.get(k, "").startswith("FAIL_2_"))
         k_fail = sum(1 for k in k_names if ks.get(k, "").startswith("FAIL") and not ks.get(k, "").startswith("FAIL_2_"))
         def fmt_k(v):
+            if v.startswith("ok_"):
+                sec = int(v.split("_")[1])
+                m, s = divmod(sec, 60)
+                tstr = f"{m}m {s}s ({sec}s)" if m else f"{sec}s"
+                return f"accepts ({tstr})"
             if v.startswith("FAIL_2_"):
                 sec = v.split("_")[2] if len(v.split("_")) > 2 else ""
                 return f"declined (exit 2, {sec}s — arena capacity limit; not a rejection)"
