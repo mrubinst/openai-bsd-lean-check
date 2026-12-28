@@ -1,5 +1,5 @@
 built=18109
-updated=2026-12-28 17:38 UTC
+updated=2026-12-28 17:39 UTC
 primary_built=18108
 total=18108
 build_done=0
@@ -173,3 +173,4 @@ kernels_status=nanoda:ok_1374 conron:ok_211 conleche:ok_1489 lean4lean34:running
 2026-12-28 17:32:49 UTC START solo replay OAI.NumberTheory.BirchSwinnertonDyer.BSD.BetaPage
 2026-12-28 17:32:49 UTC START solo replay OAI.NumberTheory.BirchSwinnertonDyer.BSD.P4.Context
 2026-12-28T17:33:09Z server compare_v4371 MonodromyIndependence con-leche rc=0 25s
+2026-12-28T17:39:40Z server compare_v4371 EllipticCurveRiemannHypothesis con-ron rc=0 68s
