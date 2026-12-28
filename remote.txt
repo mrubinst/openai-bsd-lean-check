@@ -1,5 +1,5 @@
 built=18109
-updated=2026-12-28 17:30 UTC
+updated=2026-12-28 17:31 UTC
 primary_built=18108
 total=18108
 build_done=0
@@ -167,3 +167,5 @@ kernels_status=nanoda:ok_1374 conron:ok_211 conleche:ok_1489 lean4lean34:running
 2026-12-28 17:26:40 UTC START solo replay OAI.NumberTheory.BirchSwinnertonDyer.BSD.P5.Windfall.Outing
 2026-12-28 17:26:40 UTC START solo replay OAI.NumberTheory.BirchSwinnertonDyer.BSD.P6.Epoch.Inflate
 2026-12-28T17:27:06Z server compare_v4371 begin (con-ron --jobs=16 and con-leche --jobs=32 on all 11 challenges)
+2026-12-28 17:31:36 UTC START solo replay OAI.NumberTheory.BirchSwinnertonDyer.BSD.P4.GermBridge
+2026-12-28 17:31:36 UTC START solo replay OAI.NumberTheory.BirchSwinnertonDyer.BSD.P6.Exterior.Splice.Drop
