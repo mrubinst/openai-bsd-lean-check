@@ -1,5 +1,5 @@
 built=18108
-updated=2026-12-28 07:06 UTC
+updated=2026-12-28 07:11 UTC
 primary_built=18108
 total=18108
 build_done=0
@@ -19,7 +19,7 @@ export_size=11G
 export_bytes=11777100776
 export_lines=208711648
 export_sha=fe549afc364219c5
-kernels_status=nanoda:ok_1374 conron:ok_211 conleche:ok_1489 lean:FAIL_143_9009 paranoid:FAIL_143_10237 
+kernels_status=nanoda:ok_1374 conron:ok_211 conleche:ok_1489 lean:running 
 --- stages
 2026-12-27T13:27:37Z server lean4lean 0048ed71 (targets Lean v4.34.0) clone+build begin with v4.34.1
 2026-12-27T13:27:37Z server fetch begin (git clone --depth 1 https://github.com/openai/math, main)
@@ -151,3 +151,5 @@ kernels_status=nanoda:ok_1374 conron:ok_211 conleche:ok_1489 lean:FAIL_143_9009 
 2026-12-28 03:44:43 UTC START solo replay OAI.NumberTheory.BirchSwinnertonDyer.BSD.Lamp
 2026-12-28 04:15:53 UTC PASS solo replay OAI.NumberTheory.BirchSwinnertonDyer.BSDSpec.Conductor.Power (time=2636.17s rss=45175624KB )
 2026-12-28 04:15:53 UTC START solo replay OAI.NumberTheory.BirchSwinnertonDyer.BSD.P4.WX.InterpProof
+2026-12-28T07:06:45Z server comparator SatoTate FAILED rc=143 54777s: Command exited with non-zero status 143
+2026-12-28T07:07:49Z server kernel lean rerun begin (solo)
