@@ -1,5 +1,5 @@
-built=18108
-updated=2026-12-28 17:09 UTC
+built=18109
+updated=2026-12-28 17:10 UTC
 primary_built=18108
 total=18108
 build_done=0
@@ -19,7 +19,7 @@ export_size=11G
 export_bytes=11777100776
 export_lines=208711648
 export_sha=fe549afc364219c5
-kernels_status=nanoda:ok_1374 conron:ok_211 conleche:ok_1489 
+kernels_status=nanoda:ok_1374 conron:ok_211 conleche:ok_1489 lean4lean34:running 
 --- stages
 2026-12-27T13:27:37Z server lean4lean 0048ed71 (targets Lean v4.34.0) clone+build begin with v4.34.1
 2026-12-27T13:27:37Z server fetch begin (git clone --depth 1 https://github.com/openai/math, main)
@@ -163,3 +163,4 @@ kernels_status=nanoda:ok_1374 conron:ok_211 conleche:ok_1489
 2026-12-28 15:29:44 UTC START solo replay OAI.NumberTheory.BirchSwinnertonDyer.BSD.P4.Trace
 2026-12-28T17:04:28Z server kernel lean FAILED rc=143 35799s
 2026-12-28T17:04:28Z server kernel paranoid rerun begin (solo)
+2026-12-28T17:10:08Z server kernel lean4lean34 begin (lean4lean --fresh OAI.NumberTheory.BSD.AllBSD387Check)
