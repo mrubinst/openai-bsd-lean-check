@@ -1,5 +1,5 @@
 built=18108
-updated=2026-12-28 02:45 UTC
+updated=2026-12-28 02:46 UTC
 primary_built=18108
 total=18108
 build_done=0
@@ -140,3 +140,5 @@ kernels_status=nanoda:ok_1374 conron:ok_211 conleche:ok_1489 lean:FAIL_143_9009 
 2026-12-28 01:46:38 UTC EXITED replay BSD.P5.Windfall.Square (PID 2132788, ~575 GiB RSS, 9h11m, 0-byte log, avail was 78 GiB) probable earlyoom kill; recorded in bad.s4; queued for 1.5 TiB host rerun
 2026-12-28 01:46:58 UTC START solo replay OAI.NumberTheory.ShaFiniteness.Adelic.CRT
 2026-12-28T02:44:56Z server replay shard s3 done ok=2582 bad=4 38963s
+2026-12-28 02:45:41 UTC EXITED parallel replay OAI.NumberTheory.BirchSwinnertonDyer.BSD.Shadow (0-byte log, ~634 GiB RSS after 10h01m, probable earlyoom; queued for 1.5 TiB host)
+2026-12-28 02:45:41 UTC START solo replay OAI.NumberTheory.BirchSwinnertonDyer.BSD.TollShrink
