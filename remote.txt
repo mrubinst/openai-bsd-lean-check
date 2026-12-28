@@ -1,5 +1,5 @@
 built=18109
-updated=2026-12-28 23:27 UTC
+updated=2026-12-28 23:28 UTC
 primary_built=18108
 total=18108
 build_done=0
@@ -19,7 +19,7 @@ export_size=11G
 export_bytes=11777100776
 export_lines=208711648
 export_sha=fe549afc364219c5
-kernels_status=nanoda:ok_1374 conron:ok_211 conleche:ok_1489 lean:running paranoid:queued_(runs_after_leanchecker) lean4lean34:running 
+kernels_status=nanoda:ok_1374 conron:ok_211 conleche:ok_1489 lean:queued_(runs_after_lean4lean) paranoid:queued_(runs_after_leanchecker) lean4lean34:running 
 --- stages
 2026-12-27T13:27:37Z server lean4lean 0048ed71 (targets Lean v4.34.0) clone+build begin with v4.34.1
 2026-12-27T13:27:37Z server fetch begin (git clone --depth 1 https://github.com/openai/math, main)
@@ -208,3 +208,4 @@ kernels_status=nanoda:ok_1374 conron:ok_211 conleche:ok_1489 lean:running parano
 2026-12-28 21:15:58 UTC START solo replay OAI.NumberTheory.BirchSwinnertonDyer.BSD.Shadow
 2026-12-28 21:48:34 UTC DEFER solo replay OAI.NumberTheory.BirchSwinnertonDyer.BSD.P6.Exterior.Splice.Drop (and queued Remiges.Remiges) at 04:16 / 245.6 GiB RSS when avail=152G to protect BSD.P4.GermBridge (319.3 GiB)
 2026-12-28 21:51:40 UTC DEFER solo replay OAI.NumberTheory.BirchSwinnertonDyer.BSD.P4.Fax.Draw (MIMALLOC_GENERIC_COLLECT=1000000) at 02:52 / 197.5 GiB RSS when avail=153G to protect BSD.P6.Exterior.Splice (131.5 GiB)
+2026-12-28T23:27:49Z DEFER kernel lean v4.37.1 parallel at 04:32 / 651 GiB RSS (no plateau) when avail=286G to give lean4lean34 solo headroom
