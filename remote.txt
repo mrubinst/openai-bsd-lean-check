@@ -1,5 +1,5 @@
 built=18108
-updated=2026-12-28 03:00 UTC
+updated=2026-12-28 03:01 UTC
 primary_built=18108
 total=18108
 build_done=0
@@ -19,7 +19,7 @@ export_size=11G
 export_bytes=11777100776
 export_lines=208711648
 export_sha=fe549afc364219c5
-kernels_status=nanoda:ok_1374 conron:ok_211 conleche:ok_1489 lean:FAIL_143_9009 paranoid:FAIL_143_10237 lean4lean34:running 
+kernels_status=nanoda:ok_1374 conron:ok_211 conleche:ok_1489 lean:FAIL_143_9009 paranoid:FAIL_143_10237 
 --- stages
 2026-12-27T13:27:37Z server lean4lean 0048ed71 (targets Lean v4.34.0) clone+build begin with v4.34.1
 2026-12-27T13:27:37Z server fetch begin (git clone --depth 1 https://github.com/openai/math, main)
@@ -142,3 +142,5 @@ kernels_status=nanoda:ok_1374 conron:ok_211 conleche:ok_1489 lean:FAIL_143_9009 
 2026-12-28T02:44:56Z server replay shard s3 done ok=2582 bad=4 38963s
 2026-12-28 02:45:41 UTC EXITED parallel replay OAI.NumberTheory.BirchSwinnertonDyer.BSD.Shadow (0-byte log, ~634 GiB RSS after 10h01m, probable earlyoom; queued for 1.5 TiB host)
 2026-12-28 02:45:41 UTC START solo replay OAI.NumberTheory.BirchSwinnertonDyer.BSD.TollShrink
+2026-12-28T03:00:41Z server kernel lean4lean34 FAILED rc=143 40137s: Command exited with non-zero status 143
+2026-12-28 03:01:03 UTC DEFERRED paused lean4lean34 on server at 250G floor (freed ~205 GiB; archived to kernels_deferred/lean4lean34_run1.*); SatoTate now solo at 455G avail
