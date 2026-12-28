@@ -1,5 +1,5 @@
 built=18109
-updated=2026-12-28 21:48 UTC
+updated=2026-12-28 21:49 UTC
 primary_built=18108
 total=18108
 build_done=0
@@ -206,3 +206,4 @@ kernels_status=nanoda:ok_1374 conron:ok_211 conleche:ok_1489 lean:running parano
 2026-12-28 21:14:47 UTC DEFERRED solo replay BSD.P6.Epoch.Inflate (and queued LoadProof) at 143G avail so BSD.P2.Realization.Stamp (353G, 5h46m) can finish solo
 2026-12-28 21:15:58 UTC EXITED solo replay OAI.NumberTheory.BirchSwinnertonDyer.BSD.P5.Windfall.Square rc=143 (Command exited with non-zero status 143 time=45912.15s rss=1101146688KB )
 2026-12-28 21:15:58 UTC START solo replay OAI.NumberTheory.BirchSwinnertonDyer.BSD.Shadow
+2026-12-28 21:48:34 UTC DEFER solo replay OAI.NumberTheory.BirchSwinnertonDyer.BSD.P6.Exterior.Splice.Drop (and queued Remiges.Remiges) at 04:16 / 245.6 GiB RSS when avail=152G to protect BSD.P4.GermBridge (319.3 GiB)
