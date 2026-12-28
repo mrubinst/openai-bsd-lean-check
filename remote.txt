@@ -1,5 +1,5 @@
 built=18109
-updated=2026-12-28 18:05 UTC
+updated=2026-12-28 18:06 UTC
 primary_built=18108
 total=18108
 build_done=0
@@ -183,3 +183,4 @@ kernels_status=nanoda:ok_1374 conron:ok_211 conleche:ok_1489 lean4lean34:running
 2026-12-28T18:00:08Z server compare_v4371 AbelianVarietyLFunctionNonvanishing con-leche rc=0 89s
 2026-12-28T18:02:51Z server compare_v4371 NumberFieldBSD con-ron rc=0 156s
 2026-12-28T18:04:05Z server compare_v4371 NumberFieldBSD con-leche rc=0 74s
+2026-12-28T18:06:48Z server compare_v4371 ConjugateEigenformRanks con-ron rc=0 156s
