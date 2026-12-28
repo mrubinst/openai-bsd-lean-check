@@ -1,5 +1,5 @@
 built=18109
-updated=2026-12-28 18:12 UTC
+updated=2026-12-28 18:13 UTC
 primary_built=18108
 total=18108
 build_done=0
@@ -186,3 +186,4 @@ kernels_status=nanoda:ok_1374 conron:ok_211 conleche:ok_1489 lean4lean34:running
 2026-12-28T18:06:48Z server compare_v4371 ConjugateEigenformRanks con-ron rc=0 156s
 2026-12-28T18:08:17Z server compare_v4371 ConjugateEigenformRanks con-leche rc=0 89s
 2026-12-28T18:11:29Z server compare_v4371 StrongBSD con-ron rc=0 184s
+2026-12-28T18:13:00Z server compare_v4371 StrongBSD con-leche rc=0 91s
