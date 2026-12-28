@@ -190,3 +190,4 @@ kernels_status=nanoda:ok_1374 conron:ok_211 conleche:ok_1489 lean4lean34:running
 2026-12-28T18:16:20Z server compare_v4371 FCStrongBSD con-ron rc=0 191s
 2026-12-28T18:18:12Z server compare_v4371 FCStrongBSD con-leche rc=0 112s
 2026-12-28T18:21:31Z server compare_v4371 KatoMainConjecture con-ron rc=0 190s
+2026-12-28T18:23:06Z server compare_v4371 KatoMainConjecture con-leche rc=0 95s
