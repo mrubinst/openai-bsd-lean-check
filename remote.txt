@@ -1,14 +1,14 @@
 built=18108
-updated=2026-12-28 01:46 UTC
+updated=2026-12-28 01:47 UTC
 primary_built=18108
 total=18108
 build_done=0
 private_check=0
 axioms_done=0
 replay_ok=18083
-replay_bad=22
+replay_bad=23
 replay_diff=25
-replay_shards_done=2
+replay_shards_done=3
 cmp_done=2
 cmp_done_list=EllipticCurveRiemannHypothesis MonodromyIndependence 
 cmp_ok=2
@@ -136,3 +136,6 @@ kernels_status=nanoda:ok_1374 conron:ok_211 conleche:ok_1489 lean:FAIL_143_9009 
 2026-12-27T23:49:58Z server comparator NumberFieldBSD FAILED rc=143 28718s: 
 2026-12-28T00:04:05Z server comparator ConjugateEigenformRanks FAILED rc=143 29253s: Command exited with non-zero status 143
 2026-12-28 00:04:07 UTC DEFERRED comparator ConjugateEigenformRanks (PID 3655680, ~464 GiB RSS, paused) via SIGTERM at 252 GiB avail to preserve 250 GiB safety margin above earlyoom for AbelianVarietyLFunctionNonvanishing; archived to comparator_deferred/ConjugateEigenformRanks_run1.*; queued for clean rerun
+2026-12-28T01:46:11Z server replay shard s4 done ok=2585 bad=1 35278s
+2026-12-28 01:46:38 UTC EXITED replay BSD.P5.Windfall.Square (PID 2132788, ~575 GiB RSS, 9h11m, 0-byte log, avail was 78 GiB) probable earlyoom kill; recorded in bad.s4; queued for 1.5 TiB host rerun
+2026-12-28 01:46:58 UTC START solo replay OAI.NumberTheory.ShaFiniteness.Adelic.CRT
