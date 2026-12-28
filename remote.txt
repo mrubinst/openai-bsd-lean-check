@@ -1,13 +1,13 @@
 built=18108
-updated=2026-12-28 04:15 UTC
+updated=2026-12-28 04:16 UTC
 primary_built=18108
 total=18108
 build_done=0
 private_check=0
 axioms_done=0
-replay_ok=18084
-replay_bad=24
-replay_diff=24
+replay_ok=18085
+replay_bad=23
+replay_diff=23
 replay_shards_done=5
 cmp_done=2
 cmp_done_list=EllipticCurveRiemannHypothesis MonodromyIndependence 
@@ -149,3 +149,5 @@ kernels_status=nanoda:ok_1374 conron:ok_211 conleche:ok_1489 lean:FAIL_143_9009 
 2026-12-28T03:43:59Z server replay shard s2 done ok=2581 bad=6 42543s
 2026-12-28 03:44:43 UTC EXITED parallel replay OAI.NumberTheory.BirchSwinnertonDyer.BSD.P6.Safety (0-byte log, ~478 GiB RSS after 11h04m while another user used ~200 GiB, probable earlyoom; queued for 1.5 TiB host)
 2026-12-28 03:44:43 UTC START solo replay OAI.NumberTheory.BirchSwinnertonDyer.BSD.Lamp
+2026-12-28 04:15:53 UTC PASS solo replay OAI.NumberTheory.BirchSwinnertonDyer.BSDSpec.Conductor.Power (time=2636.17s rss=45175624KB )
+2026-12-28 04:15:53 UTC START solo replay OAI.NumberTheory.BirchSwinnertonDyer.BSD.P4.WX.InterpProof
