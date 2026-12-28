@@ -1,14 +1,14 @@
 built=18108
-updated=2026-12-28 02:44 UTC
+updated=2026-12-28 02:45 UTC
 primary_built=18108
 total=18108
 build_done=0
 private_check=0
 axioms_done=0
 replay_ok=18083
-replay_bad=23
+replay_bad=24
 replay_diff=25
-replay_shards_done=3
+replay_shards_done=4
 cmp_done=2
 cmp_done_list=EllipticCurveRiemannHypothesis MonodromyIndependence 
 cmp_ok=2
@@ -139,3 +139,4 @@ kernels_status=nanoda:ok_1374 conron:ok_211 conleche:ok_1489 lean:FAIL_143_9009 
 2026-12-28T01:46:11Z server replay shard s4 done ok=2585 bad=1 35278s
 2026-12-28 01:46:38 UTC EXITED replay BSD.P5.Windfall.Square (PID 2132788, ~575 GiB RSS, 9h11m, 0-byte log, avail was 78 GiB) probable earlyoom kill; recorded in bad.s4; queued for 1.5 TiB host rerun
 2026-12-28 01:46:58 UTC START solo replay OAI.NumberTheory.ShaFiniteness.Adelic.CRT
+2026-12-28T02:44:56Z server replay shard s3 done ok=2582 bad=4 38963s
