@@ -1,5 +1,5 @@
 built=18108
-updated=2026-12-28 09:56 UTC
+updated=2026-12-28 09:57 UTC
 primary_built=18108
 total=18108
 build_done=0
@@ -155,3 +155,5 @@ kernels_status=nanoda:ok_1374 conron:ok_211 conleche:ok_1489 lean:running
 2026-12-28T07:07:49Z server kernel lean rerun begin (solo)
 2026-12-28T08:29:48Z server comparator AbelianVarietyLFunctionNonvanishing FAILED rc=143 59660s: Command exited with non-zero status 143
 2026-12-28 08:30:45 UTC START solo replay OAI.NumberTheory.BirchSwinnertonDyer.BSD.P5.Windfall.Square
+2026-12-28 09:57:00 UTC EXITED solo replay OAI.NumberTheory.BirchSwinnertonDyer.BSD.Lamp rc=143 (Command exited with non-zero status 143 time=22336.74s rss=382035644KB )
+2026-12-28 09:57:00 UTC START solo replay OAI.NumberTheory.BirchSwinnertonDyer.BSD.P4.Fax.Draw
