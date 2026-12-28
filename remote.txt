@@ -19,7 +19,7 @@ export_size=11G
 export_bytes=11777100776
 export_lines=208711648
 export_sha=fe549afc364219c5
-kernels_status=nanoda:ok_1374 conron:ok_211 conleche:ok_1489 lean:running paranoid:running lean4lean34:running 
+kernels_status=nanoda:ok_1374 conron:ok_211 conleche:ok_1489 lean:running paranoid:queued_(runs_after_leanchecker) lean4lean34:running 
 --- stages
 2026-12-27T13:27:37Z server lean4lean 0048ed71 (targets Lean v4.34.0) clone+build begin with v4.34.1
 2026-12-27T13:27:37Z server fetch begin (git clone --depth 1 https://github.com/openai/math, main)
@@ -200,3 +200,4 @@ kernels_status=nanoda:ok_1374 conron:ok_211 conleche:ok_1489 lean:running parano
 2026-12-28 18:58:25 UTC START solo replay OAI.NumberTheory.BirchSwinnertonDyer.BSD.P6.Exterior.Splice
 2026-12-28 18:59:27 UTC START solo replay OAI.NumberTheory.BirchSwinnertonDyer.BSD.P4.Fax.Draw (MIMALLOC_GENERIC_COLLECT=1000000)
 2026-12-28T19:20:21Z server comparator_v4371 EllipticCurveRiemannHypothesis rc=0 1510s
+2026-12-28 19:30:41 UTC DEFERRED leanchecker-paranoid (v4.37.1) on bsd.ndjson to run sequentially after default leanchecker
