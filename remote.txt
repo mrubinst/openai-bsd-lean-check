@@ -1,5 +1,5 @@
 built=18109
-updated=2026-12-28 19:19 UTC
+updated=2026-12-28 19:20 UTC
 primary_built=18108
 total=18108
 build_done=0
@@ -199,3 +199,4 @@ kernels_status=nanoda:ok_1374 conron:ok_211 conleche:ok_1489 lean:running parano
 2026-12-28 18:58:25 UTC EXITED solo replay OAI.NumberTheory.BirchSwinnertonDyer.BSD.P4.Fax.Draw rc=143 (Command exited with non-zero status 143 time=32484.59s rss=556357796KB )
 2026-12-28 18:58:25 UTC START solo replay OAI.NumberTheory.BirchSwinnertonDyer.BSD.P6.Exterior.Splice
 2026-12-28 18:59:27 UTC START solo replay OAI.NumberTheory.BirchSwinnertonDyer.BSD.P4.Fax.Draw (MIMALLOC_GENERIC_COLLECT=1000000)
+2026-12-28T19:20:21Z server comparator_v4371 EllipticCurveRiemannHypothesis rc=0 1510s
