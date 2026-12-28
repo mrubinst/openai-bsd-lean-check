@@ -1,5 +1,5 @@
 built=18109
-updated=2026-12-28 19:59 UTC
+updated=2026-12-28 20:00 UTC
 primary_built=18108
 total=18108
 build_done=0
@@ -201,3 +201,4 @@ kernels_status=nanoda:ok_1374 conron:ok_211 conleche:ok_1489 lean:running parano
 2026-12-28 18:59:27 UTC START solo replay OAI.NumberTheory.BirchSwinnertonDyer.BSD.P4.Fax.Draw (MIMALLOC_GENERIC_COLLECT=1000000)
 2026-12-28T19:20:21Z server comparator_v4371 EllipticCurveRiemannHypothesis rc=0 1510s
 2026-12-28 19:30:41 UTC DEFERRED leanchecker-paranoid (v4.37.1) on bsd.ndjson to run sequentially after default leanchecker
+2026-12-28 20:00:03 UTC DEFERRED solo replay BSD.BetaPage (and queued Realization.Null) at 151G avail so BSD.P4.Context (356G) can finish solo
