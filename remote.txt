@@ -1,5 +1,5 @@
 built=18109
-updated=2026-12-29 05:37 UTC
+updated=2026-12-29 05:38 UTC
 primary_built=18108
 total=18108
 build_done=0
@@ -220,3 +220,4 @@ kernels_status=nanoda:ok_1374 conron:ok_211 conleche:ok_1489 lean:queued_(runs_a
 2026-12-29 02:25:52 UTC START solo replay OAI.NumberTheory.BirchSwinnertonDyer.BSD.BetaPage
 2026-12-29 05:28:16 UTC EXITED solo replay OAI.NumberTheory.BirchSwinnertonDyer.BSD.P6.Exterior.Splice rc=143 (Command exited with non-zero status 143 time=37791.68s rss=436543620KB )
 2026-12-29 05:28:16 UTC START solo replay OAI.NumberTheory.BirchSwinnertonDyer.BSD.P4.GermBridge
+2026-12-29 05:37:55 UTC START solo replay OAI.NumberTheory.BirchSwinnertonDyer.BSD.P6.Exterior.Splice.Drop
