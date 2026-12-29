@@ -1,5 +1,5 @@
 built=18109
-updated=2026-12-29 13:38 UTC
+updated=2026-12-29 13:39 UTC
 primary_built=18108
 total=18108
 build_done=0
@@ -20,6 +20,15 @@ export_bytes=11777100776
 export_lines=208711648
 export_sha=fe549afc364219c5
 kernels_status=nanoda:ok_1374 conron:ok_211 conleche:ok_1489 lean:queued_(benchmark,_published_commit) paranoid:queued_(runs_after_leanchecker) lean4lean34:FAIL_143_59915 
+p_conron=10
+p_conleche=10
+p_nanoda=10
+p_cmp34=1
+p_paranoid=1
+p_comb6=3
+p_comb_list=conleche:0 conron:0 nanoda:0 
+p_down_ok=3927
+p_down_bad=0
 --- stages
 2026-12-27T13:27:37Z server lean4lean 0048ed71 (targets Lean v4.34.0) clone+build begin with v4.34.1
 2026-12-27T13:27:37Z server fetch begin (git clone --depth 1 https://github.com/openai/math, main)
