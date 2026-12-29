@@ -1,5 +1,5 @@
 built=18109
-updated=2026-12-29 00:57 UTC
+updated=2026-12-29 02:08 UTC
 primary_built=18108
 total=18108
 build_done=0
@@ -209,3 +209,9 @@ kernels_status=nanoda:ok_1374 conron:ok_211 conleche:ok_1489 lean:queued_(runs_a
 2026-12-28 21:48:34 UTC DEFER solo replay OAI.NumberTheory.BirchSwinnertonDyer.BSD.P6.Exterior.Splice.Drop (and queued Remiges.Remiges) at 04:16 / 245.6 GiB RSS when avail=152G to protect BSD.P4.GermBridge (319.3 GiB)
 2026-12-28 21:51:40 UTC DEFER solo replay OAI.NumberTheory.BirchSwinnertonDyer.BSD.P4.Fax.Draw (MIMALLOC_GENERIC_COLLECT=1000000) at 02:52 / 197.5 GiB RSS when avail=153G to protect BSD.P6.Exterior.Splice (131.5 GiB)
 2026-12-28T23:27:49Z DEFER kernel lean v4.37.1 parallel at 04:32 / 651 GiB RSS (no plateau) when avail=286G to give lean4lean34 solo headroom
+2026-12-29 01:01:59 UTC EXITED solo replay OAI.NumberTheory.BirchSwinnertonDyer.BSD.P4.Context rc=143 (Command exited with non-zero status 143 time=26949.78s rss=556922052KB )
+2026-12-29 01:01:59 UTC START solo replay OAI.NumberTheory.BirchSwinnertonDyer.BSD.P6.Translate.Scenario
+2026-12-29 01:32:28 UTC EXITED solo replay OAI.NumberTheory.BirchSwinnertonDyer.BSD.P2.Realization.Stamp rc=143 (Command exited with non-zero status 143 time=36300.79s rss=646849936KB )
+2026-12-29 01:32:28 UTC START solo replay OAI.NumberTheory.BirchSwinnertonDyer.BSD.P3.Odd.Trip.Couple.LoadProof
+2026-12-29 01:40:32 UTC EXITED solo replay OAI.NumberTheory.BirchSwinnertonDyer.BSD.P4.Trace rc=143 (Command exited with non-zero status 143 time=36647.92s rss=643896516KB )
+2026-12-29 01:40:32 UTC START solo replay OAI.NumberTheory.BirchSwinnertonDyer.BSD.P4.Context
