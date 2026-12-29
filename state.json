@@ -65,7 +65,7 @@
     {
       "status": "run",
       "what": "Independent kernels on the export + lean4lean (v4.34)",
-      "how": "Export: 11G (11,777,100,776 bytes), 208711648 lines, sha256 <span class=\"mono\">fe549afc364219c5</span>.<table class=\"k\"><tr><td>nanoda (v4.35.0)</td><td>accepts (22m 54s (1374s))</td></tr><tr><td>con-ron (v4.37.0-rc2)</td><td>accepts (3m 31s (211s))</td></tr><tr><td>con-leche (v4.35.0)</td><td>accepts (24m 49s (1489s))</td></tr><tr><td>leanchecker (v4.37.1)</td><td>running</td></tr><tr><td>leanchecker-paranoid (v4.37.1)</td><td>queued (runs after leanchecker)</td></tr><tr><td>lean4lean (v4.34)</td><td>deferred (memory) / queued</td></tr></table>"
+      "how": "Export: 11G (11,777,100,776 bytes), 208711648 lines, sha256 <span class=\"mono\">fe549afc364219c5</span>.<table class=\"k\"><tr><td>nanoda (v4.35.0)</td><td>accepts (22m 54s (1374s))</td></tr><tr><td>con-ron (v4.37.0-rc2)</td><td>accepts (3m 31s (211s))</td></tr><tr><td>con-leche (v4.35.0)</td><td>accepts (24m 49s (1489s))</td></tr><tr><td>leanchecker (v4.37.1)</td><td>queued (benchmark, published commit)</td></tr><tr><td>leanchecker-paranoid (v4.37.1)</td><td>queued (runs after leanchecker)</td></tr><tr><td>lean4lean (v4.34)</td><td>not completed (memory, 1.08 TiB)</td></tr></table>"
     }
   ],
   "log": [
