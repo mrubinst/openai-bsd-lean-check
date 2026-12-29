@@ -1,5 +1,5 @@
 built=18109
-updated=2026-12-29 10:24 UTC
+updated=2026-12-29 10:25 UTC
 primary_built=18108
 total=18108
 build_done=0
@@ -229,3 +229,5 @@ kernels_status=nanoda:ok_1374 conron:ok_211 conleche:ok_1489 lean:queued_(benchm
 2026-12-29 09:19:11 UTC START solo replay OAI.NumberTheory.BirchSwinnertonDyer.BSD.P5.Capture.Plane
 2026-12-29T09:48:43Z server kernel lean4lean34 FAILED rc=143 59915s: Command exited with non-zero status 143
 2026-12-29T09:48:43Z server kernel lean v4.37.1 rerun begin (solo, MIMALLOC_GENERIC_COLLECT=1000000)
+2026-12-29 10:25:56 UTC EXITED solo replay OAI.NumberTheory.BirchSwinnertonDyer.BSD.P3.Odd.Trip.Couple.LoadProof rc=143 (Command exited with non-zero status 143 time=32008.24s rss=552664036KB )
+2026-12-29 10:25:56 UTC START solo replay OAI.NumberTheory.BirchSwinnertonDyer.BSD.P6.Epoch.Inflate
