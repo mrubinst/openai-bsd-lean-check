@@ -1,5 +1,5 @@
 built=18109
-updated=2026-12-29 13:40 UTC
+updated=2026-12-29 15:13 UTC
 primary_built=18108
 total=18108
 build_done=0
@@ -240,3 +240,5 @@ p_down_bad=0
 2026-12-29T09:48:43Z server kernel lean v4.37.1 rerun begin (solo, MIMALLOC_GENERIC_COLLECT=1000000)
 2026-12-29 10:25:56 UTC EXITED solo replay OAI.NumberTheory.BirchSwinnertonDyer.BSD.P3.Odd.Trip.Couple.LoadProof rc=143 (Command exited with non-zero status 143 time=32008.24s rss=552664036KB )
 2026-12-29 10:25:56 UTC START solo replay OAI.NumberTheory.BirchSwinnertonDyer.BSD.P6.Epoch.Inflate
+2026-12-29 14:11:06 UTC EXITED solo replay OAI.NumberTheory.BirchSwinnertonDyer.BSD.P2.Realization.Null rc=143 (Command exited with non-zero status 143 time=19638.48s rss=647002144KB )
+2026-12-29 14:11:06 UTC START solo replay OAI.NumberTheory.BirchSwinnertonDyer.BSD.P2.Realization.RectanglePt
