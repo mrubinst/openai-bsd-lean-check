@@ -1,5 +1,5 @@
 built=18109
-updated=2026-12-29 15:23 UTC
+updated=2026-12-29 15:24 UTC
 primary_built=18108
 total=18108
 build_done=0
@@ -242,3 +242,5 @@ p_down_bad=0
 2026-12-29 10:25:56 UTC START solo replay OAI.NumberTheory.BirchSwinnertonDyer.BSD.P6.Epoch.Inflate
 2026-12-29 14:11:06 UTC EXITED solo replay OAI.NumberTheory.BirchSwinnertonDyer.BSD.P2.Realization.Null rc=143 (Command exited with non-zero status 143 time=19638.48s rss=647002144KB )
 2026-12-29 14:11:06 UTC START solo replay OAI.NumberTheory.BirchSwinnertonDyer.BSD.P2.Realization.RectanglePt
+2026-12-29 15:23:50 UTC EXITED solo replay OAI.NumberTheory.BirchSwinnertonDyer.BSD.P6.Exterior.Splice.Drop rc=143 (Command exited with non-zero status 143 time=35154.87s rss=392489908KB )
+2026-12-29 15:23:50 UTC START solo replay OAI.NumberTheory.BirchSwinnertonDyer.BSD.P4.Context.Covers.Remiges.Remiges
