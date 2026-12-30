@@ -1,0 +1,78 @@
+# Sanitized Verification Log Summary (2-Patch Tree: 0364b3e0 + 2 author opacity patches)
+
+## 1. Full landrun-sandboxed Comparator (v4.34.0, Lean v4.34.1)
+- AbelianVarietyLFunctionNonvanishing: rc=0, wall=8:42:21, peak_rss=27.80 GiB, kernel_accepts=True, solution_okay=True
+- ConjugateEigenformRanks: rc=0, wall=8:33:50, peak_rss=28.09 GiB, kernel_accepts=True, solution_okay=True
+- EllipticCurveRiemannHypothesis: rc=0, wall=53:00.58, peak_rss=12.35 GiB, kernel_accepts=True, solution_okay=True
+- EquivariantBSDRank: rc=0, wall=9:13:22, peak_rss=27.46 GiB, kernel_accepts=True, solution_okay=True
+- FCStrongBSD: rc=0, wall=19:36:47, peak_rss=56.54 GiB, kernel_accepts=True, solution_okay=True
+- KatoMainConjecture: rc=0, wall=11:57:55, peak_rss=56.96 GiB, kernel_accepts=True, solution_okay=True
+- NumberFieldBSD: rc=0, wall=9:14:53, peak_rss=27.80 GiB, kernel_accepts=True, solution_okay=True
+- PrescribedSha: rc=0, wall=12:55:42, peak_rss=57.03 GiB, kernel_accepts=True, solution_okay=True
+- SatoTate: rc=0, wall=11:04:57, peak_rss=21.74 GiB, kernel_accepts=True, solution_okay=True
+- StrongBSD: rc=0, wall=10:11:27, peak_rss=56.40 GiB, kernel_accepts=True, solution_okay=True
+
+## 2. Per-challenge leanchecker-paranoid --silent --from-export (v4.37.1)
+- AbelianVarietyLFunctionNonvanishing: rc=0, wall=16:28:34, peak_rss=16.06 GiB, log_bytes=0
+- ConjugateEigenformRanks: rc=0, wall=15:46:28, peak_rss=16.25 GiB, log_bytes=0
+- EllipticCurveRiemannHypothesis: rc=0, wall=39:44.14, peak_rss=6.16 GiB, log_bytes=0
+- EquivariantBSDRank: rc=0, wall=16:00:58, peak_rss=16.01 GiB, log_bytes=0
+- FCStrongBSD: rc=0, wall=17:30:18, peak_rss=17.47 GiB, log_bytes=0
+- KatoMainConjecture: rc=0, wall=18:07:12, peak_rss=17.62 GiB, log_bytes=0
+- NumberFieldBSD: rc=0, wall=16:19:44, peak_rss=16.09 GiB, log_bytes=0
+- PrescribedSha: rc=0, wall=17:37:15, peak_rss=17.69 GiB, log_bytes=0
+- SatoTate: rc=0, wall=9:54:15, peak_rss=14.50 GiB, log_bytes=0
+- StrongBSD: rc=0, wall=17:24:44, peak_rss=17.45 GiB, log_bytes=0
+
+## 3. Combined bsd_patched.ndjson (6 independent kernel checks)
+- conleche: rc=0, wall=11:28.71, peak_rss=9.19 GiB
+- conron: rc=0, wall=19:31.60, peak_rss=7.36 GiB
+- lean: rc=0, wall=14:38:14, peak_rss=19.06 GiB
+- lean4lean34: rc=0, wall=14:41:06, peak_rss=151.20 GiB
+- nanoda: rc=0, wall=19:10.60, peak_rss=20.00 GiB
+- paranoid: rc=0, wall=16:15:42, peak_rss=22.13 GiB
+
+## 4. Per-challenge v4.37.1 con-ron --verified --compare, con-leche --verified --compare, nanoda_bin JSON
+- conron AbelianVarietyLFunctionNonvanishing: rc=0, wall=11:34.56, peak_rss=5.61 GiB
+- conron ConjugateEigenformRanks: rc=0, wall=3:38.29, peak_rss=5.63 GiB
+- conron EllipticCurveRiemannHypothesis: rc=0, wall=3:52.98, peak_rss=2.87 GiB
+- conron EquivariantBSDRank: rc=0, wall=10:07.34, peak_rss=5.60 GiB
+- conron FCStrongBSD: rc=0, wall=4:24.34, peak_rss=7.34 GiB
+- conron KatoMainConjecture: rc=0, wall=4:33.89, peak_rss=7.34 GiB
+- conron NumberFieldBSD: rc=0, wall=5:42.39, peak_rss=5.60 GiB
+- conron PrescribedSha: rc=0, wall=4:21.27, peak_rss=7.35 GiB
+- conron SatoTate: rc=0, wall=5:56.05, peak_rss=3.75 GiB
+- conron StrongBSD: rc=0, wall=4:10.03, peak_rss=7.35 GiB
+- conleche AbelianVarietyLFunctionNonvanishing: rc=0, wall=12:04.92, peak_rss=7.02 GiB
+- conleche ConjugateEigenformRanks: rc=0, wall=2:33.46, peak_rss=7.06 GiB
+- conleche EllipticCurveRiemannHypothesis: rc=0, wall=3:32.74, peak_rss=3.59 GiB
+- conleche EquivariantBSDRank: rc=0, wall=9:35.12, peak_rss=6.98 GiB
+- conleche FCStrongBSD: rc=0, wall=2:45.05, peak_rss=8.47 GiB
+- conleche KatoMainConjecture: rc=0, wall=3:27.63, peak_rss=8.86 GiB
+- conleche NumberFieldBSD: rc=0, wall=2:28.21, peak_rss=7.17 GiB
+- conleche PrescribedSha: rc=0, wall=2:03.79, peak_rss=8.94 GiB
+- conleche SatoTate: rc=0, wall=9:48.87, peak_rss=5.51 GiB
+- conleche StrongBSD: rc=0, wall=2:49.21, peak_rss=8.40 GiB
+- nanoda_bin AbelianVarietyLFunctionNonvanishing: rc=0, wall=12:43.23, peak_rss=18.43 GiB
+- nanoda_bin ConjugateEigenformRanks: rc=0, wall=9:34.20, peak_rss=18.76 GiB
+- nanoda_bin EllipticCurveRiemannHypothesis: rc=0, wall=7:25.86, peak_rss=4.82 GiB
+- nanoda_bin EquivariantBSDRank: rc=0, wall=15:11.11, peak_rss=16.72 GiB
+- nanoda_bin FCStrongBSD: rc=0, wall=12:26.23, peak_rss=19.59 GiB
+- nanoda_bin KatoMainConjecture: rc=0, wall=13:53.81, peak_rss=19.40 GiB
+- nanoda_bin NumberFieldBSD: rc=0, wall=10:04.53, peak_rss=18.10 GiB
+- nanoda_bin PrescribedSha: rc=0, wall=12:03.59, peak_rss=19.85 GiB
+- nanoda_bin SatoTate: rc=0, wall=9:11.25, peak_rss=15.12 GiB
+- nanoda_bin StrongBSD: rc=0, wall=10:22.88, peak_rss=19.52 GiB
+
+## 5. Axioms (#print axioms on 2-patch tree)
+'OAI.AlgebraicGeometry.AbelianVariety.birchSwinnertonDyer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OAI.AlgebraicGeometry.AbelianVariety.exists_hasseWeilLFunction_and_nonvanishing' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OAI.NumberTheory.EllipticCurve.BSD.strong_bsd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeierstrassCurve.Affine.Rat.strongBSD' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OAI.NumberTheory.EllipticCurve.LSeries.riemann_hypothesis' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OAI.NumberTheory.BirchSwinnertonDyer.BSDSpec.P8.Flute.conjugate_eigenform_ranks' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OAI.NumberTheory.BirchSwinnertonDyer.BSDSpec.P7.equivariant_bsd_rank' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OAI.NumberTheory.BirchSwinnertonDyer.BSDSpec.Trace.Sato.Equidistribution.sato_tate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OAI.NumberTheory.BirchSwinnertonDyer.BSDSpec.Trace.Monodromy.monodromy_independence' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OAI.NumberTheory.BirchSwinnertonDyer.BSDSpec.Abelian.prescribed_sha' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OAI.NumberTheory.BirchSwinnertonDyer.BSDSpec.Kato.kato_main_conjecture' depends on axioms: [propext, Classical.choice, Quot.sound]

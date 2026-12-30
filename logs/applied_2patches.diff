@@ -1,0 +1,124 @@
+diff -ru '--exclude=.lake' /tmp/mrubinst_oaibsd/w/OAI/NumberTheory/BirchSwinnertonDyer/BSD/Modular/QuadTwo.lean /tmp/mrubinst_oaibsd_patched/w/OAI/NumberTheory/BirchSwinnertonDyer/BSD/Modular/QuadTwo.lean
+--- /tmp/mrubinst_oaibsd/w/OAI/NumberTheory/BirchSwinnertonDyer/BSD/Modular/QuadTwo.lean	2026-12-27 08:29:05.000000000 -0500
++++ /tmp/mrubinst_oaibsd_patched/w/OAI/NumberTheory/BirchSwinnertonDyer/BSD/Modular/QuadTwo.lean	2026-12-29 02:52:02.966869363 -0500
+@@ -96,14 +96,18 @@
+ private lemma norm_two : ‖(2:K)‖ = (2:ℝ)⁻¹ := by
+   simpa using (Padic.norm_p (p := 2))
+ 
++private lemma norm_map {F : Type*} [NontriviallyNormedField F] [LocalFld F] (a : F) :
++    ‖algebraMap F (AlgebraicClosure F) a‖ = ‖a‖ :=
++  norm_algebraMap' _ a
++
+ private lemma contra {σ : GalAbs K} (hσ : σ ∈ localInertia K)
+     (i : E) (hi : i ^ 2 = -1) (hσi : σ i = i)
+     (x : E) (hx : σ x = -x) (a : K) (ha : ‖a‖ = 1) (hax : algebraMap K E a = x ^ 2) :
+     False := by
+   have hn : ‖x‖ = 1 := by
+-    have : ‖x‖ ^ 2 = 1 := by rw [← norm_pow,← hax,norm_algebraMap',ha]
++    have : ‖x‖ ^ 2 = 1 := by rw [← norm_pow,← hax,norm_map,ha]
+     nlinarith [norm_nonneg x]
+-  have h2 : ‖(2:E)‖ = (2:ℝ)⁻¹ := by simpa only [map_ofNat,norm_two] using norm_algebraMap' E (2:K)
++  have h2 : ‖(2:E)‖ = (2:ℝ)⁻¹ := by simpa only [map_ofNat,norm_two] using norm_map (2:K)
+   have far (d : E) (hd : σ d = d) : 1/2 < ‖x - d‖ := by
+     by_contra! h
+     have hc : ‖(x - d)/2‖ ≤ 1 := by rw [norm_div,h2,div_inv_eq_mul]; linarith
+@@ -117,9 +121,9 @@
+     rw [sub_neg_eq_add,show (1:ℝ)/2 * (1/2) = 1/4 by norm_num] at h
+     exact h
+   rcases sign a ha with h|h
+-  · rw [← norm_algebraMap' E, map_sub,hax,map_one] at h
++  · rw [← norm_map, map_sub,hax,map_one] at h
+     exact h.not_gt (by simpa only [one_pow] using bound 1 (map_one _))
+-  · rw [← norm_algebraMap' E,map_sub,hax,map_neg,map_one,← hi] at h
++  · rw [← norm_map,map_sub,hax,map_neg,map_one,← hi] at h
+     exact h.not_gt (bound i hσi)
+ 
+ private lemma trivial (χ : GalAbs K →ₜ* ℤˣ) (σ : GalAbs K) (hσ : σ ∈ localInertia K)
+diff -ru '--exclude=.lake' /tmp/mrubinst_oaibsd/w/OAI/NumberTheory/BirchSwinnertonDyer/BSD/Modular/TameImpl/TameImpl.lean /tmp/mrubinst_oaibsd_patched/w/OAI/NumberTheory/BirchSwinnertonDyer/BSD/Modular/TameImpl/TameImpl.lean
+--- /tmp/mrubinst_oaibsd/w/OAI/NumberTheory/BirchSwinnertonDyer/BSD/Modular/TameImpl/TameImpl.lean	2026-12-27 08:29:05.000000000 -0500
++++ /tmp/mrubinst_oaibsd_patched/w/OAI/NumberTheory/BirchSwinnertonDyer/BSD/Modular/TameImpl/TameImpl.lean	2026-12-29 02:52:02.966869363 -0500
+@@ -75,8 +75,12 @@
+   (Set.toFinite (s : Set H)).isClosed.preimage f.continuous
+ 
+ open scoped LocalNorm in
+-lemma Wq_closed : IsClosed (Wq q : Set (Gq q)) := by
+-  exact closed_inf _ (fun L => closed_comap (GalAbs.quotient L.val) (localLower ℚ_[q] L 1))
++private lemma localWild_closed (F : Type*) [NontriviallyNormedField F] [LocalFld F] :
++    IsClosed (localWild F : Set (GalAbs F)) :=
++  closed_inf _ (fun L => closed_comap (GalAbs.quotient L.val) (localLower F L 1))
++
++lemma Wq_closed : IsClosed (Wq q : Set (Gq q)) :=
++  localWild_closed ℚ_[q]
+ 
+ end TameImpl
+ end OAI.NumberTheory.BirchSwinnertonDyer.BSD.Modular
+diff -ru '--exclude=.lake' /tmp/mrubinst_oaibsd/w/OAI/NumberTheory/BirchSwinnertonDyer/BSD/P2/Realization/Charter.lean /tmp/mrubinst_oaibsd_patched/w/OAI/NumberTheory/BirchSwinnertonDyer/BSD/P2/Realization/Charter.lean
+--- /tmp/mrubinst_oaibsd/w/OAI/NumberTheory/BirchSwinnertonDyer/BSD/P2/Realization/Charter.lean	2026-12-27 08:29:05.000000000 -0500
++++ /tmp/mrubinst_oaibsd_patched/w/OAI/NumberTheory/BirchSwinnertonDyer/BSD/P2/Realization/Charter.lean	2026-12-29 02:52:02.957869296 -0500
+@@ -2,6 +2,7 @@
+ 
+ public import OAI.NumberTheory.BirchSwinnertonDyer.BSD.P2.Realization.Digits.Barn
+ public import OAI.NumberTheory.BirchSwinnertonDyer.BSD.P2.Realization.Rings
++import Mathlib.Tactic.IrreducibleDef
+ 
+ /-!
+ # Palette criteria
+@@ -117,6 +118,16 @@
+   w := Digits.chosen
+   guard := true
+ 
++-- These projections are irreducible so kernel replay preserves the abstraction
++-- used by the support lemmas. ContractAccess provides their defining equations.
++
++/-- The real operators supported on each set of axes in the chosen program. -/
++irreducible_def programReal (R : Realization) := R.program.real
++
++/-- The relations on `Wmod m` supported on each set of axes in the chosen program. -/
++irreducible_def programSystem (R : Realization) (m : ℕ) [NeZero m] :=
++  R.program.system m
++
+ end BSD.P2.Realization
+ 
+ end OAI.NumberTheory.BirchSwinnertonDyer
+diff -ru '--exclude=.lake' /tmp/mrubinst_oaibsd/w/OAI/NumberTheory/BirchSwinnertonDyer/BSD/P2/Realization/Contract/ContractAccess.lean /tmp/mrubinst_oaibsd_patched/w/OAI/NumberTheory/BirchSwinnertonDyer/BSD/P2/Realization/Contract/ContractAccess.lean
+--- /tmp/mrubinst_oaibsd/w/OAI/NumberTheory/BirchSwinnertonDyer/BSD/P2/Realization/Contract/ContractAccess.lean	2026-12-27 08:29:05.000000000 -0500
++++ /tmp/mrubinst_oaibsd_patched/w/OAI/NumberTheory/BirchSwinnertonDyer/BSD/P2/Realization/Contract/ContractAccess.lean	2026-12-29 02:52:02.957869296 -0500
+@@ -13,12 +13,12 @@
+ namespace OAI.NumberTheory.BirchSwinnertonDyer.BSD.P2.Realization.Contract
+ 
+ theorem eq_realSupport (R : Realization) :
+-    R.realSupport = R.program.real := by
+-  rfl
++    R.realSupport = R.program.real :=
++  programReal_def R
+ 
+ theorem eq_relations (R : Realization) (m) [NeZero m] :
+-    R.relations m = R.program.system m := by
+-  rfl
++    R.relations m = R.program.system m :=
++  programSystem_def R m
+ 
+ theorem eq_Λsupport (R : Realization) :
+     R.Λsupport = R.program.rational := by
+diff -ru '--exclude=.lake' /tmp/mrubinst_oaibsd/w/OAI/NumberTheory/BirchSwinnertonDyer/BSD/P2/Realization/Relations.lean /tmp/mrubinst_oaibsd_patched/w/OAI/NumberTheory/BirchSwinnertonDyer/BSD/P2/Realization/Relations.lean
+--- /tmp/mrubinst_oaibsd/w/OAI/NumberTheory/BirchSwinnertonDyer/BSD/P2/Realization/Relations.lean	2026-12-27 08:29:05.000000000 -0500
++++ /tmp/mrubinst_oaibsd_patched/w/OAI/NumberTheory/BirchSwinnertonDyer/BSD/P2/Realization/Relations.lean	2026-12-29 02:52:02.957869296 -0500
+@@ -18,6 +18,6 @@
+ /-- Relations on `Wmod m` supported on the given set of axes. -/
+ public noncomputable def relations (R : Realization) (m : ℕ) [NeZero m]
+     (S : Set ℝ) : PPSystem (R.Wmod m) := by
+-  exact R.program.system m S
++  exact R.programSystem m S
+ 
+ end OAI.NumberTheory.BirchSwinnertonDyer.BSD.P2.Realization
+diff -ru '--exclude=.lake' /tmp/mrubinst_oaibsd/w/OAI/NumberTheory/BirchSwinnertonDyer/BSD/P2/Realization/SupportReal.lean /tmp/mrubinst_oaibsd_patched/w/OAI/NumberTheory/BirchSwinnertonDyer/BSD/P2/Realization/SupportReal.lean
+--- /tmp/mrubinst_oaibsd/w/OAI/NumberTheory/BirchSwinnertonDyer/BSD/P2/Realization/SupportReal.lean	2026-12-27 08:29:05.000000000 -0500
++++ /tmp/mrubinst_oaibsd_patched/w/OAI/NumberTheory/BirchSwinnertonDyer/BSD/P2/Realization/SupportReal.lean	2026-12-29 02:52:02.957869296 -0500
+@@ -18,6 +18,6 @@
+ /-- Real operators supported on the given set of axes. -/
+ public noncomputable def realSupport (R : Realization)
+     (S : Set ℝ) : Subalgebra ℝ (End R.W.arch) := by
+-  exact R.program.real S
++  exact R.programReal S
+ 
+ end OAI.NumberTheory.BirchSwinnertonDyer.BSD.P2.Realization
