@@ -1,5 +1,5 @@
 built=18109
-updated=2026-12-30 03:53 UTC
+updated=2026-12-30 03:54 UTC
 primary_built=18108
 total=18108
 build_done=0
@@ -23,7 +23,7 @@ kernels_status=nanoda:ok_1374 conron:ok_211 conleche:ok_1489 lean:queued_(benchm
 p_conron=10
 p_conleche=10
 p_nanoda=10
-p_cmp34=9
+p_cmp34=10
 p_paranoid=10
 p_comb6=6
 p_comb_list=conleche:0 conron:0 lean4lean34:0 lean:0 nanoda:0 paranoid:0 
