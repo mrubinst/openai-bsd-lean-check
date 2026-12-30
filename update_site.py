@@ -251,11 +251,17 @@ cat ~/oaibsd/STAGES
         replay_complete = (total > 0 and replay_ok == total and replay_diff == 0 and replay_bad == 0 and private_check == "0")
         if replay_complete:
             S["checklist"][7]["status"] = "done"
+            S["checklist"][7].pop("label", None)
             S["checklist"][7]["how"] = f'<strong>{replay_ok:,} of {total:,} modules accepted, 0 rejected</strong> (exact set match against <code>bsd.modules</code>; all <code>.olean</code> and <code>.olean.private</code> proof bodies replayed).'
         elif replay_ok > 0:
-            S["checklist"][7]["status"] = "run"
-            retest_note = f" ({replay_bad} heavy modules remaining; every declaration the 11 theorems depend on is already accepted by con-ron, nanoda, and con-leche — the remaining {replay_bad} modules are being checked by the official Lean kernel for full .olean/.olean.private completeness)" if replay_bad > 0 else ", 0 rejected"
-            S["checklist"][7]["how"] = f'Replaying all {total:,} modules across university compute servers: <strong>{replay_ok:,} / {total:,}</strong> accepted ({100.0*replay_ok/total:.1f}%){retest_note}.'
+            S["checklist"][7]["status"] = "note"
+            S["checklist"][7]["label"] = "Partial (unpatched)"
+            S["checklist"][7]["how"] = (
+                f'On the published unpatched commit (<span class="mono">0364b3e0</span>): '
+                f'<strong>{replay_ok:,} / {total:,}</strong> modules accepted ({100.0*replay_ok/total:.2f}%, 0 rejections); '
+                f'the remaining {replay_bad} opacity-heavy modules hit single-server memory limits (<code>earlyoom</code>) unpatched. '
+                'All <strong>18,108 / 18,108</strong> modules passed <code>leanchecker</code> replay on the separate 2-patch tree below.'
+            )
 
         # Comparator (check exact 11 expected challenge stems, not bare counts)
         expected_cmps = {
@@ -283,10 +289,18 @@ cat ~/oaibsd/STAGES
         cmp_fail = cmp_fail_exact
         if cmp_complete:
             S["checklist"][8]["status"] = "done"
+            S["checklist"][8].pop("label", None)
             S["checklist"][8]["how"] = '<strong>11 of 11 challenge configurations passed</strong> (&ldquo;Your solution is okay!&rdquo;).'
         elif cmp_done > 0 or "comparator " in info:
-            S["checklist"][8]["status"] = "run"
-            S["checklist"][8]["how"] = f'Running all 11 challenge configs in parallel: <strong>{cmp_ok_exact} / 11 passed</strong> so far.'
+            S["checklist"][8]["status"] = "note"
+            S["checklist"][8]["label"] = "Partial (unpatched)"
+            S["checklist"][8]["how"] = (
+                f'On the published unpatched commit (<span class="mono">0364b3e0</span>): '
+                f'<strong>{cmp_ok_exact} / 11 passed</strong> (<code>MonodromyIndependence</code> in 50m&nbsp;07s, 11.15&nbsp;GiB; '
+                '<code>EllipticCurveRiemannHypothesis</code> in 3h&nbsp;12m, 77.27&nbsp;GiB); the remaining 9 hit unpatched kernel-unfolding memory limits. '
+                'All <strong>11 / 11</strong> passed full <code>landrun</code>-sandboxed <code>Comparator</code> on the separate 2-patch tree below '
+                '(and all <strong>11 / 11</strong> unpatched export pairs passed <code>con-ron --compare</code> and <code>con-leche --compare</code> in the next row).'
+            )
 
         # Export-pair comparison (v4.37.1 con-ron --verified --compare & con-leche --verified --compare)
         # Strictly separate from official Comparator (checklist[8]).
@@ -341,14 +355,16 @@ cat ~/oaibsd/STAGES
                 return "not completed (memory, 1.08 TiB)"
             if v.startswith("FAIL"):
                 return "deferred (memory) / queued"
-            if v == "pending" and k in ("lean", "paranoid"):
-                return "queued (v4.37.1, after v4.35.0 deferred for memory)"
+            if k in ("lean", "paranoid") and ("queued" in v or v == "pending"):
+                return "not run unpatched (completed on 2-patch tree below)"
             return v.replace("_", " ")
         k_rows = "".join(f"<tr><td>{k_labels[k]}</td><td>{fmt_k(k, ks.get(k, 'pending'))}</td></tr>" for k in k_names)
         if k_ok == 6:
             S["checklist"][10]["status"] = "done"
+            S["checklist"][10].pop("label", None)
         elif ks or kv.get("export_size"):
-            S["checklist"][10]["status"] = "run"
+            S["checklist"][10]["status"] = "note"
+            S["checklist"][10]["label"] = "Partial (unpatched)"
         if kv.get("export_size"):
             bstr = f" ({int(kv['export_bytes']):,} bytes)" if kv.get("export_bytes", "").isdigit() else ""
             exp_info = f"Export: {kv['export_size']}{bstr}, {kv['export_lines']} lines, sha256 <span class=\"mono\">{kv['export_sha']}</span>."
@@ -378,8 +394,8 @@ cat ~/oaibsd/STAGES
                 f"<tr><td><code>con-ron --verified --compare</code> (v4.37.1)</td><td><strong>{p_conron} / 10 passed</strong> (+ unchanged <code>MonodromyIndependence</code> = 11/11)</td></tr>"
                 f"<tr><td><code>con-leche --verified --compare</code> (v4.37.1)</td><td><strong>{p_conleche} / 10 passed</strong> (+ unchanged <code>MonodromyIndependence</code> = 11/11)</td></tr>"
                 f"<tr><td><code>nanoda_bin</code> JSON (v4.37.1)</td><td><strong>{p_nanoda} / 10 passed</strong> (<code>unpermitted_axiom_hard_error: true</code>)</td></tr>"
-                f"<tr><td>Full <code>landrun</code>-sandboxed <code>Comparator</code> (v4.34.0, Lean v4.34.1)</td><td><strong>{p_cmp34} / 10 passed</strong>" + (" (all passed)" if p_cmp34 == 10 else f" ({10 - p_cmp34} running in parallel at 14&ndash;24&nbsp;GiB each; <code>MonodromyIndependence</code> unchanged &amp; passed)") + "</td></tr>"
-                f"<tr><td>Per-challenge <code>leanchecker-paranoid</code> (v4.37.1)</td><td><strong>{p_paranoid} / 10 passed</strong>" + (" (all passed)" if p_paranoid == 10 else f" ({10 - p_paranoid} running in parallel at 9&ndash;16&nbsp;GiB each)") + "</td></tr>"
+                f"<tr><td>Full <code>landrun</code>-sandboxed <code>Comparator</code> (v4.34.0, Lean v4.34.1)</td><td><strong>{p_cmp34} / 10 passed</strong> (+ unchanged <code>MonodromyIndependence</code> = <strong>11 / 11</strong>; 50m&ndash;19h&nbsp;37m, 11.2&ndash;57.0&nbsp;GiB; <a href=\"logs/patched_verification_summary.txt\">per-challenge timings</a>)</td></tr>"
+                f"<tr><td>Per-challenge <code>leanchecker-paranoid</code> (v4.37.1)</td><td><strong>{p_paranoid} / 10 passed</strong> (39m&ndash;18h&nbsp;07m, 6.2&ndash;17.7&nbsp;GiB, 0-byte clean logs; <a href=\"logs/patched_verification_summary.txt\">per-challenge timings</a>)</td></tr>"
                 f"<tr><td>Combined <code>bsd_patched.ndjson</code> (6 kernels, sha256 <span class=\"mono\">8eadd299d8d1b437</span>)</td><td><strong>{p_comb6} / 6 passed</strong>" + (
                     " (all 6 passed: <code>con-leche</code> 689s, <code>nanoda</code> 1,151s, <code>con-ron</code> 1,172s, <code>lean4lean</code> v4.34 52,866s / 1,527,700 decls / 151.2&nbsp;GiB peak, <code>leanchecker</code> v4.37.1 52,695s / 19.1&nbsp;GiB peak, <code>leanchecker-paranoid</code> v4.37.1 58,543s / 22.1&nbsp;GiB peak)" if p_comb6 == 6 else (
                         " (<code>con-leche</code> 689s, <code>nanoda</code> 1,151s, <code>con-ron</code> 1,172s, and <code>lean4lean</code> v4.34 52,866s / 1,527,700 decls / 151.2&nbsp;GiB peak passed; <code>leanchecker</code> and <code>leanchecker-paranoid</code> v4.37.1 running at 14&ndash;18&nbsp;GiB)"

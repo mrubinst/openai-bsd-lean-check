@@ -1,5 +1,5 @@
 built=18109
-updated=2026-12-30 04:00 UTC
+updated=2026-12-30 22:34 UTC
 primary_built=18108
 total=18108
 build_done=0
@@ -253,3 +253,25 @@ p_down_bad=0
 2026-12-29 23:25:25 UTC START solo replay OAI.NumberTheory.BirchSwinnertonDyer.BSD.P2.Realization.Null
 2026-12-30 03:04:14 UTC EXITED solo replay OAI.NumberTheory.BirchSwinnertonDyer.BSD.P4.Context.Covers.Remiges.Remiges rc=143 (Command exited with non-zero status 143 time=42023.77s rss=481125644KB )
 2026-12-30 03:04:14 UTC START solo replay OAI.NumberTheory.BirchSwinnertonDyer.BSD.P5.Windfall.Outing
+2026-12-30 04:29:00 UTC EXITED solo replay OAI.NumberTheory.BirchSwinnertonDyer.BSD.P5.Capture.Plane rc=143 (Command exited with non-zero status 143 time=30022.31s rss=675730168KB )
+2026-12-30 04:29:01 UTC START solo replay OAI.NumberTheory.BirchSwinnertonDyer.BSD.P5.Capture.Plane.Echo
+2026-12-30 05:58:57 UTC EXITED solo replay OAI.NumberTheory.BirchSwinnertonDyer.BSD.P5.Capture.Plane.Echo rc=143 (Command exited with non-zero status 143 time=38663.70s rss=619186180KB )
+2026-12-30 05:58:57 UTC START solo replay OAI.NumberTheory.BirchSwinnertonDyer.BSD.P6.Translate.Scenario
+2026-12-30 06:52:46 UTC EXITED solo replay OAI.NumberTheory.BirchSwinnertonDyer.BSD.P2.Realization.Null rc=143 (Command exited with non-zero status 143 time=26841.24s rss=538343864KB )
+2026-12-30 06:52:46 UTC START solo replay OAI.NumberTheory.BirchSwinnertonDyer.BSD.P4.Context.Covers.Remiges.Remiges
+2026-12-30 10:48:16 UTC EXITED solo replay OAI.NumberTheory.BirchSwinnertonDyer.BSD.P5.Windfall.Outing rc=143 (Command exited with non-zero status 143 time=27842.13s rss=611803016KB )
+2026-12-30 10:48:16 UTC START solo replay OAI.NumberTheory.BirchSwinnertonDyer.BSD.P2.RectanglePt
+2026-12-30 10:48:53 UTC EXITED solo replay OAI.NumberTheory.BirchSwinnertonDyer.BSD.P2.RectanglePt rc=1 (Command exited with non-zero status 1 time=36.56s rss=755648KB )
+2026-12-30 10:48:53 UTC START solo replay OAI.NumberTheory.BirchSwinnertonDyer.BSD.P2.Realization.Null
+2026-12-30 12:03:19 UTC EXITED solo replay OAI.NumberTheory.BirchSwinnertonDyer.BSD.P5.Capture.Plane.Echo rc=143 (Command exited with non-zero status 143 time=27258.67s rss=724744580KB )
+2026-12-30 12:03:19 UTC START solo replay OAI.NumberTheory.BirchSwinnertonDyer.BSD.P5.Windfall.Outing
+2026-12-30 18:16:58 UTC EXITED solo replay OAI.NumberTheory.BirchSwinnertonDyer.BSD.P5.Windfall.Outing rc=143 (Command exited with non-zero status 143 time=22418.82s rss=711525912KB )
+2026-12-30 18:16:58 UTC START solo replay OAI.NumberTheory.BirchSwinnertonDyer.BSD.P6.Epoch.Inflate
+2026-12-30 18:53:24 UTC EXITED solo replay OAI.NumberTheory.BirchSwinnertonDyer.BSD.P2.Realization.Null rc=143 (Command exited with non-zero status 143 time=29071.27s rss=607913864KB )
+2026-12-30 18:53:24 UTC START solo replay OAI.NumberTheory.BirchSwinnertonDyer.BSD.P2.Capture.Plane.Echo
+2026-12-30 18:54:21 UTC EXITED solo replay OAI.NumberTheory.BirchSwinnertonDyer.BSD.P2.Capture.Plane.Echo rc=1 (Command exited with non-zero status 1 time=56.65s rss=759264KB )
+2026-12-30 18:54:21 UTC START solo replay OAI.NumberTheory.BirchSwinnertonDyer.BSD.P2.Capture.Plane
+2026-12-30 18:54:43 UTC EXITED solo replay OAI.NumberTheory.BirchSwinnertonDyer.BSD.P2.Capture.Plane rc=1 (Command exited with non-zero status 1 time=22.02s rss=769584KB )
+2026-12-30 18:54:43 UTC START solo replay OAI.NumberTheory.BirchSwinnertonDyer.BSD.P4.Epoch.Inflate
+2026-12-30 18:55:09 UTC EXITED solo replay OAI.NumberTheory.BirchSwinnertonDyer.BSD.P4.Epoch.Inflate rc=1 (Command exited with non-zero status 1 time=25.51s rss=768304KB )
+2026-12-30 18:55:09 UTC START solo replay OAI.NumberTheory.BirchSwinnertonDyer.BSD.Lamp

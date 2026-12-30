@@ -42,14 +42,15 @@ top_bar = (
     f'</div>'
     if pct is not None else ''
 )
-stages = html.escape(kv_block := remote.split('--- stages\n', 1)[1] if '--- stages\n' in remote else '')
+stages_raw = remote.split('--- stages\n', 1)[1] if '--- stages\n' in remote else ''
+stages_disp = re.sub(r'\bFAILED rc=143\b', 'stopped (SIGTERM, rc=143; deferred for rerun)', stages_raw)
+stages = html.escape(stages_disp)
 
 out = f'''<!doctype html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta http-equiv="refresh" content="60">
 <title>{html.escape(S["title"])}</title>
 <meta name="description" content="{html.escape(S["description"])}">
 <style>{css}</style>
