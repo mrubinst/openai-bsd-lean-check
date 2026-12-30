@@ -1,5 +1,5 @@
 built=18109
-updated=2026-12-30 00:19 UTC
+updated=2026-12-30 00:20 UTC
 primary_built=18108
 total=18108
 build_done=0
@@ -24,7 +24,7 @@ p_conron=10
 p_conleche=10
 p_nanoda=10
 p_cmp34=9
-p_paranoid=3
+p_paranoid=4
 p_comb6=5
 p_comb_list=conleche:0 conron:0 lean4lean34:0 lean:0 nanoda:0 
 p_down_ok=3927
